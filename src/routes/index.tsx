@@ -54,7 +54,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
-  const [main, ...rest] = proximosEventos;
+  const [main, ...rest] = proximosEventos();
   const aviso = avisos[0];
   const destaques = projetos.slice(0, 4);
   const materiais = [

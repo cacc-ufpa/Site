@@ -86,7 +86,8 @@ export type Evento = {
   organizer: string;
   image: string;
   url: string;
-  past: boolean;
+  /** "past" or "upcoming" overrides the date; anything else lets the date decide. */
+  status: string;
   body: string;
 };
 export type Projeto = {
@@ -144,7 +145,17 @@ export type Integrante = {
   links: { label: string; url: string }[];
 };
 
-const today = () => new Date().toISOString().slice(0, 10);
+/**
+ * Today's date as YYYY-MM-DD in Belém, where the students are. UTC would already be tomorrow from 9 p.m. local time.
+ * Called on every render instead of at import, so a long-lived server process doesn't keep yesterday's date.
+ */
+export const today = (now = new Date()) =>
+  new Intl.DateTimeFormat("sv-SE", { timeZone: "America/Belem" }).format(now);
+
+export const eventoPassado = (
+  e: Pick<Evento, "date" | "status">,
+  hoje = today(),
+) => e.status === "past" || (e.status !== "upcoming" && e.date < hoje);
 
 export const eventos: Evento[] = load("eventos", (d, { body }, slug) => ({
   slug,
@@ -157,11 +168,11 @@ export const eventos: Evento[] = load("eventos", (d, { body }, slug) => ({
   organizer: str(d.organizer),
   image: str(d.image),
   url: httpUrl(d.url),
-  past:
-    d.status === "past" || (d.status !== "upcoming" && str(d.date) < today()),
+  status: str(d.status),
 })).sort((a, b) => a.date.localeCompare(b.date));
-export const proximosEventos = eventos.filter((e) => !e.past);
-export const eventosPassados = eventos.filter((e) => e.past).reverse();
+export const proximosEventos = () => eventos.filter((e) => !eventoPassado(e));
+export const eventosPassados = () =>
+  eventos.filter((e) => eventoPassado(e)).reverse();
 
 export const projetos: Projeto[] = load("projetos", (d, _b, slug) => ({
   slug,

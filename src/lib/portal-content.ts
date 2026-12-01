@@ -7,7 +7,7 @@ import type {
   Frontmatter,
   Heading,
 } from "../../plugins/markdown-content";
-import { httpUrl } from "@/lib/content";
+import { httpUrl, today } from "@/lib/content";
 
 const rawNoticias = import.meta.glob("/content/noticias/*.md", {
   query: "?content",
@@ -148,12 +148,7 @@ export const paginasAcademicas: PaginaAcademica[] = load(
  * Sem prazo e sem status explícito NÃO significa que uma vaga está aberta.
  * Datas em ISO (YYYY-MM-DD) permitem comparar sem depender do fuso local.
  */
-export function oportunidadeAberta(
-  o: Oportunidade,
-  hoje = new Intl.DateTimeFormat("sv-SE", { timeZone: "America/Belem" }).format(
-    new Date(),
-  ),
-): boolean {
+export function oportunidadeAberta(o: Oportunidade, hoje = today()): boolean {
   if (["encerrada", "cancelada", "fechada"].includes(o.status)) return false;
   if (o.deadline) return o.deadline >= hoje;
   return o.status === "aberta" || o.status === "sem_prazo";
