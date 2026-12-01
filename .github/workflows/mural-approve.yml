@@ -1,12 +1,12 @@
 name: Aprovar contribuição do mural
 
-# Run from the Actions tab with the submission ID from Netlify (Forms → mural). Only people with write access to the
+# Run from the Actions tab with the code from the Netlify notification email (or the submission ID from Forms → mural). Only people with write access to the
 # repository can run it, which is what makes them the moderators.
 on:
   workflow_dispatch:
     inputs:
       submission:
-        description: ID do envio no Netlify Forms (formulário "mural")
+        description: Código do envio (no e-mail de aviso do Netlify) ou ID do envio no Netlify Forms
         required: true
 
 permissions:

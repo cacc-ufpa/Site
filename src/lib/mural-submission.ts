@@ -17,6 +17,28 @@ export interface Submission {
   png: Blob;
 }
 
+/** No 0/O or 1/I/L: moderators copy the code by hand from the notification email into the approval workflow. */
+const CODE_ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
+const CODE_LENGTH = 6;
+
+/** Short code shown in the Netlify notification email, so moderators without Netlify access can name a submission. */
+export function newSubmissionCode(): string {
+  return Array.from(
+    crypto.getRandomValues(new Uint8Array(CODE_LENGTH)),
+    (n) => CODE_ALPHABET[n % CODE_ALPHABET.length],
+  ).join("");
+}
+
+/** Whether a moderator's reference, the code from the email or the Netlify submission ID, names this submission. */
+export function matchesSubmission(
+  reference: string,
+  submission: { id: string; data: Record<string, unknown> },
+): boolean {
+  const wanted = reference.trim();
+  if (!wanted) return false;
+  return submission.id === wanted || String(submission.data["code"] ?? "") === wanted.toUpperCase();
+}
+
 const CURRENT_YEAR = new Date().getFullYear();
 
 export type SubmissionField = "name" | "turma";
@@ -43,6 +65,7 @@ export async function submitContribution({
   const body = new FormData();
   body.set("form-name", MURAL_FORM);
   body.set("bot-field", "");
+  body.set("code", newSubmissionCode());
   body.set("name", name.trim());
   body.set("turma", turma);
   body.set("x", String(rect.x));

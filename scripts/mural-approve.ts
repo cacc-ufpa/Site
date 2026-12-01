@@ -2,7 +2,7 @@
 // nearest free spot if another approved contribution took the area first) and writes the files the site reads.
 // Run by .github/workflows/mural-approve.yml; plain Node runs this TypeScript directly (Node 24+).
 //
-//   NETLIFY_AUTH_TOKEN=… NETLIFY_SITE_ID=… node scripts/mural-approve.ts <submission-id>
+//   NETLIFY_AUTH_TOKEN=… NETLIFY_SITE_ID=… node scripts/mural-approve.ts <code-or-submission-id>
 
 import { existsSync } from "node:fs";
 import { appendFile, mkdir, readFile, readdir, writeFile } from "node:fs/promises";
@@ -11,12 +11,12 @@ import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import { parse as parseYaml } from "yaml";
 import { placeApproved, type Rect } from "../src/lib/mural-geometry.ts";
+import { MURAL_FORM, matchesSubmission } from "../src/lib/mural-submission.ts";
 import { MAX_SIDE } from "../src/lib/whiteboard.ts";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CONTENT_DIR = path.join(ROOT, "content/mural");
 const IMAGE_DIR = path.join(ROOT, "public/images/mural");
-const FORM_NAME = "mural";
 
 interface NetlifySubmission {
   id: string;
@@ -39,15 +39,15 @@ function requireEnv(name: string): string {
   return value;
 }
 
-async function findSubmission(id: string): Promise<NetlifySubmission> {
+async function findSubmission(reference: string): Promise<NetlifySubmission> {
   const site = requireEnv("NETLIFY_SITE_ID");
   for (let page = 1; ; page++) {
     const batch = await netlify<NetlifySubmission[]>(
       `/sites/${site}/submissions?per_page=100&page=${page}`,
     );
-    const found = batch.find((s) => s.id === id);
+    const found = batch.find((s) => matchesSubmission(reference, s));
     if (found) return found;
-    if (batch.length < 100) throw new Error(`Submission ${id} not found on Netlify`);
+    if (batch.length < 100) throw new Error(`Submission ${reference} not found on Netlify`);
   }
 }
 
@@ -97,7 +97,7 @@ export interface Approval {
 
 /** Turns a submission into content/mural/<slug>.md and public/images/mural/<slug>.png. */
 export async function approve(submission: NetlifySubmission, image: Buffer): Promise<Approval> {
-  if (submission.form_name !== FORM_NAME)
+  if (submission.form_name !== MURAL_FORM)
     throw new Error(`Submission is from form "${submission.form_name}"`);
   const { data } = submission;
   const name = String(data["name"] ?? "")
@@ -146,9 +146,9 @@ export async function approve(submission: NetlifySubmission, image: Buffer): Pro
 }
 
 async function main() {
-  const id = process.argv[2]?.trim();
-  if (!id) throw new Error("Usage: node scripts/mural-approve.ts <submission-id>");
-  const submission = await findSubmission(id);
+  const reference = process.argv[2]?.trim();
+  if (!reference) throw new Error("Usage: node scripts/mural-approve.ts <code-or-submission-id>");
+  const submission = await findSubmission(reference);
   const { slug, rect, moved } = await approve(
     submission,
     await download(fileUrl(submission.data["image"])),

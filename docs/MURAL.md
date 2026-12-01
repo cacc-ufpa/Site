@@ -48,15 +48,15 @@ All geometry lives in `src/lib/mural-geometry.ts`, shared by the site, the tests
 
 ## Moderation
 
-Moderators are the people with write access to the GitHub repository.
+Moderators are the people with write access to the GitHub repository. None of them needs a Netlify account: they see submissions in the notification email and approve through GitHub, which reads Netlify with one shared token.
 
-1. Netlify emails a notice for each new submission. Open **Netlify → Forms → mural** to see the image, the name and the entry year.
-2. **Approve**: copy the submission ID, then in GitHub go to **Actions → Aprovar contribuição do mural → Run workflow** and paste it. The workflow (`scripts/mural-approve.ts`):
+1. Netlify emails each moderator a notice for every new submission, with the name, the entry year, a link to the image and a six-character code.
+2. **Approve**: in GitHub go to **Actions → Aprovar contribuição do mural → Run workflow** and paste the code (the submission ID from Netlify → Forms → mural works too). The workflow (`scripts/mural-approve.ts`):
    - re-encodes the image (drops anything besides pixels, caps it at 1024 px);
    - corrects the size to the image's proportions and the limits;
    - if another approved contribution already took that area, moves it to the nearest free spot and says so in the run summary;
    - commits the two files to `main`, which triggers the deploy.
-3. **Reject**: delete the submission in Netlify. Nothing was ever public.
+3. **Reject**: do nothing, or ask someone with Netlify access to delete the submission. Nothing was ever public.
 4. **Remove later** (author's request, LGPD): delete the two files in a commit.
 
 Approvals run one at a time (`concurrency` in the workflow), so two can't take the same spot.
@@ -64,8 +64,10 @@ Approvals run one at a time (`concurrency` in the workflow), so two can't take t
 ### Setup
 
 - Netlify: form detection enabled. It finds the form declared in `public/__forms.html`; its fields must match `src/lib/mural-submission.ts`.
+- Netlify: one form submission email notification for the `mural` form per moderator. Addresses outside the Netlify team work for free once their owner confirms them.
 - GitHub repository secret `NETLIFY_AUTH_TOKEN`: a Netlify personal access token that can read the site's form submissions.
 - GitHub repository variable `NETLIFY_SITE_ID`: the site ID from Netlify (Site configuration → Site details).
+- Each moderator is a GitHub collaborator with write access.
 
 In local development there is no Netlify Forms, so sending is simulated and the page says so.
 
@@ -80,4 +82,5 @@ CI (`.github/workflows/ci.yml`) runs the tests on every push, including one that
 - **One board that grows sideways.** The CACC wants a single board for everyone (about 30 students per year). It grows horizontally, not downward, because on a phone a vertical drag scrolls the page.
 - **Markers are matched by hue in OKLab.** Matching by full color distance turned muted purples black. CIELAB hue bends blues toward purple and left the CACC mascot halfway between the blue and purple markers. Background distance stays in CIELAB, where the level slider was tuned.
 - **Drawings and uploads are both PNG.** Storing strokes as vectors would add a second format with no gain on the board.
+- **Moderators work from email and GitHub, not the Netlify dashboard.** Netlify charges per team member and GitHub collaborators are free, so any number of moderators can approve. The submission code exists because the notification email may not show Netlify's submission ID.
 - **Netlify Forms instead of a backend.** The site has no database or login; Netlify Forms gives private storage, spam filtering and email notices for free. Identity is self-declared (name and entry year), checked by moderation.
