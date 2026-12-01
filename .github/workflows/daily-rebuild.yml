@@ -1,0 +1,20 @@
+name: Rebuild diário
+
+# Pages are static, but upcoming events and open opportunities depend on today's date in Belém. Rebuilding every day
+# at midnight there moves them along without a commit (see docs/ARCHITECTURE.md).
+on:
+  schedule:
+    # 03:00 UTC is midnight in Belém (UTC−3, no daylight saving time).
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger the Netlify build hook
+        env:
+          NETLIFY_BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: curl -fsS -X POST -d '{}' "$NETLIFY_BUILD_HOOK"
