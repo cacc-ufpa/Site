@@ -5,7 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import { DecodeText } from "@/components/site/DecodeText";
 import { CardArrow, CardMeta, Cover, PageHead } from "@/components/site/Shell";
 import { Button } from "@/components/ui/button";
-import { produtoAVenda, produtos, renderMarkdown, whatsappLink, type Produto } from "@/lib/content";
+import { produtoAVenda, produtos, whatsappLink, type Produto } from "@/lib/content";
 import { followPointer } from "@/components/site/spotlight";
 
 export const Route = createFileRoute("/lojinha")({
@@ -87,7 +87,7 @@ function Lojinha() {
                 <DialogDescription asChild>
                   <div
                     className="prose-cacc mt-4 text-sm"
-                    dangerouslySetInnerHTML={{ __html: renderMarkdown(sel.body).html }}
+                    dangerouslySetInnerHTML={{ __html: sel.html }}
                   />
                 </DialogDescription>
                 {sel.sizes.length > 0 && (

@@ -1,4 +1,4 @@
-import { parseFrontmatter } from "@/lib/content";
+import type { ContentFile } from "../../plugins/markdown-content";
 import { boardFor, type Rect } from "@/lib/mural-geometry";
 
 /** An approved contribution: the converted image and where its author placed it, in board units. */
@@ -11,14 +11,13 @@ export interface Contribution extends Rect {
 }
 
 const raw = import.meta.glob("/content/mural/*.md", {
-  query: "?raw",
+  query: "?content",
   import: "default",
   eager: true,
-}) as Record<string, string>;
+}) as Record<string, ContentFile>;
 
 export const contributions: Contribution[] = Object.entries(raw)
-  .map(([path, src]) => {
-    const { data } = parseFrontmatter(src);
+  .map(([path, { data }]) => {
     return {
       slug: path.split("/").pop()!.replace(/\.md$/, ""),
       name: String(data.name ?? ""),
