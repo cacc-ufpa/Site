@@ -61,11 +61,13 @@ export class Life {
         let neighbours = 0;
         for (let dy = -1; dy <= 1; dy++) {
           for (let dx = -1; dx <= 1; dx++) {
-            if (dx || dy) neighbours += alive[this.index(col + dx, row + dy)] ?? 0;
+            if (dx || dy)
+              neighbours += alive[this.index(col + dx, row + dy)] ?? 0;
           }
         }
         const i = row * cols + col;
-        const survives = neighbours === 3 || (neighbours === 2 && alive[i] === 1);
+        const survives =
+          neighbours === 3 || (neighbours === 2 && alive[i] === 1);
         next[i] = survives ? 1 : 0;
         brightness[i] = survives ? 1 : (brightness[i] ?? 0) * AFTERGLOW;
         if (survives) population++;

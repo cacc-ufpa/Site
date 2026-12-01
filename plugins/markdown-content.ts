@@ -66,7 +66,10 @@ export const CONTENT_QUERY = "?content";
 function parseFrontmatter(src: string): { data: Frontmatter; body: string } {
   const m = src.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
   if (!m) return { data: {}, body: src };
-  return { data: (parseYaml(m[1] ?? "") as Frontmatter | null) ?? {}, body: m[2] ?? "" };
+  return {
+    data: (parseYaml(m[1] ?? "") as Frontmatter | null) ?? {},
+    body: m[2] ?? "",
+  };
 }
 
 const slugify = (s: string) =>

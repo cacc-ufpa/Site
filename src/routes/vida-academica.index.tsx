@@ -1,7 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Notice, FilterChip, SectionHeader } from "@/components/site/Shell";
-import { AcademicPageCard, ManualListItem, MaterialCard } from "@/components/site/Cards";
+import {
+  AcademicPageCard,
+  ManualListItem,
+  MaterialCard,
+} from "@/components/site/Cards";
 import { ACERVO_CATEGORIAS, acervo, manuais } from "@/lib/content";
 import { paginasAcademicas } from "@/lib/portal-content";
 
@@ -34,8 +38,8 @@ function VidaAcademicaPage() {
           </div>
         ) : (
           <Notice>
-            Páginas sobre PPCs, estágio, TCC, calendário e outros procedimentos serão adicionadas
-            após conferência das informações oficiais.
+            Páginas sobre PPCs, estágio, TCC, calendário e outros procedimentos
+            serão adicionadas após conferência das informações oficiais.
           </Notice>
         )}
       </section>
@@ -49,7 +53,9 @@ function VidaAcademicaPage() {
             ))}
           </ul>
         ) : (
-          <Notice>Os manuais serão exibidos aqui quando forem cadastrados.</Notice>
+          <Notice>
+            Os manuais serão exibidos aqui quando forem cadastrados.
+          </Notice>
         )}
       </section>
 
@@ -60,7 +66,9 @@ function VidaAcademicaPage() {
 
 function AcervoSection() {
   const [categoria, setCategoria] = useState<string | null>(null);
-  const categorias = ACERVO_CATEGORIAS.filter((c) => acervo.some((r) => r.category === c));
+  const categorias = ACERVO_CATEGORIAS.filter((c) =>
+    acervo.some((r) => r.category === c),
+  );
   const exibidos = acervo.filter((r) => !categoria || r.category === categoria);
   return (
     <section className="mx-auto max-w-7xl px-4 pb-(--section-y) md:px-8">
@@ -73,7 +81,11 @@ function AcervoSection() {
             aria-label="Filtrar acervo por área"
           >
             {[null, ...categorias].map((c) => (
-              <FilterChip key={c ?? "all"} active={categoria === c} onClick={() => setCategoria(c)}>
+              <FilterChip
+                key={c ?? "all"}
+                active={categoria === c}
+                onClick={() => setCategoria(c)}
+              >
                 {c ?? "Tudo"}
               </FilterChip>
             ))}
@@ -85,7 +97,9 @@ function AcervoSection() {
           </div>
         </>
       ) : (
-        <Notice>Os materiais de estudo serão exibidos aqui quando forem cadastrados.</Notice>
+        <Notice>
+          Os materiais de estudo serão exibidos aqui quando forem cadastrados.
+        </Notice>
       )}
     </section>
   );

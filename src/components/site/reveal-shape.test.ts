@@ -28,7 +28,9 @@ describe("RevealShape", () => {
   });
 
   it("keeps its outline when drifting by 0 and changes it when drifting by 1", () => {
-    const shape = new RevealShape(sequence(0.9, 0.1, 0.7, 0.4, 0.99, 0.6, 0.2, 0.8));
+    const shape = new RevealShape(
+      sequence(0.9, 0.1, 0.7, 0.4, 0.99, 0.6, 0.2, 0.8),
+    );
     const before = angles.map((angle) => shape.scaleAt(angle));
 
     shape.drift(0);

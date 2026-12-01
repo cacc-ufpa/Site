@@ -15,7 +15,8 @@ const nitro = {
     // hourly and a stale one is served for at most a day. Nitro's `isr` rule would allow a year of staleness.
     "/**": {
       headers: {
-        "netlify-cdn-cache-control": "public, durable, max-age=3600, stale-while-revalidate=86400",
+        "netlify-cdn-cache-control":
+          "public, durable, max-age=3600, stale-while-revalidate=86400",
       },
     },
     "/acervo": movedTo("/vida-academica"),

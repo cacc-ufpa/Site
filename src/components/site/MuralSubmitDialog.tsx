@@ -2,11 +2,20 @@ import { useId, useState, type ComponentProps, type FormEvent } from "react";
 import { CircleAlert, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import type { Rect } from "@/lib/mural-geometry";
-import { invalidFields, submitContribution, type SubmissionField } from "@/lib/mural-submission";
+import {
+  invalidFields,
+  submitContribution,
+  type SubmissionField,
+} from "@/lib/mural-submission";
 
 const FIELD_CLASS =
   "rounded-none border-paper/30 bg-transparent text-paper focus-visible:ring-neon aria-invalid:border-destructive aria-invalid:focus-visible:ring-destructive";
@@ -75,11 +84,16 @@ export function MuralSubmitDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-md rounded-none border border-border bg-background">
-        <DialogTitle className="display text-display-sm">Enviar para o mural</DialogTitle>
+        <DialogTitle className="display text-display-sm">
+          Enviar para o mural
+        </DialogTitle>
         <DialogDescription className="text-sm text-paper/70">
           O CACC revisa cada contribuição antes de publicá-la.
         </DialogDescription>
-        <form onSubmit={(event) => void submit(event)} className="mt-2 flex flex-col gap-4">
+        <form
+          onSubmit={(event) => void submit(event)}
+          className="mt-2 flex flex-col gap-4"
+        >
           <label className="flex flex-col gap-2 text-xs uppercase text-paper/60">
             Nome
             <Field
@@ -115,7 +129,8 @@ export function MuralSubmitDialog({
               onCheckedChange={(value) => setConsent(value === true)}
               className="mt-0.5 rounded-none border-paper/60 data-[state=checked]:border-neon data-[state=checked]:bg-neon data-[state=checked]:text-ink"
             />
-            Autorizo que meu nome, minha turma e minha contribuição fiquem públicos no site do CACC.
+            Autorizo que meu nome, minha turma e minha contribuição fiquem
+            públicos no site do CACC.
           </label>
           {error && (
             <p role="alert" className="text-sm text-coral">

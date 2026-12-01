@@ -5,7 +5,13 @@
 
 import { rm } from "node:fs/promises";
 import { matchesContribution } from "../src/lib/mural-submission.ts";
-import { contentPath, imagePath, readApproved, report, runAsScript } from "./mural-files.ts";
+import {
+  contentPath,
+  imagePath,
+  readApproved,
+  report,
+  runAsScript,
+} from "./mural-files.ts";
 
 export interface Removal {
   slug: string;
@@ -14,8 +20,11 @@ export interface Removal {
 }
 
 export async function remove(reference: string): Promise<Removal> {
-  const matches = (await readApproved()).filter((c) => matchesContribution(reference, c));
-  if (matches.length === 0) throw new Error(`No approved contribution matches "${reference}"`);
+  const matches = (await readApproved()).filter((c) =>
+    matchesContribution(reference, c),
+  );
+  if (matches.length === 0)
+    throw new Error(`No approved contribution matches "${reference}"`);
   if (matches.length > 1)
     throw new Error(
       `"${reference}" matches ${matches.length} contributions (${matches.map((c) => c.slug).join(", ")}); use the slug`,
@@ -29,7 +38,9 @@ export async function remove(reference: string): Promise<Removal> {
 async function main() {
   const reference = process.argv[2]?.trim();
   if (!reference)
-    throw new Error("Usage: node scripts/mural-remove.ts <code-slug-or-submission-id>");
+    throw new Error(
+      "Usage: node scripts/mural-remove.ts <code-slug-or-submission-id>",
+    );
   const { slug, submission } = await remove(reference);
   const summary = submission
     ? `Removida: ${slug}.`

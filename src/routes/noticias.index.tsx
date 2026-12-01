@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Notice, FilterChip, PageHead } from "@/components/site/Shell";
 import { NewsCard } from "@/components/site/Cards";
@@ -21,7 +21,9 @@ export const Route = createFileRoute("/noticias/")({
 function NoticiasPage() {
   const [categoria, setCategoria] = useState("Todas");
   const categorias = ["Todas", ...new Set(noticias.map((n) => n.category))];
-  const exibidas = noticias.filter((n) => categoria === "Todas" || categoria === n.category);
+  const exibidas = noticias.filter(
+    (n) => categoria === "Todas" || categoria === n.category,
+  );
 
   return (
     <>
@@ -33,7 +35,11 @@ function NoticiasPage() {
           aria-label="Filtrar notícias por categoria"
         >
           {categorias.map((c) => (
-            <FilterChip key={c} active={categoria === c} onClick={() => setCategoria(c)}>
+            <FilterChip
+              key={c}
+              active={categoria === c}
+              onClick={() => setCategoria(c)}
+            >
               {c}
             </FilterChip>
           ))}

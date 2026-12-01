@@ -14,10 +14,10 @@ status: "past"
 Venha prestigiar a Defesa de Qualificação de Doutorado de **Rafael Veiga Teixeira e Silva**!
 
 - Orientador: Denis Lima do Rosário
-- Banca Examinadora: 
-    - Eduardo Coelho Cerqueira
-    - Iago Lins de Mendeiros
-    - Allan Mariano de Souza
-    - Antônio Alfredo Ferreira Loureiro
+- Banca Examinadora:
+  - Eduardo Coelho Cerqueira
+  - Iago Lins de Mendeiros
+  - Allan Mariano de Souza
+  - Antônio Alfredo Ferreira Loureiro
 
 Participe desse momento importante para a pesquisa e a trajetória acadêmica do nosso discente! Venha prestigiar e apoiar mais essa conquista!

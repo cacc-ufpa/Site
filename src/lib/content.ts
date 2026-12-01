@@ -1,4 +1,8 @@
-import type { ContentFile, Frontmatter, Heading } from "../../plugins/markdown-content";
+import type {
+  ContentFile,
+  Frontmatter,
+  Heading,
+} from "../../plugins/markdown-content";
 
 /* Markdown files are discovered and parsed at build time; see plugins/markdown-content.ts. */
 const raw = {
@@ -37,7 +41,11 @@ const raw = {
     import: "default",
     eager: true,
   }),
-  site: import.meta.glob("/content/site.md", { query: "?content", import: "default", eager: true }),
+  site: import.meta.glob("/content/site.md", {
+    query: "?content",
+    import: "default",
+    eager: true,
+  }),
 } as Record<string, Record<string, ContentFile>>;
 
 function load<T>(
@@ -51,7 +59,8 @@ function load<T>(
 }
 
 const str = (v: unknown) => (v == null ? "" : String(v));
-const arr = <T = string>(v: unknown): T[] => (Array.isArray(v) ? (v as T[]) : []);
+const arr = <T = string>(v: unknown): T[] =>
+  Array.isArray(v) ? (v as T[]) : [];
 /** Keeps only absolute http(s) links, so a typo never becomes a relative or script URL. */
 export const httpUrl = (v: unknown): string => {
   const url = str(v).trim();
@@ -109,7 +118,13 @@ export type Manual = {
   html: string;
   headings: Heading[];
 };
-export type Aviso = { slug: string; title: string; date: string; important: boolean; html: string };
+export type Aviso = {
+  slug: string;
+  title: string;
+  date: string;
+  important: boolean;
+  html: string;
+};
 export type Produto = {
   slug: string;
   title: string;
@@ -142,7 +157,8 @@ export const eventos: Evento[] = load("eventos", (d, { body }, slug) => ({
   organizer: str(d.organizer),
   image: str(d.image),
   url: httpUrl(d.url),
-  past: d.status === "past" || (d.status !== "upcoming" && str(d.date) < today()),
+  past:
+    d.status === "past" || (d.status !== "upcoming" && str(d.date) < today()),
 })).sort((a, b) => a.date.localeCompare(b.date));
 export const proximosEventos = eventos.filter((e) => !e.past);
 export const eventosPassados = eventos.filter((e) => e.past).reverse();
@@ -156,7 +172,10 @@ export const projetos: Projeto[] = load("projetos", (d, _b, slug) => ({
   url: httpUrl(d.url),
   featured: !!d.featured,
   month_project: !!d.month_project,
-})).sort((a, b) => Number(b.featured) - Number(a.featured) || a.title.localeCompare(b.title));
+})).sort(
+  (a, b) =>
+    Number(b.featured) - Number(a.featured) || a.title.localeCompare(b.title),
+);
 
 export const ACERVO_CATEGORIAS = [
   "Introdução à Computação",
@@ -179,16 +198,19 @@ export const acervo: Recurso[] = load("acervo", (d, _b, slug) => ({
   image: str(d.image),
 }));
 
-export const manuais: Manual[] = load("manuais", (d, { html, headings }, slug) => ({
-  slug,
-  html,
-  headings,
-  title: str(d.title),
-  description: str(d.description),
-  category: str(d.category) || "Geral",
-  updated: str(d.updated),
-  related: arr(d.related),
-}));
+export const manuais: Manual[] = load(
+  "manuais",
+  (d, { html, headings }, slug) => ({
+    slug,
+    html,
+    headings,
+    title: str(d.title),
+    description: str(d.description),
+    category: str(d.category) || "Geral",
+    updated: str(d.updated),
+    related: arr(d.related),
+  }),
+);
 
 export const avisos: Aviso[] = load("avisos", (d, { html }, slug) => ({
   slug,

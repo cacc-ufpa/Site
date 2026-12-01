@@ -10,7 +10,9 @@ async function trimmedPng(
 ): Promise<{ blob: Blob; width: number; height: number } | null> {
   const context = canvas.getContext("2d");
   if (!context) return null;
-  const bounds = trimBounds(context.getImageData(0, 0, canvas.width, canvas.height));
+  const bounds = trimBounds(
+    context.getImageData(0, 0, canvas.width, canvas.height),
+  );
   if (!bounds) return null;
   const trimmed = document.createElement("canvas");
   trimmed.width = bounds.width;
@@ -28,7 +30,9 @@ async function trimmedPng(
       bounds.width,
       bounds.height,
     );
-  const blob = await new Promise<Blob | null>((resolve) => trimmed.toBlob(resolve, "image/png"));
+  const blob = await new Promise<Blob | null>((resolve) =>
+    trimmed.toBlob(resolve, "image/png"),
+  );
   return blob && { blob, width: bounds.width, height: bounds.height };
 }
 
@@ -71,10 +75,19 @@ export function ContributionActions({
 
   return (
     <div className="flex flex-wrap gap-3">
-      <Button size="cta" disabled={disabled} onClick={() => void placeOnMural()}>
+      <Button
+        size="cta"
+        disabled={disabled}
+        onClick={() => void placeOnMural()}
+      >
         Colocar no mural <ArrowRight />
       </Button>
-      <Button size="cta" variant="outline" disabled={disabled} onClick={() => void download()}>
+      <Button
+        size="cta"
+        variant="outline"
+        disabled={disabled}
+        onClick={() => void download()}
+      >
         Baixar <ArrowDownToLine />
       </Button>
     </div>

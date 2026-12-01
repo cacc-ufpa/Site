@@ -6,4 +6,3 @@ description: "Plataforma gratuita de aprendizagem por desafios Capture The Flag 
 url: "https://learn.cylabacademy.org/"
 image: "https://www.cylab.cmu.edu/_files/images/news/2023/0220-hd-picoctf-logo-fix.jpg"
 ---
-

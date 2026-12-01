@@ -6,7 +6,14 @@ import { FilterChip, SectionHeader } from "@/components/site/Shell";
 import { WHITEBOARD_CLASS } from "@/components/site/board";
 import { Button } from "@/components/ui/button";
 import { MuralSubmitDialog } from "@/components/site/MuralSubmitDialog";
-import { BOARD, contributions, getDraft, setDraft, turmas, type Draft } from "@/lib/mural";
+import {
+  BOARD,
+  contributions,
+  getDraft,
+  setDraft,
+  turmas,
+  type Draft,
+} from "@/lib/mural";
 import {
   VIEWPORT_ASPECT,
   canPlace,
@@ -25,7 +32,8 @@ import {
 } from "@/lib/mural-geometry";
 
 /** Hover only darkens, with no movement: the buttons sit right next to the selection being edited. */
-const PLACEMENT_BUTTON_CLASS = "size-8 rounded-none shadow-none hover:brightness-90";
+const PLACEMENT_BUTTON_CLASS =
+  "size-8 rounded-none shadow-none hover:brightness-90";
 
 /** Pointer travel, in pixels, under which a press counts as a click instead of a pan. */
 const CLICK_SLOP = 6;
@@ -47,7 +55,8 @@ const contains = (r: Rect, p: Point) =>
 
 /** What dragging the draft's selection box is doing: moving it, or resizing it from a corner. */
 type Gesture =
-  { kind: "move"; start: Point; origin: Rect } | { kind: "resize"; corner: Corner; origin: Rect };
+  | { kind: "move"; start: Point; origin: Rect }
+  | { kind: "resize"; corner: Corner; origin: Rect };
 
 /**
  * Home section with the whole board and zoom. When a contribution is waiting (see `setDraft`), it arrives selected
@@ -59,7 +68,9 @@ export function Mural() {
   const viewRef = useRef(view);
   viewRef.current = view;
   const [turma, setTurma] = useState<string | null>(null);
-  const [inspected, setInspected] = useState<(typeof contributions)[number] | null>(null);
+  const [inspected, setInspected] = useState<
+    (typeof contributions)[number] | null
+  >(null);
   const [draft, setDraftState] = useState<Draft | null>(getDraft);
   const [placed, setPlaced] = useState<Rect | null>(() => {
     if (!draft) return null;
@@ -67,10 +78,15 @@ export function Mural() {
     // A random free spot rather than the most central one: people who confirm without moving their contribution
     // would otherwise all ask for the same area.
     const spots = freeSpots(size, contributions, BOARD);
-    return spots[Math.floor(Math.random() * spots.length)] ?? { x: 0, y: 0, ...size };
+    return (
+      spots[Math.floor(Math.random() * spots.length)] ?? { x: 0, y: 0, ...size }
+    );
   });
   const initialFocus = useRef(
-    placed && { x: placed.x + placed.width / 2, y: placed.y + placed.height / 2 },
+    placed && {
+      x: placed.x + placed.width / 2,
+      y: placed.y + placed.height / 2,
+    },
   );
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
@@ -86,7 +102,9 @@ export function Mural() {
   useEffect(() => {
     const viewport = viewportRef.current;
     if (!viewport) return;
-    setView(zoomedOutView(viewportSize(), BOARD, initialFocus.current ?? undefined));
+    setView(
+      zoomedOutView(viewportSize(), BOARD, initialFocus.current ?? undefined),
+    );
     // The zoom limits depend on the viewport size, so a resize re-applies them.
     const resize = new ResizeObserver(() =>
       setView((v) => v && clampView(v, viewportSize(), BOARD)),
@@ -122,7 +140,9 @@ export function Mural() {
     }
     pointers.current.set(event.pointerId, p);
     travel.current += Math.hypot(p.x - previous.x, p.y - previous.y);
-    const [other] = [...pointers.current].filter(([id]) => id !== event.pointerId);
+    const [other] = [...pointers.current].filter(
+      ([id]) => id !== event.pointerId,
+    );
     if (other) {
       // Pinch: scale by the change in finger distance, around the midpoint, and follow the midpoint as it moves.
       const [, o] = other;
@@ -157,7 +177,8 @@ export function Mural() {
   function onPointerUp(event: PointerEvent) {
     const wasLast = pointers.current.size === 1;
     pointers.current.delete(event.pointerId);
-    if (wasLast && travel.current <= CLICK_SLOP) setInspected(contributionAt(local(event)));
+    if (wasLast && travel.current <= CLICK_SLOP)
+      setInspected(contributionAt(local(event)));
   }
 
   function startGesture(event: PointerEvent, next: Gesture) {
@@ -175,7 +196,12 @@ export function Mural() {
     const point = toBoard(v, local(event));
     setPlaced(
       current.kind === "move"
-        ? moveWithin(current.origin, point.x - current.start.x, point.y - current.start.y, BOARD)
+        ? moveWithin(
+            current.origin,
+            point.x - current.start.x,
+            point.y - current.start.y,
+            BOARD,
+          )
         : resizeFromCorner(current.origin, current.corner, point, BOARD),
     );
   }
@@ -193,7 +219,17 @@ export function Mural() {
 
   function zoomBy(factor: number) {
     const size = viewportSize();
-    setView((v) => v && zoomAt(v, factor, { x: size.width / 2, y: size.height / 2 }, size, BOARD));
+    setView(
+      (v) =>
+        v &&
+        zoomAt(
+          v,
+          factor,
+          { x: size.width / 2, y: size.height / 2 },
+          size,
+          BOARD,
+        ),
+    );
   }
 
   const placedValid = !!placed && canPlace(placed, contributions, BOARD);
@@ -209,7 +245,9 @@ export function Mural() {
         }
       : null;
   const buttonBelow =
-    !!screen && !!viewportRef.current && screen.top + screen.height + 44 <= viewportSize().height;
+    !!screen &&
+    !!viewportRef.current &&
+    screen.top + screen.height + 44 <= viewportSize().height;
 
   return (
     <section
@@ -232,7 +270,11 @@ export function Mural() {
             Todas as turmas
           </FilterChip>
           {turmas.map((t) => (
-            <FilterChip key={t} active={turma === t} onClick={() => setTurma(t)}>
+            <FilterChip
+              key={t}
+              active={turma === t}
+              onClick={() => setTurma(t)}
+            >
               Turma {t}
             </FilterChip>
           ))}
@@ -246,7 +288,9 @@ export function Mural() {
         onPointerUp={onPointerUp}
         onPointerCancel={(event) => pointers.current.delete(event.pointerId)}
         // Touch fires a leave after every tap, which would erase the name the tap just showed.
-        onPointerLeave={(event) => event.pointerType === "mouse" && setInspected(null)}
+        onPointerLeave={(event) =>
+          event.pointerType === "mouse" && setInspected(null)
+        }
         style={{ aspectRatio: VIEWPORT_ASPECT }}
         className={`relative w-full cursor-grab touch-pan-y select-none overflow-hidden active:cursor-grabbing ${WHITEBOARD_CLASS}`}
       >
@@ -313,7 +357,11 @@ export function Mural() {
                   key={corner}
                   aria-hidden="true"
                   onPointerDown={(event) =>
-                    startGesture(event, { kind: "resize", corner, origin: placed })
+                    startGesture(event, {
+                      kind: "resize",
+                      corner,
+                      origin: placed,
+                    })
                   }
                   onPointerMove={onGestureMove}
                   onPointerUp={endGesture}
@@ -331,7 +379,9 @@ export function Mural() {
                   Math.max(screen.left + screen.width / 2, 40),
                   viewportSize().width - 40,
                 ),
-                top: buttonBelow ? screen.top + screen.height + 12 : Math.max(8, screen.top - 44),
+                top: buttonBelow
+                  ? screen.top + screen.height + 12
+                  : Math.max(8, screen.top - 44),
               }}
             >
               <Button
@@ -340,7 +390,9 @@ export function Mural() {
                 onClick={() => setSubmitting(true)}
                 aria-label="Confirmar"
                 title={
-                  placedValid ? "Confirmar" : "Não cabe aqui: está em cima de outra contribuição"
+                  placedValid
+                    ? "Confirmar"
+                    : "Não cabe aqui: está em cima de outra contribuição"
                 }
                 className={`${PLACEMENT_BUTTON_CLASS} hover:bg-primary`}
               >
@@ -371,7 +423,11 @@ export function Mural() {
         </p>
         <div className="flex gap-1">
           {[
-            { label: "Diminuir zoom", icon: Minus, onClick: () => zoomBy(1 / 1.4) },
+            {
+              label: "Diminuir zoom",
+              icon: Minus,
+              onClick: () => zoomBy(1 / 1.4),
+            },
             { label: "Aumentar zoom", icon: Plus, onClick: () => zoomBy(1.4) },
           ].map(({ label, icon: Icon, onClick }) => (
             <button

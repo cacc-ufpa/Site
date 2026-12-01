@@ -64,4 +64,4 @@ O portal oficial dispõe de tutoriais específicos para **Linux GNOME**, **Linux
 4. [CTIC/UFPA — Tutorial Android (PDF)](https://drive.google.com/file/d/1woRKEdfgoC-u6DRn1HkK5r4KmZgYE0wm/view).
 5. [CTIC/UFPA — Tutorial Windows 11 (PDF)](https://drive.google.com/file/d/1H2LOl3VqYum5IgKBGno4xcqxtVMWnhAV/view).
 
-*Resumo elaborado pelo CACC; a documentação técnica oficial é mantida pelo CTIC/UFPA.*
+_Resumo elaborado pelo CACC; a documentação técnica oficial é mantida pelo CTIC/UFPA._

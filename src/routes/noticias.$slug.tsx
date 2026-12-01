@@ -15,7 +15,10 @@ export const Route = createFileRoute("/noticias/$slug")({
           { name: "description", content: loaderData.description },
           { property: "og:type", content: "article" },
         ]
-      : [{ title: "Notícia não encontrada — CACC" }, { name: "robots", content: "noindex" }],
+      : [
+          { title: "Notícia não encontrada — CACC" },
+          { name: "robots", content: "noindex" },
+        ],
   }),
   component: NoticiaPage,
 });
@@ -35,7 +38,9 @@ function NoticiaPage() {
       headings={noticia.headings}
       extra={
         noticia.author ? (
-          <span className="text-xs text-paper/60">Publicado por: {noticia.author}</span>
+          <span className="text-xs text-paper/60">
+            Publicado por: {noticia.author}
+          </span>
         ) : undefined
       }
     />

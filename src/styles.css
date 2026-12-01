@@ -29,11 +29,19 @@
   --animate-float: float 5s ease-in-out infinite;
   /* The arrow leaves through its tip and comes back from its tail, as if passing through the button. */
   @keyframes arrow-through {
-    45% { translate: 0.7em -0.7em; opacity: 0; }
-    55% { translate: -0.7em 0.7em; opacity: 0; }
+    45% {
+      translate: 0.7em -0.7em;
+      opacity: 0;
+    }
+    55% {
+      translate: -0.7em 0.7em;
+      opacity: 0;
+    }
   }
   @keyframes float {
-    50% { translate: 0 -10px; }
+    50% {
+      translate: 0 -10px;
+    }
   }
 }
 
@@ -80,17 +88,25 @@
   --header-offset: calc(var(--header-h) + 2 * var(--header-float));
   --section-y: 2rem;
   --hero-shadow: 0 2px 24px rgb(0 0 0 / 0.6);
-  --neon: #C298F0;
+  --neon: #c298f0;
   --deep: oklch(0.24 0 0);
   --ink: #121212;
-  --paper: #F2F2F2;
-  --violet: #A3A3A3;
+  --paper: #f2f2f2;
+  --violet: #a3a3a3;
   --coral: var(--violet);
   --project-blue: oklch(0.23 0 0);
   --project-gradient: linear-gradient(135deg, var(--ink), var(--deep));
-  --project-gradient-alt: linear-gradient(135deg, var(--ink), var(--project-blue));
+  --project-gradient-alt: linear-gradient(
+    135deg,
+    var(--ink),
+    var(--project-blue)
+  );
   /* The accent marks highlights, so only the project of the month gets an accent-tinted card. */
-  --project-gradient-featured: linear-gradient(135deg, var(--ink), color-mix(in oklab, var(--neon) 35%, var(--ink)));
+  --project-gradient-featured: linear-gradient(
+    135deg,
+    var(--ink),
+    color-mix(in oklab, var(--neon) 35%, var(--ink))
+  );
 
   --background: var(--ink);
   --foreground: var(--paper);
@@ -116,22 +132,43 @@
 }
 
 @layer base {
-  * { border-color: var(--color-border); }
-  html { scroll-behavior: smooth; }
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
-   -webkit-font-smoothing: antialiased;
-   font-size: var(--text-base);
-   line-height: var(--text-base--line-height);
+    -webkit-font-smoothing: antialiased;
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
   }
-  :focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
-  ::selection { background: var(--neon); color: var(--ink); }
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--neon);
+    color: var(--ink);
+  }
   @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-    ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none !important;
+    }
   }
 }
 
@@ -163,24 +200,38 @@
   }
 }
 @keyframes reveal {
-  from { opacity: 0; translate: 0 2rem; }
+  from {
+    opacity: 0;
+    translate: 0 2rem;
+  }
 }
 /*
  * DecodeText: until it decodes, the text is transparent rather than hidden, so it stays in the accessibility tree.
  * The delayed animation shows it anyway when JavaScript never runs. Reduced motion and print show it right away.
  */
 @media screen and (prefers-reduced-motion: no-preference) {
-  [data-decode="pending"] { opacity: 0; animation: decode-fallback 0s 2s forwards; }
-  [data-decode="waiting"] { opacity: 0; }
+  [data-decode="pending"] {
+    opacity: 0;
+    animation: decode-fallback 0s 2s forwards;
+  }
+  [data-decode="waiting"] {
+    opacity: 0;
+  }
 }
 @keyframes decode-fallback {
-  to { opacity: 1; }
+  to {
+    opacity: 1;
+  }
 }
 /*
  * A scrambled character keeps the real one's width: the real character is laid out but hidden, and the glyph is drawn
  * over it, centered, so the title never reflows while decoding.
  */
-.decode-glyph { position: relative; display: inline-block; visibility: hidden; }
+.decode-glyph {
+  position: relative;
+  display: inline-block;
+  visibility: hidden;
+}
 .decode-glyph::after {
   content: attr(data-glyph);
   visibility: visible;
@@ -191,68 +242,169 @@
   opacity: 0.55;
 }
 /* Page change: the old page fades out quickly and the new one fades in while rising, like the scroll reveal. */
-::view-transition-old(root) { animation: page-out 150ms ease-in both; }
-::view-transition-new(root) { animation: page-in 250ms ease-out both; }
+::view-transition-old(root) {
+  animation: page-out 150ms ease-in both;
+}
+::view-transition-new(root) {
+  animation: page-in 250ms ease-out both;
+}
 /*
  * The home cover is full-bleed from the top of the viewport: rising with the page would open a dark strip above
  * the image that then closes. It gets its own transition, so it only fades in place.
  */
-.home-cover { view-transition-name: home-cover; }
-::view-transition-old(home-cover) { animation: page-out 150ms ease-in both; }
-::view-transition-new(home-cover) { animation: page-fade-in 250ms ease-out both; }
+.home-cover {
+  view-transition-name: home-cover;
+}
+::view-transition-old(home-cover) {
+  animation: page-out 150ms ease-in both;
+}
+::view-transition-new(home-cover) {
+  animation: page-fade-in 250ms ease-out both;
+}
 /*
  * Transition layers stack old-page names first and new-only names after them, so the cover (new-only when arriving
  * home) would be drawn over the header for the whole transition. Pin the header on top.
  */
-::view-transition-group(site-header) { z-index: 1; }
+::view-transition-group(site-header) {
+  z-index: 1;
+}
 /* The active nav link's underline keeps one name across pages, so the transition slides it to the new link. */
-.nav-underline { view-transition-name: nav-underline; }
-::view-transition-group(nav-underline) { z-index: 2; animation-duration: 300ms; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+.nav-underline {
+  view-transition-name: nav-underline;
+}
+::view-transition-group(nav-underline) {
+  z-index: 2;
+  animation-duration: 300ms;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
 @keyframes page-out {
-  to { opacity: 0; }
+  to {
+    opacity: 0;
+  }
 }
 @keyframes page-in {
-  from { opacity: 0; translate: 0 1rem; }
+  from {
+    opacity: 0;
+    translate: 0 1rem;
+  }
 }
 @keyframes page-fade-in {
-  from { opacity: 0; }
+  from {
+    opacity: 0;
+  }
 }
 @utility grid-paper {
   background-image:
-    linear-gradient(color-mix(in oklab, currentColor 9%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in oklab, currentColor 9%, transparent) 1px, transparent 1px);
+    linear-gradient(
+      color-mix(in oklab, currentColor 9%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in oklab, currentColor 9%, transparent) 1px,
+      transparent 1px
+    );
   background-size: 24px 24px;
 }
 @utility prose-cacc {
-  & h2 { font-family: var(--font-display); font-weight: 800; font-size: var(--text-display-sm); line-height: var(--text-display-sm--line-height); margin: 2.5rem 0 1rem; scroll-margin-top: 6rem; }
-  & h3 { font-weight: 700; font-size: var(--text-xl); margin: 1.75rem 0 0.5rem; }
-  & p { margin: 0 0 1rem; }
-  & ul { list-style: square; padding-left: 1.4rem; margin: 0 0 1rem; }
-  & ol { list-style: decimal; padding-left: 1.6rem; margin: 0 0 1rem; }
-   & ol li::marker { font-family: var(--font-display); font-weight: 700; color: var(--neon); }
-  & li { margin: 0.3rem 0; }
-  & a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--violet); }
-  & code { font-family: var(--font-mono); font-size: 0.9em; background: var(--muted); padding: 0.1em 0.35em; }
-  & pre { background: var(--ink); color: var(--neon); padding: 1rem; overflow-x: auto; margin: 0 0 1rem; }
-  & pre code { background: transparent; }
-  & blockquote { border-left: 6px solid var(--coral); background: color-mix(in oklab, var(--coral) 14%, transparent); padding: 0.75rem 1rem; margin: 0 0 1.5rem; }
-  & blockquote p { margin: 0; }
-  & img { max-width: 100%; margin: 1rem 0; }
-  & strong { font-weight: 700; }
+  & h2 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: var(--text-display-sm);
+    line-height: var(--text-display-sm--line-height);
+    margin: 2.5rem 0 1rem;
+    scroll-margin-top: 6rem;
+  }
+  & h3 {
+    font-weight: 700;
+    font-size: var(--text-xl);
+    margin: 1.75rem 0 0.5rem;
+  }
+  & p {
+    margin: 0 0 1rem;
+  }
+  & ul {
+    list-style: square;
+    padding-left: 1.4rem;
+    margin: 0 0 1rem;
+  }
+  & ol {
+    list-style: decimal;
+    padding-left: 1.6rem;
+    margin: 0 0 1rem;
+  }
+  & ol li::marker {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--neon);
+  }
+  & li {
+    margin: 0.3rem 0;
+  }
+  & a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--violet);
+  }
+  & code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    background: var(--muted);
+    padding: 0.1em 0.35em;
+  }
+  & pre {
+    background: var(--ink);
+    color: var(--neon);
+    padding: 1rem;
+    overflow-x: auto;
+    margin: 0 0 1rem;
+  }
+  & pre code {
+    background: transparent;
+  }
+  & blockquote {
+    border-left: 6px solid var(--coral);
+    background: color-mix(in oklab, var(--coral) 14%, transparent);
+    padding: 0.75rem 1rem;
+    margin: 0 0 1.5rem;
+  }
+  & blockquote p {
+    margin: 0;
+  }
+  & img {
+    max-width: 100%;
+    margin: 1rem 0;
+  }
+  & strong {
+    font-weight: 700;
+  }
 }
 
 /* Its own view-transition name takes the header out of the page snapshot, so it stays still while pages change. */
-.site-header { position: sticky; top: 0; z-index: 40; height: var(--header-h); pointer-events: none; view-transition-name: site-header; }
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: var(--header-h);
+  pointer-events: none;
+  view-transition-name: site-header;
+}
 .site-header-bar {
   pointer-events: auto;
   width: fit-content;
   max-width: calc(100% - 2 * var(--header-float));
   margin-inline: auto var(--header-float);
   border: 1px solid transparent;
-  transition: translate 0.3s, background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
+  transition:
+    translate 0.3s,
+    background-color 0.3s,
+    border-color 0.3s,
+    box-shadow 0.3s;
 }
 @media (min-width: 80rem) {
-  .site-header-bar { margin-inline: auto; }
+  .site-header-bar {
+    margin-inline: auto;
+  }
 }
 .site-header[data-floating] .site-header-bar {
   translate: 0 var(--header-float);
@@ -272,20 +424,44 @@
   background-color: var(--ink);
 }
 /* Lifts the hero mascot off its background image. */
-.hero-image-shadow { filter: drop-shadow(var(--hero-shadow)); }
+.hero-image-shadow {
+  filter: drop-shadow(var(--hero-shadow));
+}
 /* A dark halo hugging each letter, so body text stays legible over the revealed bits. */
-.hero-text-halo { text-shadow: 0 0 6px var(--ink), 0 0 12px var(--ink), 0 0 24px var(--ink); }
-.project-card { background: var(--project-gradient); }
-.project-card-alt { background: var(--project-gradient-alt); }
-.project-card-featured { background: var(--project-gradient-featured); --spot-color: var(--neon); }
+.hero-text-halo {
+  text-shadow:
+    0 0 6px var(--ink),
+    0 0 12px var(--ink),
+    0 0 24px var(--ink);
+}
+.project-card {
+  background: var(--project-gradient);
+}
+.project-card-alt {
+  background: var(--project-gradient-alt);
+}
+.project-card-featured {
+  background: var(--project-gradient-featured);
+  --spot-color: var(--neon);
+}
 /* Spotlight that follows the pointer; --spot-x/--spot-y are set on pointermove. */
-@property --spot-x { syntax: "<length-percentage>"; inherits: true; initial-value: 50%; }
-@property --spot-y { syntax: "<length-percentage>"; inherits: true; initial-value: 50%; }
+@property --spot-x {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+@property --spot-y {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
 .card-spotlight {
   position: relative;
   /* Registered properties can be transitioned, so the glow eases after the pointer. Kept short: a longer trail
      leaves the circle visibly behind a fast-moving cursor. */
-  transition: --spot-x 0.15s ease-out, --spot-y 0.15s ease-out;
+  transition:
+    --spot-x 0.15s ease-out,
+    --spot-y 0.15s ease-out;
 }
 /*
  * Drawn over the content: card bodies have their own background, which would hide a glow placed behind them.
@@ -304,44 +480,81 @@
     var(--spot-color, white);
   mask-image: radial-gradient(
     560px circle at var(--spot-x) var(--spot-y),
-    rgb(0 0 0 / 1.000) 0%,
+    rgb(0 0 0 / 1) 0%,
     rgb(0 0 0 / 0.972) 7.5%,
     rgb(0 0 0 / 0.896) 15%,
     rgb(0 0 0 / 0.784) 22.5%,
     rgb(0 0 0 / 0.648) 30%,
-    rgb(0 0 0 / 0.500) 37.5%,
+    rgb(0 0 0 / 0.5) 37.5%,
     rgb(0 0 0 / 0.352) 45%,
     rgb(0 0 0 / 0.216) 52.5%,
     rgb(0 0 0 / 0.104) 60%,
     rgb(0 0 0 / 0.028) 67.5%,
-    rgb(0 0 0 / 0.000) 75%
+    rgb(0 0 0 / 0) 75%
   );
   opacity: 0;
   transition: opacity 0.6s ease-out;
 }
-.card-spotlight:hover::after { opacity: 0.075; }
+.card-spotlight:hover::after {
+  opacity: 0.075;
+}
 /* Kept faint because it sits behind the footer text. The grid wraps top to bottom, so those edges fade out to hide cells jumping across. */
 .life-background {
   opacity: 0.22;
   mask-image: linear-gradient(transparent, black 20%, black 80%, transparent);
 }
 /* Both hero bit layers fade out under the header so the nav links stay legible. */
-.home-cover { --below-header-fade: linear-gradient(transparent var(--header-h), black calc(var(--header-h) * 2.5)); }
+.home-cover {
+  --below-header-fade: linear-gradient(
+    transparent var(--header-h),
+    black calc(var(--header-h) * 2.5)
+  );
+}
 /* Dimmed toward the center, where the mascot and text sit, so it frames the content instead of running through it. */
 .binary-rain-background {
   opacity: 0.45;
-  mask-image: radial-gradient(ellipse at center, rgb(0 0 0 / 0.25) 15%, black 70%), var(--below-header-fade);
+  mask-image:
+    radial-gradient(ellipse at center, rgb(0 0 0 / 0.25) 15%, black 70%),
+    var(--below-header-fade);
   mask-composite: intersect;
 }
 /* Not dimmed at the center: the pointer decides where bits show. */
-.bit-reveal { mask-image: var(--below-header-fade); }
-.placeholder-art { background-image: var(--project-gradient); container-type: inline-size; }
-@container (max-width: 155px) {
-  .placeholder-art > svg { width: 24px; height: 24px; flex-shrink: 0; }
+.bit-reveal {
+  mask-image: var(--below-header-fade);
 }
-.notice-band { position: relative; overflow: hidden; }
-.notice-band::after { content: ""; position: absolute; right: 0; top: 0; width: 7%; height: 100%; background: repeating-linear-gradient(135deg, transparent 0 7px, var(--ink) 7px 11px); }
-.notice-band > div { padding-right: 9%; }
+.placeholder-art {
+  background-image: var(--project-gradient);
+  container-type: inline-size;
+}
+@container (max-width: 155px) {
+  .placeholder-art > svg {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+}
+.notice-band {
+  position: relative;
+  overflow: hidden;
+}
+.notice-band::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 7%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0 7px,
+    var(--ink) 7px 11px
+  );
+}
+.notice-band > div {
+  padding-right: 9%;
+}
 @media (max-width: 767px) {
-  .notice-band::after { width: 4%; }
+  .notice-band::after {
+    width: 4%;
+  }
 }

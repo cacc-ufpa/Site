@@ -31,7 +31,8 @@ async function netlify<T>(endpoint: string): Promise<T> {
   const response = await fetch(`https://api.netlify.com/api/v1${endpoint}`, {
     headers: { Authorization: `Bearer ${requireEnv("NETLIFY_AUTH_TOKEN")}` },
   });
-  if (!response.ok) throw new Error(`Netlify API ${endpoint}: ${response.status}`);
+  if (!response.ok)
+    throw new Error(`Netlify API ${endpoint}: ${response.status}`);
   return (await response.json()) as T;
 }
 
@@ -49,14 +50,16 @@ async function findSubmission(reference: string): Promise<NetlifySubmission> {
     );
     const found = batch.find((s) => matchesSubmission(reference, s));
     if (found) return found;
-    if (batch.length < 100) throw new Error(`Submission ${reference} not found on Netlify`);
+    if (batch.length < 100)
+      throw new Error(`Submission ${reference} not found on Netlify`);
   }
 }
 
 /** File fields arrive as an object with a temporary download URL (or, in older payloads, the URL itself). */
 function fileUrl(field: unknown): string {
   if (typeof field === "string") return field;
-  if (field && typeof field === "object" && "url" in field) return String(field.url);
+  if (field && typeof field === "object" && "url" in field)
+    return String(field.url);
   throw new Error("Submission has no image");
 }
 
@@ -68,7 +71,8 @@ async function download(url: string): Promise<Buffer> {
       headers: { Authorization: `Bearer ${requireEnv("NETLIFY_AUTH_TOKEN")}` },
     });
   }
-  if (!response.ok) throw new Error(`Image download failed: ${response.status}`);
+  if (!response.ok)
+    throw new Error(`Image download failed: ${response.status}`);
   return Buffer.from(await response.arrayBuffer());
 }
 
@@ -96,7 +100,10 @@ export interface Approval {
 }
 
 /** Turns a submission into content/mural/<slug>.md and public/images/mural/<slug>.png. */
-export async function approve(submission: NetlifySubmission, image: Buffer): Promise<Approval> {
+export async function approve(
+  submission: NetlifySubmission,
+  image: Buffer,
+): Promise<Approval> {
   if (submission.form_name !== MURAL_FORM)
     throw new Error(`Submission is from form "${submission.form_name}"`);
   const { data } = submission;
@@ -112,7 +119,8 @@ export async function approve(submission: NetlifySubmission, image: Buffer): Pro
     width: Number(data["width"]),
     height: Number(data["height"]),
   };
-  if (!Object.values(requested).every(Number.isFinite)) throw new Error("Invalid position");
+  if (!Object.values(requested).every(Number.isFinite))
+    throw new Error("Invalid position");
 
   const date = submission.created_at.slice(0, 10);
   const slug = `${date}-${slugify(name) || "contribuicao"}-${submission.id.slice(-6)}`;
@@ -121,7 +129,12 @@ export async function approve(submission: NetlifySubmission, image: Buffer): Pro
 
   // Re-encoding drops whatever the browser sent besides pixels (metadata, extra chunks) and caps the size.
   const { data: png, info } = await sharp(image)
-    .resize({ width: MAX_SIDE, height: MAX_SIDE, fit: "inside", withoutEnlargement: true })
+    .resize({
+      width: MAX_SIDE,
+      height: MAX_SIDE,
+      fit: "inside",
+      withoutEnlargement: true,
+    })
     .ensureAlpha()
     .png()
     .toBuffer({ resolveWithObject: true });
@@ -152,7 +165,10 @@ export async function approve(submission: NetlifySubmission, image: Buffer): Pro
 
 async function main() {
   const reference = process.argv[2]?.trim();
-  if (!reference) throw new Error("Usage: node scripts/mural-approve.ts <code-or-submission-id>");
+  if (!reference)
+    throw new Error(
+      "Usage: node scripts/mural-approve.ts <code-or-submission-id>",
+    );
   const submission = await findSubmission(reference);
   const { slug, rect, moved } = await approve(
     submission,

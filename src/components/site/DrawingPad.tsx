@@ -1,7 +1,16 @@
-import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type PointerEvent,
+  type ReactNode,
+} from "react";
 import { Trash2, Undo2 } from "lucide-react";
 import { WHITEBOARD_CLASS } from "@/components/site/board";
-import { ContributionActions, MarkerSwatches } from "@/components/site/contribution-controls";
+import {
+  ContributionActions,
+  MarkerSwatches,
+} from "@/components/site/contribution-controls";
 import { FilterChip } from "@/components/site/Shell";
 import type { Point } from "@/lib/mural-geometry";
 import { pullBrush } from "@/lib/stroke-smoothing";
@@ -32,7 +41,10 @@ const TOOL_BUTTON_CLASS =
   "inline-flex items-center gap-2 border border-paper/30 px-3 py-2 text-xs uppercase hover:border-neon disabled:pointer-events-none disabled:opacity-40";
 
 /** Strokes run through the midpoints between samples, so a fast hand draws curves instead of straight segments. */
-function drawStroke(context: CanvasRenderingContext2D, { points, color, width, erase }: Stroke) {
+function drawStroke(
+  context: CanvasRenderingContext2D,
+  { points, color, width, erase }: Stroke,
+) {
   const [first] = points;
   if (!first) return;
   context.globalCompositeOperation = erase ? "destination-out" : "source-over";
@@ -52,7 +64,12 @@ function drawStroke(context: CanvasRenderingContext2D, { points, color, width, e
   for (let i = 1; i < points.length - 1; i++) {
     const point = points[i]!;
     const next = points[i + 1]!;
-    context.quadraticCurveTo(point.x, point.y, (point.x + next.x) / 2, (point.y + next.y) / 2);
+    context.quadraticCurveTo(
+      point.x,
+      point.y,
+      (point.x + next.x) / 2,
+      (point.y + next.y) / 2,
+    );
   }
   const last = points[points.length - 1]!;
   context.lineTo(last.x, last.y);
@@ -106,13 +123,19 @@ export function DrawingPad({ header }: { header?: ReactNode }) {
     const stroke = current.current;
     if (!stroke) return;
     // Coalesced events carry the samples the browser merged between frames, which keeps fast strokes smooth.
-    for (const sample of event.nativeEvent.getCoalescedEvents?.() ?? [event.nativeEvent]) {
+    for (const sample of event.nativeEvent.getCoalescedEvents?.() ?? [
+      event.nativeEvent,
+    ]) {
       const point = toCanvas(sample);
       if (!stroke.stabilized) {
         stroke.points.push(point);
         continue;
       }
-      const brush = pullBrush(stroke.points[stroke.points.length - 1]!, point, STABILIZER_RADIUS);
+      const brush = pullBrush(
+        stroke.points[stroke.points.length - 1]!,
+        point,
+        STABILIZER_RADIUS,
+      );
       if (brush) stroke.points.push(brush);
     }
     paint();
@@ -132,7 +155,9 @@ export function DrawingPad({ header }: { header?: ReactNode }) {
       <div className="flex flex-col gap-6">
         {header}
         <fieldset className="flex flex-col gap-3">
-          <legend className="mb-3 text-xs uppercase text-paper/60">Ferramenta</legend>
+          <legend className="mb-3 text-xs uppercase text-paper/60">
+            Ferramenta
+          </legend>
           <div className="flex flex-wrap gap-2">
             <FilterChip active={!erasing} onClick={() => setErasing(false)}>
               Marcador
@@ -155,7 +180,9 @@ export function DrawingPad({ header }: { header?: ReactNode }) {
         </fieldset>
 
         <fieldset className="flex flex-col gap-3">
-          <legend className="mb-3 text-xs uppercase text-paper/60">Espessura</legend>
+          <legend className="mb-3 text-xs uppercase text-paper/60">
+            Espessura
+          </legend>
           <div className="flex flex-wrap gap-2">
             {THICKNESSES.map(({ label, width }) => (
               <FilterChip
@@ -188,7 +215,10 @@ export function DrawingPad({ header }: { header?: ReactNode }) {
           </button>
         </div>
 
-        <ContributionActions canvas={() => canvasRef.current} disabled={!hasInk} />
+        <ContributionActions
+          canvas={() => canvasRef.current}
+          disabled={!hasInk}
+        />
       </div>
 
       <div className="relative">

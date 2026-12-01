@@ -45,7 +45,9 @@ export function BinaryRainBackground() {
     const accentColor = styles.getPropertyValue("--neon").trim();
     const textColor = styles.getPropertyValue("--paper").trim();
     const font = `${FONT_PX}px ${styles.getPropertyValue("--font-mono").trim()}`;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     let rain = new BinaryRain(1, 1);
     /** How revealed each cell is, from 0 to 1: set by the pointer, then fading over time into a trail. */
     let revealed = new Float32Array(1);
@@ -79,7 +81,8 @@ export function BinaryRainBackground() {
         const col = i % rain.cols;
         const row = Math.floor(i / rain.cols);
         context.globalAlpha = value;
-        context.fillStyle = row === Math.floor(rain.heads[col]!) ? textColor : accentColor;
+        context.fillStyle =
+          row === Math.floor(rain.heads[col]!) ? textColor : accentColor;
         drawDigit(context, i);
       });
     };
@@ -110,7 +113,8 @@ export function BinaryRainBackground() {
         for (let col = firstCol; col <= lastCol; col++) {
           const dx = (col + 0.5) * COL_PX - x;
           const dy = (row + 0.5) * ROW_PX - y;
-          const distance = Math.hypot(dx, dy) / (radius * shape.scaleAt(Math.atan2(dy, dx)));
+          const distance =
+            Math.hypot(dx, dy) / (radius * shape.scaleAt(Math.atan2(dy, dx)));
           if (distance < 1) visit(col, row, distance);
         }
       }
@@ -136,7 +140,9 @@ export function BinaryRainBackground() {
         if (revealed[i]! >= MIN_REVEAL) lit = true;
       }
       if (hovering && pointer) {
-        strength = reducedMotion ? 1 : Math.min(1, strength + elapsed / REVEAL_GROW_MS);
+        strength = reducedMotion
+          ? 1
+          : Math.min(1, strength + elapsed / REVEAL_GROW_MS);
         stamp();
         lit = true;
       }
@@ -184,7 +190,10 @@ export function BinaryRainBackground() {
     const onPointerMove = (event: PointerEvent) => {
       if (event.pointerType === "touch") return;
       const bounds = canvas.getBoundingClientRect();
-      const next = { x: event.clientX - bounds.left, y: event.clientY - bounds.top };
+      const next = {
+        x: event.clientX - bounds.left,
+        y: event.clientY - bounds.top,
+      };
       if (pointer && hovering) {
         const moved = Math.hypot(next.x - pointer.x, next.y - pointer.y);
         shape.drift(Math.min(1, moved / RESHAPE_DISTANCE_PX));
@@ -206,7 +215,8 @@ export function BinaryRainBackground() {
     // With reduced motion, the warmed-up frame stays as a still pattern; the reveal still follows the pointer.
     const visibility = new IntersectionObserver(([entry]) => {
       cancelAnimationFrame(frame);
-      if (entry?.isIntersecting && !reducedMotion) frame = requestAnimationFrame(tick);
+      if (entry?.isIntersecting && !reducedMotion)
+        frame = requestAnimationFrame(tick);
     });
     visibility.observe(canvas);
     return () => {

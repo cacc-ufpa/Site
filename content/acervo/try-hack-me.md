@@ -6,4 +6,3 @@ description: "Plataforma de aprendizado interativo em cibersegurança, com trilh
 url: "https://tryhackme.com/"
 image: "https://razvioverflow.github.io/images/tryhackme/logo_0.png"
 ---
-

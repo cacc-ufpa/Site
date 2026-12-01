@@ -36,7 +36,10 @@ export function matchesSubmission(
 ): boolean {
   const wanted = reference.trim();
   if (!wanted) return false;
-  return submission.id === wanted || String(submission.data["code"] ?? "") === wanted.toUpperCase();
+  return (
+    submission.id === wanted ||
+    String(submission.data["code"] ?? "") === wanted.toUpperCase()
+  );
 }
 
 /**
@@ -66,7 +69,9 @@ export function invalidFields({
   const year = Number(turma);
   return [
     ...(name.trim() ? [] : (["name"] as const)),
-    ...(/^\d{4}$/.test(turma) && year >= 1970 && year <= CURRENT_YEAR ? [] : (["turma"] as const)),
+    ...(/^\d{4}$/.test(turma) && year >= 1970 && year <= CURRENT_YEAR
+      ? []
+      : (["turma"] as const)),
   ];
 }
 
@@ -91,6 +96,7 @@ export async function submitContribution({
   body.set("image", png, "contribuicao.png");
   if (import.meta.env.DEV) return "simulated";
   const response = await fetch(FORMS_ENDPOINT, { method: "POST", body });
-  if (!response.ok) throw new Error(`Netlify Forms answered ${response.status}`);
+  if (!response.ok)
+    throw new Error(`Netlify Forms answered ${response.status}`);
   return "sent";
 }

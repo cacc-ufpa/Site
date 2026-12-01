@@ -14,9 +14,18 @@ import {
 import { materialIcon } from "@/components/site/material-icon";
 import { BinaryRainBackground } from "@/components/site/BinaryRainBackground";
 import { Mural } from "@/components/site/Mural";
-import { acervo, avisos, manuais, projetos, proximosEventos } from "@/lib/content";
+import {
+  acervo,
+  avisos,
+  manuais,
+  projetos,
+  proximosEventos,
+} from "@/lib/content";
 
-import { PortalHomeNews, PortalHomeOpportunities } from "@/components/site/PortalHome";
+import {
+  PortalHomeNews,
+  PortalHomeOpportunities,
+} from "@/components/site/PortalHome";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -34,7 +43,10 @@ export const Route = createFileRoute("/")({
           "Notícias, eventos, oportunidades e informações acadêmicas para estudantes de Ciência da Computação da UFPA.",
       },
       { property: "og:url", content: "https://ufpacacc.com/" },
-      { property: "og:image", content: "https://ufpacacc.com/favicon-512x512.png" },
+      {
+        property: "og:image",
+        content: "https://ufpacacc.com/favicon-512x512.png",
+      },
     ],
     links: [{ rel: "canonical", href: "https://ufpacacc.com/" }],
   }),
@@ -88,7 +100,9 @@ function Home() {
 
         <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-4 py-10 text-center md:px-8 md:py-12">
           {/* The name is only for screen readers and search engines: visually the mascot stands for it. */}
-          <h1 className="sr-only">Centro Acadêmico de Ciência da Computação da UFPA</h1>
+          <h1 className="sr-only">
+            Centro Acadêmico de Ciência da Computação da UFPA
+          </h1>
           {/* Tilted like a sticker; float and hover use translate vs rotate/scale, so they never fight.
               The negative bottom margin cancels the PNG's transparent bottom band (~18% of its height). */}
           <img
@@ -99,8 +113,8 @@ function Home() {
             className="-mb-8 w-52 animate-float rotate-12 hero-image-shadow transition-[rotate,scale] duration-300 hover:rotate-0 hover:scale-105 sm:-mb-10 sm:w-64 md:-mb-12 md:w-80"
           />
           <p className="mt-4 max-w-xl text-lg leading-relaxed text-paper/75 hero-text-halo">
-            Eventos, projetos e tudo o que você precisa saber para sobreviver ao curso. Feito por e
-            para estudantes de Computação da UFPA.
+            Eventos, projetos e tudo o que você precisa saber para sobreviver ao
+            curso. Feito por e para estudantes de Computação da UFPA.
           </p>
           <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:justify-center sm:gap-4">
             <Button asChild size="cta" className="w-full sm:w-auto">
@@ -108,7 +122,12 @@ function Home() {
                 Conhecer o CACC <ArrowUpRight />
               </Link>
             </Button>
-            <Button asChild variant="outline" size="cta" className="w-full sm:w-auto">
+            <Button
+              asChild
+              variant="outline"
+              size="cta"
+              className="w-full sm:w-auto"
+            >
               <Link to="/eventos">
                 Próximos eventos <ArrowUpRight />
               </Link>
@@ -145,7 +164,9 @@ function Home() {
           className={`reveal notice-band ${aviso.important ? "bg-violet text-ink" : "bg-neon text-ink"}`}
         >
           <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-5 md:flex-row md:items-center md:gap-8 md:px-8">
-            <span className={`tag self-start border border-ink px-4 text-ink md:self-center`}>
+            <span
+              className={`tag self-start border border-ink px-4 text-ink md:self-center`}
+            >
               ATENÇÃO
             </span>
             <p className="display text-display-sm">
@@ -181,7 +202,9 @@ function Home() {
             </ul>
           </div>
         ) : (
-          <p className="text-muted-foreground">Nenhum evento agendado no momento.</p>
+          <p className="text-muted-foreground">
+            Nenhum evento agendado no momento.
+          </p>
         )}
       </section>
 
@@ -207,12 +230,20 @@ function Home() {
           <ul className="[&>li:first-child]:border-t-0 [&>li:first-child>*>*]:pt-0">
             {materiais.map((m) => {
               const row = (
-                <ListRowContent icon={materialIcon(m.type)} label={m.type} title={m.title} />
+                <ListRowContent
+                  icon={materialIcon(m.type)}
+                  label={m.type}
+                  title={m.title}
+                />
               );
               return (
                 <li key={m.key} className="reveal border-t border-divider">
                   {m.to ? (
-                    <Link to={m.to} params={{ slug: m.slug }} className="group block">
+                    <Link
+                      to={m.to}
+                      params={{ slug: m.slug }}
+                      className="group block"
+                    >
                       {row}
                     </Link>
                   ) : (

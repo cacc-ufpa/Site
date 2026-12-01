@@ -1,6 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { FilterCheckbox, FilterChip, Notice, PageHead } from "@/components/site/Shell";
+import {
+  FilterCheckbox,
+  FilterChip,
+  Notice,
+  PageHead,
+} from "@/components/site/Shell";
 import { OpportunityCard } from "@/components/site/Cards";
 import { oportunidades, oportunidadeAberta } from "@/lib/portal-content";
 
@@ -21,7 +26,10 @@ export const Route = createFileRoute("/oportunidades/")({
 function OportunidadesPage() {
   const [categoria, setCategoria] = useState("Todas");
   const [somenteAbertas, setSomenteAbertas] = useState(false);
-  const categorias = ["Todas", ...new Set(oportunidades.map((item) => item.category))];
+  const categorias = [
+    "Todas",
+    ...new Set(oportunidades.map((item) => item.category)),
+  ];
   const exibidas = oportunidades.filter(
     (item) =>
       (categoria === "Todas" || item.category === categoria) &&
@@ -39,7 +47,11 @@ function OportunidadesPage() {
             aria-label="Filtrar oportunidades por categoria"
           >
             {categorias.map((c) => (
-              <FilterChip key={c} active={categoria === c} onClick={() => setCategoria(c)}>
+              <FilterChip
+                key={c}
+                active={categoria === c}
+                onClick={() => setCategoria(c)}
+              >
                 {c}
               </FilterChip>
             ))}

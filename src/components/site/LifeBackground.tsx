@@ -22,7 +22,9 @@ export function LifeBackground() {
     const context = canvas?.getContext("2d");
     if (!canvas || !context) return;
     const color = getComputedStyle(canvas).getPropertyValue("--neon").trim();
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     let life = new Life(1, 1);
     let frame = 0;
     let lastStep = 0;
@@ -86,7 +88,8 @@ export function LifeBackground() {
     // With reduced motion, the first random generation stays as a still pattern.
     const visibility = new IntersectionObserver(([entry]) => {
       cancelAnimationFrame(frame);
-      if (entry?.isIntersecting && !reducedMotion) frame = requestAnimationFrame(tick);
+      if (entry?.isIntersecting && !reducedMotion)
+        frame = requestAnimationFrame(tick);
     });
     visibility.observe(canvas);
     return () => {
