@@ -1,5 +1,6 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { markdownContent } from "./plugins/markdown-content";
+import { optimizeImages } from "./plugins/optimize-images";
 
 const movedTo = (to: string) => ({ redirect: { to, status: 301 } });
 
@@ -32,5 +33,5 @@ export default defineConfig({
     server: { entry: "server" },
   },
   nitro,
-  plugins: [markdownContent()],
+  plugins: [markdownContent(), optimizeImages()],
 });
