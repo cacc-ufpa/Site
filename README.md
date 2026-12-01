@@ -15,7 +15,7 @@ O site é um portal **estático** com React, TanStack Router e Tailwind. Notíci
 | **Início** (`/`) | Reúne várias coleções | Hero fixo em TSX; faixa do aviso mais recente; próximos eventos; 3 notícias recentes; oportunidades abertas; projetos e atalhos. |
 | **Eventos** (`/eventos`) | `content/eventos/*.md` | Data, horário, local, organizador, categoria, imagem, inscrições e `status: upcoming`/`past`. |
 | **Gestão** (`/gestao`) | `content/gestao/integrantes.md` | Foto coletiva, diretoria, cargos, biografias, links, destaque e modo de demonstração. |
-| **Projetos** (`/projetos`) | `content/projetos/*.md` | Autoria, tecnologias, código, demonstração, `featured` e `month_project`. |
+| **Projetos** (`/projetos`) | `content/projetos/*.md` | Autoria, descrição, imagem, link externo (`url`), `featured` e `month_project`. |
 | **Lojinha** (`/lojinha`) | `content/lojinha/*.md` | Preço, fotos, tamanhos, disponibilidade, descrição e contato WhatsApp. |
 | **Vida Acadêmica** (`/vida-academica`) | `content/vida-academica/*.md` | Procedimentos, PPCs, estágio, TCC, calendários e links institucionais. |
 | **Guias e Calouros** (`/manuais`) | `content/manuais/*.md` | Guias passo a passo com categoria, atualização e links relacionados. |

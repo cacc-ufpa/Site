@@ -3,11 +3,7 @@ title: "Simple HTTP Server in C"
 author: "Ícaro Santos"
 description: "Implementação minimalista de um servidor HTTP escrito em C puro"
 image: "/images/projetos/icaro.png"
-technologies:
-  - C
-  - CMake
-repository_url: "https://github.com/icaro-s16/http-server"
-demo_url: ""
+url: "https://github.com/icaro-s16/http-server"
 featured: false
 month_project: false
 ---

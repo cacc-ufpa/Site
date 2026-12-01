@@ -10,6 +10,9 @@ const nitro = {
   routeRules: {
     "/vida-academica/disciplinas": movedTo("/vida-academica"),
     "/vida-academica/disciplinas/:slug": movedTo("/vida-academica"),
+    "/eventos/:slug": movedTo("/eventos"),
+    "/projetos/:slug": movedTo("/projetos"),
+    "/oportunidades/:slug": movedTo("/oportunidades"),
   },
 };
 

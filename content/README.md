@@ -1,14 +1,14 @@
 # Como publicar conteúdo no site do CACC
 
-Cada item é um arquivo `.md` próprio. Basta criar o arquivo na pasta certa (e a imagem em `public/images/...`) — ele aparece no site após publicar. Nenhum código precisa ser alterado. O nome do arquivo vira o endereço (ex.: `eventos/oficina-git.md` → `/eventos/oficina-git`). Use letras minúsculas e hífens.
+Cada item é um arquivo `.md` próprio. Basta criar o arquivo na pasta certa (e a imagem em `public/images/...`) — ele aparece no site após publicar. Nenhum código precisa ser alterado. Nas coleções com página própria, o nome do arquivo vira o endereço (ex.: `manuais/conectar-wifi.md` → `/manuais/conectar-wifi`). Use letras minúsculas e hífens.
 
 Campos marcados com * são obrigatórios. Campos de imagem podem ficar vazios (`""`): o site mostra um espaço "imagem pendente".
 
 ## eventos/
-`title*`, `date*` (AAAA-MM-DD), `time`, `location`, `category`, `organizer`, `image` (`/images/eventos/arquivo.jpg`), `registration_url`, `status` (`upcoming` ou `past`; se omitido, é calculado pela data). Corpo: descrição completa.
+`title*`, `date*` (AAAA-MM-DD), `time`, `location`, `category`, `organizer`, `image` (`/images/eventos/arquivo.jpg`), `url` (página externa aberta pelo cartão; vazio = cartão sem link), `status` (`upcoming` ou `past`; se omitido, é calculado pela data). Corpo: só o primeiro parágrafo aparece, como resumo do evento em destaque.
 
 ## projetos/
-`title*`, `author*`, `description*`, `image`, `technologies` (lista), `repository_url`, `demo_url`, `featured`, `month_project` (true em apenas um).
+`title*`, `author*`, `description*`, `image`, `url` (repositório ou demonstração aberta pelo cartão; vazio = cartão sem link), `featured`, `month_project` (true em apenas um).
 
 ## acervo/
 `title*`, `type*` (Livro, Curso, Vídeo, Artigo, Ferramenta, Repositório), `category*` (uma das áreas: Introdução à Computação, Algoritmos e Estruturas de Dados, Desenvolvimento Web, Inteligência Artificial, Redes de Computadores, Cibersegurança, Sistemas Operacionais, Matemática e Computação), `description`, `url*`, `image`.
@@ -35,15 +35,15 @@ Cada pasta de conteúdo possui um `modelo-completo.md.example` com **todos os ca
 
 | Pasta | Campos e comportamentos importantes |
 | --- | --- |
-| `eventos/` | `title`, `date`, `time`, `location`, `category`, `organizer`, `image`, `registration_url`, `status: upcoming / past` ou status ausente para classificação automática pela data. |
-| `projetos/` | `title`, `author`, `description`, `image`, `technologies: []`, `repository_url`, `demo_url`, `featured: true/false`, `month_project: true/false`. |
+| `eventos/` | `title`, `date`, `time`, `location`, `category`, `organizer`, `image`, `url`, `status: upcoming / past` ou status ausente para classificação automática pela data. Cartão abre `url` externa. |
+| `projetos/` | `title`, `author`, `description`, `image`, `url`, `featured: true/false`, `month_project: true/false`. Cartão abre `url` externa, corpo Markdown não é usado. |
 | `acervo/` | `title`, `type`, `category`, `description`, `url`, `image`. Abre link externo, corpo Markdown não é usado. |
 | `manuais/` | `title`, `description`, `category`, `updated`, `related: [{ label, url }]`. Três ou mais títulos `##` geram sumário. |
 | `avisos/` | `title`, `date`, `important`. Mais recente aparece na home; importante é roxo, normal é verde. |
 | `lojinha/` | `title`, `price`, `images: []`, `sizes: []`, `availability`, `whatsapp`. Sem carrinho/estoque automático. |
 | `gestao/` | Arquivo único `integrantes.md`: `demo`, `intro`, `photo`, `members` (nome, cargo, bio, foto, destaque, links). |
 | `noticias/` | `title`, `description`, `date`, `updated`, `category`, `author`, `image`, `source_url`, `published`, `draft`. |
-| `oportunidades/` | `title`, `description`, `category`, `organization`, `date`, `deadline`, `status`, `source_url`, `tags`, `published`, `draft`. |
+| `oportunidades/` | `title`, `description`, `category`, `organization`, `date`, `deadline`, `status`, `url`, `tags`, `published`, `draft`. Cartão abre `url` externa, corpo Markdown não é usado. |
 | `vida-academica/` | `title`, `description`, `category`, `updated`, `source_url`, `published`, `draft`. |
 | `site.md` | Arquivo único: `whatsapp`, `vote_url`, `instagram`, `email`, `gestao_periodo`. Use `content/modelo-site.md.example` como referência. |
 

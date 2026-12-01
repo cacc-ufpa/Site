@@ -86,6 +86,12 @@ function load<T>(kind: string, map: (data: any, body: string, slug: string) => T
 const str = (v: unknown) => (v == null ? "" : String(v));
 const arr = <T = string>(v: unknown): T[] => (Array.isArray(v) ? (v as T[]) : []);
 
+/** Keeps only absolute http(s) links, so a typo never becomes a relative or script URL. */
+export const httpUrl = (v: unknown): string => {
+  const url = str(v).trim();
+  return /^https?:\/\//i.test(url) ? url : "";
+};
+
 // Event times are typed by hand ("9:00", "09:00h", "08h às 18h"); rewrite every time in them as HH:MM.
 export const clockTime = (v: unknown): string =>
   str(v)
@@ -104,7 +110,7 @@ export type Evento = {
   category: string;
   organizer: string;
   image: string;
-  registration_url: string;
+  url: string;
   past: boolean;
   body: string;
 };
@@ -114,12 +120,9 @@ export type Projeto = {
   author: string;
   description: string;
   image: string;
-  technologies: string[];
-  repository_url: string;
-  demo_url: string;
+  url: string;
   featured: boolean;
   month_project: boolean;
-  body: string;
 };
 export type Recurso = {
   slug: string;
@@ -171,22 +174,19 @@ export const eventos: Evento[] = load("eventos", (d, body, slug) => ({
   category: str(d.category),
   organizer: str(d.organizer),
   image: str(d.image),
-  registration_url: str(d.registration_url),
+  url: httpUrl(d.url),
   past: d.status === "past" || (d.status !== "upcoming" && str(d.date) < today()),
 })).sort((a, b) => a.date.localeCompare(b.date));
 export const proximosEventos = eventos.filter((e) => !e.past);
 export const eventosPassados = eventos.filter((e) => e.past).reverse();
 
-export const projetos: Projeto[] = load("projetos", (d, body, slug) => ({
+export const projetos: Projeto[] = load("projetos", (d, _b, slug) => ({
   slug,
-  body,
   title: str(d.title),
   author: str(d.author),
   description: str(d.description),
   image: str(d.image),
-  technologies: arr(d.technologies),
-  repository_url: str(d.repository_url),
-  demo_url: str(d.demo_url),
+  url: httpUrl(d.url),
   featured: !!d.featured,
   month_project: !!d.month_project,
 })).sort((a, b) => Number(b.featured) - Number(a.featured) || a.title.localeCompare(b.title));

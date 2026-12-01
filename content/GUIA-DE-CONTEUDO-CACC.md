@@ -6,7 +6,7 @@ Este manual documenta o **comportamento implementado no código** `src/lib/conte
 
 - O site usa React + TanStack Router + Tailwind; as páginas mantêm a estética escura do CACC.
 - O Vite encontra arquivos `content/**/*.md` durante a compilação; o conteúdo não é atualizado em tempo real. Após o commit/deploy, as páginas refletem os novos arquivos.
-- O nome do arquivo vira o *slug*: `content/eventos/oficina-git.md` → `/eventos/oficina-git`. Evite espaços, acentos e maiúsculas no nome.
+- Nas coleções com página interna, o nome do arquivo vira o *slug*: `content/manuais/conectar-wifi.md` → `/manuais/conectar-wifi`. Evite espaços, acentos e maiúsculas no nome.
 - `---` delimita o **frontmatter YAML** (metadados). O texto abaixo é **Markdown**. Campos YAML sempre devem estar escritos com a grafia indicada.
 - Imagens em `public/images/eventos/capa.jpg` são referenciadas por `/images/eventos/capa.jpg`; não use `public/` no caminho HTML.
 - Modelos `.md.example` **não** entram no site; só renomeie para `.md` no momento de publicar. Esses arquivos de exemplo não devem ser copiados diretamente para a pasta publicada sem revisão.
@@ -26,14 +26,14 @@ Este manual documenta o **comportamento implementado no código** `src/lib/conte
 | Interface | Origem dos dados | Observações |
 | --- | --- | --- |
 | **Início** `/` | `avisos`, `eventos`, `noticias`, `oportunidades`, `projetos`, `manuais` e `acervo` | O hero é componente TSX; os dados variáveis vêm das coleções. |
-| **Eventos** `/eventos` e `/eventos/:slug` | `content/eventos/*.md` | Separação entre próximos e passados. |
+| **Eventos** `/eventos` | `content/eventos/*.md` | Separação entre próximos e passados. Cartões abrem `url` externa; não há página interna. |
 | **Gestão** `/gestao` | `content/gestao/integrantes.md` | Um arquivo de configuração. |
-| **Projetos** `/projetos` e `/projetos/:slug` | `content/projetos/*.md` | Projeto do mês e lista. |
+| **Projetos** `/projetos` | `content/projetos/*.md` | Projeto do mês e lista. Cartões abrem `url` externa; não há página interna. |
 | **Lojinha** `/lojinha` | `content/lojinha/*.md` + `content/site.md` | Catálogo com modal e pedidos por WhatsApp. |
 | **Vida Acadêmica** `/vida-academica` e `/vida-academica/:slug` | `content/vida-academica/*.md` | O hub também tem atalhos fixos para Guias e Acervo. |
 | **Guias/Manuais** `/manuais` e `/manuais/:slug` | `content/manuais/*.md` | Página de leitura com sumário automático. |
 | **Acervo** `/acervo` | `content/acervo/*.md` | Cartões que abrem URLs externas; não há artigo interno. |
-| **Oportunidades** `/oportunidades` e detalhe | `content/oportunidades/*.md` | Categoria, situação e filtro de inscrições abertas. |
+| **Oportunidades** `/oportunidades` | `content/oportunidades/*.md` | Categoria, situação e filtro de inscrições abertas. Cartões abrem `url` externa; não há página interna. |
 | **Notícias** `/noticias` e detalhe | `content/noticias/*.md` | Categoria, data e as 3 mais recentes na home. |
 | **Avisos** (faixa da home) | `content/avisos/*.md` | Somente o aviso mais recente aparece em destaque. |
 | **Configuração do site** | `content/site.md` | Links globais e WhatsApp padrão. |
@@ -50,23 +50,23 @@ Template: `content/eventos/modelo-completo.md.example`.
 | `category` | texto | Etiqueta: oficina, palestra, defesa etc. |
 | `organizer` | texto | Organizador. |
 | `image` | caminho ou URL | Capa; vazio usa o tratamento gráfico existente. |
-| `registration_url` | URL | Link de inscrição, se aplicável. |
+| `url` | URL `https://...` | Página externa aberta ao clicar no cartão (inscrição, site oficial). Vazio ou sem `http(s)://`: o cartão não é clicável. |
 | `status` | `past`, `upcoming` ou omitido | Controla listagem passada/futura. |
 
 **Regra exata:** `past: true` é calculado quando `status === "past"` **ou** quando `status !== "upcoming"` e a `date` é anterior à data atual. Portanto, `status: upcoming` **força** o evento a continuar nos próximos mesmo se a data já passou; `status: past` **força** a lista de passados. A data é comparada em formato `YYYY-MM-DD` usando o dia UTC do JavaScript: eventos próximos da meia-noite podem ter diferença de fuso. Não há status de cancelamento implementado: não use `cancelled` esperando uma categoria própria. Para cancelar, atualize o texto e oriente os estudantes.
 
-**Início:** o primeiro item de `proximosEventos` vira o cartão principal; os seguintes aparecem na lista à direita. O resumo do card vem do primeiro parágrafo útil do Markdown. Escreva um parágrafo inicial curto, antes de `##`.
+**Início:** o primeiro item de `proximosEventos` vira o cartão principal; os seguintes aparecem na lista à direita. O resumo do cartão principal vem do primeiro parágrafo útil do Markdown; é a única parte do corpo exibida. Escreva um parágrafo inicial curto, antes de `##`.
 
 ## 4. Projetos — `content/projetos/`
 
 Template: `content/projetos/modelo-completo.md.example`.
 
 - `title`: título; `author`: estudantes/equipe; `description`: texto dos cards.
-- `image`: foto/capa; `technologies`: lista YAML de tecnologias.
-- `repository_url`: link do código; `demo_url`: link da demonstração.
+- `image`: foto/capa.
+- `url`: repositório ou demonstração aberta ao clicar no cartão. Vazio: cartão não clicável.
 - `featured: true` coloca o projeto à frente na ordenação; não garante sozinho o título **Projeto do Mês**.
 - `month_project: true` faz o projeto aparecer como **Projeto do Mês**. Use em **um único arquivo**. O site pega o primeiro que encontrar depois da ordenação, se houver mais de um.
-- O corpo Markdown aparece na página individual; a home mostra os primeiros projetos da lista ordenada.
+- O corpo Markdown não é exibido. A home mostra os primeiros projetos da lista ordenada.
 - `content/site.md` tem `vote_url`, usado no botão de votação do projeto do mês.
 
 ## 5. Gestão — `content/gestao/integrantes.md`
@@ -149,7 +149,8 @@ Modelo: `content/noticias/modelo-completo.md.example`.
 
 Modelo: `content/oportunidades/modelo-completo.md.example`.
 
-- `title`, `description`, `category`, `organization`, `date`, `deadline`, `status`, `source_url`, `tags`, corpo Markdown.
+- `title`, `description`, `category`, `organization`, `date`, `deadline`, `status`, `url`, `tags`. O corpo Markdown não é exibido.
+- `url`: página oficial aberta ao clicar no cartão; aceita só `http://` ou `https://`. Vazio: cartão não clicável.
 - O mural possui filtro por categoria e opção **Apenas inscrições abertas**. A home exibe até três oportunidades classificadas como abertas.
 - `deadline`: `YYYY-MM-DD`, se confirmado. **Sem prazo e sem status não significa aberta**.
 - `status`: `aberta`, `encerrada`, `cancelada`, `fechada`, `sem_prazo` ou vazio (situação a confirmar).
@@ -224,7 +225,7 @@ Para blocos de código, use três crases e o nome da linguagem (por exemplo `ts`
 | Notícias, oportunidades e atalhos na home | `src/components/site/PortalHome.tsx` |
 | Tipos, leitura e comportamento das coleções antigas | `src/lib/content.ts` |
 | Tipos, leitura e filtros das coleções novas | `src/lib/portal-content.ts` |
-| Páginas individuais antigas | `src/routes/eventos.$slug.tsx`, `src/routes/projetos.$slug.tsx`, `src/routes/manuais.$slug.tsx` |
+| Página individual de manual | `src/routes/manuais.$slug.tsx` |
 | Artigos das coleções novas | `src/components/site/PortalArticle.tsx` |
 
 Não edite código apenas para publicar conteúdo regular: os templates Markdown são suficientes na maioria dos casos.
@@ -232,3 +233,4 @@ Não edite código apenas para publicar conteúdo regular: os templates Markdown
 ## Decisões
 
 - **Não há coleção de Disciplinas.** Ela foi removida com sua página porque não havia disciplinas publicadas, só modelos. Os endereços antigos redirecionam para `/vida-academica` (as regras de redirecionamento ficam em `vite.config.ts`).
+- **Eventos, projetos e oportunidades levam a sites externos.** As informações completas já vivem na página do organizador (inscrição, repositório, edital); duplicá-las aqui exigia manter dois textos em sincronia. Por isso essas coleções não têm página interna e usam um único campo `url`, o mesmo do Acervo. Sem `url`, o cartão continua exibindo as informações, mas não é clicável. Os endereços das antigas páginas internas redirecionam para a listagem da coleção.

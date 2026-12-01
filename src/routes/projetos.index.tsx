@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { Cover, PageHead } from "@/components/site/Shell";
 import { projetos, site } from "@/lib/content";
 
@@ -31,9 +31,9 @@ function Projetos() {
             <Cover src={doMes.image} alt={doMes.title} tone="neon" className="aspect-square w-40" />
             <div>
               <span className="tag bg-neon text-ink">Projeto do mês</span>
-              <Link to="/projetos/$slug" params={{ slug: doMes.slug }}>
+              <a href={doMes.url || undefined} target="_blank" rel="noreferrer">
                 <h2 className="display mt-3 text-5xl hover:underline md:text-6xl">{doMes.title}</h2>
-              </Link>
+              </a>
               <p className="mt-2 max-w-xl">{doMes.description}</p>
               <p className="mt-2 font-mono text-xs uppercase opacity-80">{doMes.author}</p>
             </div>
@@ -54,9 +54,10 @@ function Projetos() {
         <ol>
           {outros.map((p, i) => (
             <li key={p.slug} className="border-t border-border">
-              <Link
-                to="/projetos/$slug"
-                params={{ slug: p.slug }}
+              <a
+                href={p.url || undefined}
+                target="_blank"
+                rel="noreferrer"
                 className="group grid items-center gap-6 py-6 md:grid-cols-[3rem_6rem_1fr_1fr]"
               >
                 <span className="display text-3xl opacity-40">
@@ -76,15 +77,8 @@ function Projetos() {
                 </div>
                 <div>
                   <p>{p.description}</p>
-                  <div className="mt-2 flex flex-wrap gap-1">
-                    {p.technologies.map((t) => (
-                      <span key={t} className="tag bg-ink text-neon">
-                        {t}
-                      </span>
-                    ))}
-                  </div>
                 </div>
-              </Link>
+              </a>
             </li>
           ))}
         </ol>

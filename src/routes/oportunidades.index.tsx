@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowUpRight, CalendarClock, BriefcaseBusiness } from "lucide-react";
 import { PageHead } from "@/components/site/Shell";
@@ -70,10 +70,11 @@ function OportunidadesPage() {
         {exibidas.length ? (
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {exibidas.map((o) => (
-              <Link
+              <a
                 key={o.slug}
-                to="/oportunidades/$slug"
-                params={{ slug: o.slug }}
+                href={o.url || undefined}
+                target="_blank"
+                rel="noreferrer"
                 className="group relative flex min-h-64 flex-col border border-paper/30 bg-card p-5 hover:border-neon"
               >
                 <div className="flex flex-wrap items-center gap-3">
@@ -100,7 +101,7 @@ function OportunidadesPage() {
                   </span>
                   <ArrowUpRight className="size-5 shrink-0 text-neon" />
                 </div>
-              </Link>
+              </a>
             ))}
           </div>
         ) : (

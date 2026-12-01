@@ -6,7 +6,7 @@ organization: "UFPA / Pesquisa"
 date: "2026-11-09"
 deadline: ""
 status: "consulta"
-source_url: "https://ufpa.br/iniciacao-cientifica-e-tecnologica/"
+url: "https://ufpa.br/iniciacao-cientifica-e-tecnologica/"
 tags: ["Fonte oficial", "Acompanhar editais"]
 published: true
 ---

@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { Cover, PageHead } from "@/components/site/Shell";
 import { eventosPassados, fmtDate, proximosEventos, type Evento } from "@/lib/content";
 
@@ -23,7 +23,7 @@ const tones = ["violet", "coral", "deep", "ink"] as const;
 function Card({ e, i }: { e: Evento; i: number }) {
   const d = fmtDate(e.date) as any;
   return (
-    <Link to="/eventos/$slug" params={{ slug: e.slug }} className="group block">
+    <a href={e.url || undefined} target="_blank" rel="noreferrer" className="group block">
       <Cover
         src={e.image}
         alt={e.title}
@@ -35,7 +35,7 @@ function Card({ e, i }: { e: Evento; i: number }) {
       </p>
       <h3 className="font-title mt-1 text-2xl font-bold group-hover:text-violet">{e.title}</h3>
       <p className="text-sm text-muted-foreground">{e.location}</p>
-    </Link>
+    </a>
   );
 }
 
@@ -48,9 +48,10 @@ function Eventos() {
       </PageHead>
       <div className="mx-auto max-w-7xl px-4 py-14 md:px-8">
         {main && (
-          <Link
-            to="/eventos/$slug"
-            params={{ slug: main.slug }}
+          <a
+            href={main.url || undefined}
+            target="_blank"
+            rel="noreferrer"
             className="group mb-16 grid overflow-hidden border border-border md:grid-cols-[2fr_3fr]"
           >
             <Cover
@@ -83,7 +84,7 @@ function Eventos() {
                 </div>
               </dl>
             </div>
-          </Link>
+          </a>
         )}
         {rest.length > 0 && (
           <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
@@ -101,15 +102,16 @@ function Eventos() {
             <ul>
               {eventosPassados.map((e) => (
                 <li key={e.slug} className="border-t border-paper/20">
-                  <Link
-                    to="/eventos/$slug"
-                    params={{ slug: e.slug }}
+                  <a
+                    href={e.url || undefined}
+                    target="_blank"
+                    rel="noreferrer"
                     className="grid gap-2 py-4 hover:text-neon md:grid-cols-[10rem_1fr_auto]"
                   >
                     <span className="font-mono text-sm">{(fmtDate(e.date) as any).full}</span>
                     <span className="text-lg font-semibold">{e.title}</span>
                     <span className="font-mono text-xs uppercase opacity-60">{e.category}</span>
-                  </Link>
+                  </a>
                 </li>
               ))}
             </ul>

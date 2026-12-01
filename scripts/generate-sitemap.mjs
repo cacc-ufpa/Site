@@ -18,11 +18,8 @@ const fixed = [
   "/noticias",
 ];
 const collections = [
-  ["eventos", "/eventos", false],
-  ["projetos", "/projetos", false],
   ["manuais", "/manuais", false],
   ["vida-academica", "/vida-academica", true],
-  ["oportunidades", "/oportunidades", true],
   ["noticias", "/noticias", true],
 ];
 const urls = new Set(fixed);

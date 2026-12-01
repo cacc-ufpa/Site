@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowUpRight, CalendarDays } from "lucide-react";
 import { renderMarkdown } from "@/lib/content";
 import { dataPtBr } from "@/lib/portal-content";
 
-type BackPath = "/noticias" | "/oportunidades" | "/vida-academica";
+type BackPath = "/noticias" | "/vida-academica";
 
 /** Mesmo renderizador Markdown e classes prose-cacc já usados pelos manuais. */
 export function PortalArticle({

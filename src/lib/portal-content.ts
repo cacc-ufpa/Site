@@ -2,7 +2,7 @@
  * Conteúdos novos do portal acadêmico, separados do carregador original.
  * O código e os documentos anteriores do CACC permanecem inalterados.
  */
-import { parseFrontmatter } from "@/lib/content";
+import { httpUrl, parseFrontmatter } from "@/lib/content";
 
 const rawNoticias = import.meta.glob("/content/noticias/*.md", {
   query: "?raw",
@@ -23,11 +23,6 @@ const rawVidaAcademica = import.meta.glob("/content/vida-academica/*.md", {
 const str = (value: unknown): string => (value == null ? "" : String(value).trim());
 const strings = (value: unknown): string[] =>
   Array.isArray(value) ? value.map(str).filter(Boolean) : str(value) ? [str(value)] : [];
-
-const httpUrl = (value: unknown): string => {
-  const url = str(value);
-  return /^https?:\/\//i.test(url) ? url : "";
-};
 
 // Normalizes hand-typed dates such as "2027-11-1" so they sort and compare as ISO strings.
 export const isoDate = (value: unknown): string => {
@@ -69,9 +64,8 @@ export type Oportunidade = {
   date: string;
   deadline: string;
   status: string;
-  source_url: string;
+  url: string;
   tags: string[];
-  body: string;
 };
 export type PaginaAcademica = {
   slug: string;
@@ -96,9 +90,8 @@ export const noticias: Noticia[] = load(rawNoticias, (d, body, slug) => ({
   source_url: httpUrl(d.source_url),
 })).sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
 
-export const oportunidades: Oportunidade[] = load(rawOportunidades, (d, body, slug) => ({
+export const oportunidades: Oportunidade[] = load(rawOportunidades, (d, _b, slug) => ({
   slug,
-  body,
   title: str(d.title),
   description: str(d.description),
   category: str(d.category) || "Outras",
@@ -106,7 +99,7 @@ export const oportunidades: Oportunidade[] = load(rawOportunidades, (d, body, sl
   date: isoDate(d.date),
   deadline: isoDate(d.deadline),
   status: str(d.status).toLowerCase(),
-  source_url: httpUrl(d.source_url),
+  url: httpUrl(d.url),
   tags: strings(d.tags),
 })).sort((a, b) => a.deadline.localeCompare(b.deadline) || b.date.localeCompare(a.date));
 

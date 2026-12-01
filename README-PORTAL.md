@@ -40,7 +40,7 @@ organization: "Instituição responsável"
 date: "2026-11-03"
 deadline: "2026-12-10" # YYYY-MM-DD; omita se não houver
 status: "aberta" # aberta | encerrada | cancelada | sem_prazo
-source_url: "https://..."
+url: "https://..." # página oficial aberta pelo cartão; vazio = cartão sem link
 published: true
 ---
 ```
@@ -70,12 +70,11 @@ O corpo usa **o mesmo renderizador `renderMarkdown()` de `src/lib/content.ts`**:
 
 - `/vida-academica`
 - `/vida-academica/$slug`
-- `/oportunidades`
-- `/oportunidades/$slug`
+- `/oportunidades` (os cartões abrem `url` externa; não há página por oportunidade)
 - `/noticias`
 - `/noticias/$slug`
 
-As rotas existentes de Eventos, Projetos, Gestão, Lojinha, Acervo e Manuais **não são removidas**.
+Eventos e Projetos têm só a listagem: como em Oportunidades e no Acervo, os cartões abrem a `url` externa de cada item.
 
 ## Instalação
 

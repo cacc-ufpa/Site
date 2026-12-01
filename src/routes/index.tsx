@@ -161,9 +161,10 @@ function Home() {
         <SectionTitle n="02" title="Próximos eventos" to="/eventos" />
         {main ? (
           <div className="grid gap-5 md:grid-cols-12">
-            <Link
-              to="/eventos/$slug"
-              params={{ slug: main.slug }}
+            <a
+              href={main.url || undefined}
+              target="_blank"
+              rel="noreferrer"
               className="group grid min-w-0 overflow-hidden border border-paper/45 md:col-span-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:h-[430px]"
             >
               <div className="relative aspect-square min-h-[260px] w-full overflow-hidden bg-[#16121b] md:aspect-auto md:h-full md:min-h-[345px] lg:min-h-0">
@@ -215,13 +216,14 @@ function Home() {
                   <ArrowUpRight className="size-5" />
                 </span>
               </div>
-            </Link>
+            </a>
             <ul className="md:col-span-4 md:border-l md:border-paper/40 md:pl-5">
               {rest.slice(0, 4).map((e) => (
                 <li key={e.slug} className="border-t border-paper/45">
-                  <Link
-                    to="/eventos/$slug"
-                    params={{ slug: e.slug }}
+                  <a
+                    href={e.url || undefined}
+                    target="_blank"
+                    rel="noreferrer"
                     className="flex items-start gap-4 py-5 hover:text-neon"
                   >
                     <span className="display w-16 shrink-0 text-4xl lg:text-[2.75rem]">
@@ -235,7 +237,7 @@ function Home() {
                         {e.title}
                       </span>
                     </span>
-                  </Link>
+                  </a>
                 </li>
               ))}
               {rest.length === 0 && (
@@ -258,10 +260,11 @@ function Home() {
           <SectionTitle n="04" title="Feito por aqui" to="/projetos" />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {destaques.map((p, i) => (
-              <Link
+              <a
                 key={p.slug}
-                to="/projetos/$slug"
-                params={{ slug: p.slug }}
+                href={p.url || undefined}
+                target="_blank"
+                rel="noreferrer"
                 className={`project-card group relative flex min-h-64 flex-col border border-paper/45 p-5 ${i % 2 ? "project-card-alt" : ""}`}
               >
                 {p.image ? (
@@ -301,7 +304,7 @@ function Home() {
                 <span className="absolute bottom-4 right-4 grid size-7 place-items-center bg-neon text-ink">
                   <ArrowUpRight className="size-5" />
                 </span>
-              </Link>
+              </a>
             ))}
           </div>
         </div>

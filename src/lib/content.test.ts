@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { clockTime } from "@/lib/content";
+import { clockTime, httpUrl } from "@/lib/content";
 
 describe("clockTime", () => {
   it("rewrites hand-typed times as HH:MM", () => {
@@ -19,5 +19,19 @@ describe("clockTime", () => {
   it("keeps text without a time", () => {
     expect(clockTime("A definir")).toBe("A definir");
     expect(clockTime(undefined)).toBe("");
+  });
+});
+
+describe("httpUrl", () => {
+  it("keeps absolute http(s) links", () => {
+    expect(httpUrl(" https://github.com/cacc ")).toBe("https://github.com/cacc");
+    expect(httpUrl("http://ufpa.br/")).toBe("http://ufpa.br/");
+  });
+
+  it("drops anything else, leaving the card without a link", () => {
+    expect(httpUrl("")).toBe("");
+    expect(httpUrl(undefined)).toBe("");
+    expect(httpUrl("github.com/cacc")).toBe("");
+    expect(httpUrl("javascript:alert(1)")).toBe("");
   });
 });

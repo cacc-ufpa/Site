@@ -14,15 +14,12 @@ import { Route as AcervoRouteImport } from './routes/acervo'
 import { Route as GestaoRouteImport } from './routes/gestao'
 import { Route as LojinhaRouteImport } from './routes/lojinha'
 import { Route as EventosIndexRouteImport } from './routes/eventos.index'
-import { Route as EventosSlugRouteImport } from './routes/eventos.$slug'
 import { Route as ManuaisIndexRouteImport } from './routes/manuais.index'
 import { Route as ManuaisSlugRouteImport } from './routes/manuais.$slug'
 import { Route as NoticiasIndexRouteImport } from './routes/noticias.index'
 import { Route as NoticiasSlugRouteImport } from './routes/noticias.$slug'
 import { Route as OportunidadesIndexRouteImport } from './routes/oportunidades.index'
-import { Route as OportunidadesSlugRouteImport } from './routes/oportunidades.$slug'
 import { Route as ProjetosIndexRouteImport } from './routes/projetos.index'
-import { Route as ProjetosSlugRouteImport } from './routes/projetos.$slug'
 import { Route as VidaAcademicaIndexRouteImport } from './routes/vida-academica.index'
 import { Route as VidaAcademicaSlugRouteImport } from './routes/vida-academica.$slug'
 
@@ -51,11 +48,6 @@ const EventosIndexRoute = EventosIndexRouteImport.update({
   path: '/eventos/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const EventosSlugRoute = EventosSlugRouteImport.update({
-  id: '/eventos/$slug',
-  path: '/eventos/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ManuaisIndexRoute = ManuaisIndexRouteImport.update({
   id: '/manuais/',
   path: '/manuais/',
@@ -81,19 +73,9 @@ const OportunidadesIndexRoute = OportunidadesIndexRouteImport.update({
   path: '/oportunidades/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const OportunidadesSlugRoute = OportunidadesSlugRouteImport.update({
-  id: '/oportunidades/$slug',
-  path: '/oportunidades/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ProjetosIndexRoute = ProjetosIndexRouteImport.update({
   id: '/projetos/',
   path: '/projetos/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProjetosSlugRoute = ProjetosSlugRouteImport.update({
-  id: '/projetos/$slug',
-  path: '/projetos/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const VidaAcademicaIndexRoute = VidaAcademicaIndexRouteImport.update({
@@ -112,11 +94,8 @@ export interface FileRoutesByFullPath {
   '/acervo': typeof AcervoRoute
   '/gestao': typeof GestaoRoute
   '/lojinha': typeof LojinhaRoute
-  '/eventos/$slug': typeof EventosSlugRoute
   '/manuais/$slug': typeof ManuaisSlugRoute
   '/noticias/$slug': typeof NoticiasSlugRoute
-  '/oportunidades/$slug': typeof OportunidadesSlugRoute
-  '/projetos/$slug': typeof ProjetosSlugRoute
   '/vida-academica/$slug': typeof VidaAcademicaSlugRoute
   '/eventos/': typeof EventosIndexRoute
   '/manuais/': typeof ManuaisIndexRoute
@@ -130,11 +109,8 @@ export interface FileRoutesByTo {
   '/acervo': typeof AcervoRoute
   '/gestao': typeof GestaoRoute
   '/lojinha': typeof LojinhaRoute
-  '/eventos/$slug': typeof EventosSlugRoute
   '/manuais/$slug': typeof ManuaisSlugRoute
   '/noticias/$slug': typeof NoticiasSlugRoute
-  '/oportunidades/$slug': typeof OportunidadesSlugRoute
-  '/projetos/$slug': typeof ProjetosSlugRoute
   '/vida-academica/$slug': typeof VidaAcademicaSlugRoute
   '/eventos': typeof EventosIndexRoute
   '/manuais': typeof ManuaisIndexRoute
@@ -149,11 +125,8 @@ export interface FileRoutesById {
   '/acervo': typeof AcervoRoute
   '/gestao': typeof GestaoRoute
   '/lojinha': typeof LojinhaRoute
-  '/eventos/$slug': typeof EventosSlugRoute
   '/manuais/$slug': typeof ManuaisSlugRoute
   '/noticias/$slug': typeof NoticiasSlugRoute
-  '/oportunidades/$slug': typeof OportunidadesSlugRoute
-  '/projetos/$slug': typeof ProjetosSlugRoute
   '/vida-academica/$slug': typeof VidaAcademicaSlugRoute
   '/eventos/': typeof EventosIndexRoute
   '/manuais/': typeof ManuaisIndexRoute
@@ -169,11 +142,8 @@ export interface FileRouteTypes {
     | '/acervo'
     | '/gestao'
     | '/lojinha'
-    | '/eventos/$slug'
     | '/manuais/$slug'
     | '/noticias/$slug'
-    | '/oportunidades/$slug'
-    | '/projetos/$slug'
     | '/vida-academica/$slug'
     | '/eventos/'
     | '/manuais/'
@@ -187,11 +157,8 @@ export interface FileRouteTypes {
     | '/acervo'
     | '/gestao'
     | '/lojinha'
-    | '/eventos/$slug'
     | '/manuais/$slug'
     | '/noticias/$slug'
-    | '/oportunidades/$slug'
-    | '/projetos/$slug'
     | '/vida-academica/$slug'
     | '/eventos'
     | '/manuais'
@@ -205,11 +172,8 @@ export interface FileRouteTypes {
     | '/acervo'
     | '/gestao'
     | '/lojinha'
-    | '/eventos/$slug'
     | '/manuais/$slug'
     | '/noticias/$slug'
-    | '/oportunidades/$slug'
-    | '/projetos/$slug'
     | '/vida-academica/$slug'
     | '/eventos/'
     | '/manuais/'
@@ -224,11 +188,8 @@ export interface RootRouteChildren {
   AcervoRoute: typeof AcervoRoute
   GestaoRoute: typeof GestaoRoute
   LojinhaRoute: typeof LojinhaRoute
-  EventosSlugRoute: typeof EventosSlugRoute
   ManuaisSlugRoute: typeof ManuaisSlugRoute
   NoticiasSlugRoute: typeof NoticiasSlugRoute
-  OportunidadesSlugRoute: typeof OportunidadesSlugRoute
-  ProjetosSlugRoute: typeof ProjetosSlugRoute
   VidaAcademicaSlugRoute: typeof VidaAcademicaSlugRoute
   EventosIndexRoute: typeof EventosIndexRoute
   ManuaisIndexRoute: typeof ManuaisIndexRoute
@@ -275,13 +236,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EventosIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/eventos/$slug': {
-      id: '/eventos/$slug'
-      path: '/eventos/$slug'
-      fullPath: '/eventos/$slug'
-      preLoaderRoute: typeof EventosSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/manuais/': {
       id: '/manuais/'
       path: '/manuais'
@@ -317,25 +271,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OportunidadesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/oportunidades/$slug': {
-      id: '/oportunidades/$slug'
-      path: '/oportunidades/$slug'
-      fullPath: '/oportunidades/$slug'
-      preLoaderRoute: typeof OportunidadesSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/projetos/': {
       id: '/projetos/'
       path: '/projetos'
       fullPath: '/projetos/'
       preLoaderRoute: typeof ProjetosIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/projetos/$slug': {
-      id: '/projetos/$slug'
-      path: '/projetos/$slug'
-      fullPath: '/projetos/$slug'
-      preLoaderRoute: typeof ProjetosSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/vida-academica/': {
@@ -360,11 +300,8 @@ const rootRouteChildren: RootRouteChildren = {
   AcervoRoute: AcervoRoute,
   GestaoRoute: GestaoRoute,
   LojinhaRoute: LojinhaRoute,
-  EventosSlugRoute: EventosSlugRoute,
   ManuaisSlugRoute: ManuaisSlugRoute,
   NoticiasSlugRoute: NoticiasSlugRoute,
-  OportunidadesSlugRoute: OportunidadesSlugRoute,
-  ProjetosSlugRoute: ProjetosSlugRoute,
   VidaAcademicaSlugRoute: VidaAcademicaSlugRoute,
   EventosIndexRoute: EventosIndexRoute,
   ManuaisIndexRoute: ManuaisIndexRoute,

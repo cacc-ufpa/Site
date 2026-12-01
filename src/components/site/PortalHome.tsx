@@ -68,10 +68,11 @@ export function PortalHomeOpportunities() {
         {destaques.length ? (
           <div className="grid gap-3 lg:grid-cols-3">
             {destaques.map((item) => (
-              <Link
+              <a
                 key={item.slug}
-                to="/oportunidades/$slug"
-                params={{ slug: item.slug }}
+                href={item.url || undefined}
+                target="_blank"
+                rel="noreferrer"
                 className="group relative flex min-h-48 flex-col border border-paper/30 bg-card p-5 hover:border-neon"
               >
                 <span className="self-start bg-neon px-2 py-1 font-mono text-xs uppercase text-ink">
@@ -85,7 +86,7 @@ export function PortalHomeOpportunities() {
                   {item.deadline ? `Prazo: ${dataPtBr(item.deadline)}` : statusOportunidade(item)}
                 </p>
                 <ArrowUpRight className="absolute bottom-4 right-4 size-5 text-neon" />
-              </Link>
+              </a>
             ))}
           </div>
         ) : (
