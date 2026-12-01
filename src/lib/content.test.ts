@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 
-import { clockTime, httpUrl, produtoAVenda } from "@/lib/content";
+import {
+  clockTime,
+  eventoPassado,
+  httpUrl,
+  produtoAVenda,
+  today,
+} from "@/lib/content";
 
 describe("clockTime", () => {
   it("rewrites hand-typed times as HH:MM", () => {
@@ -46,5 +52,37 @@ describe("produtoAVenda", () => {
   it("treats a price without an amount as not on sale yet", () => {
     expect(produtoAVenda({ price: "Em breve" })).toBe(false);
     expect(produtoAVenda({ price: "" })).toBe(false);
+  });
+});
+
+describe("today", () => {
+  it("uses Belém's date even when UTC is already on the next day", () => {
+    // 22:00 in Belém (UTC-3) is 01:00 UTC on the next day.
+    expect(today(new Date("2026-12-02T01:00:00Z"))).toBe("2026-12-01");
+  });
+
+  it("turns at midnight in Belém", () => {
+    expect(today(new Date("2026-12-02T03:00:00Z"))).toBe("2026-12-02");
+  });
+});
+
+describe("eventoPassado", () => {
+  const hoje = "2026-12-01";
+
+  it("keeps an event dated today among the upcoming ones", () => {
+    expect(eventoPassado({ date: "2026-12-01", status: "" }, hoje)).toBe(false);
+  });
+
+  it("treats an event dated before today as past", () => {
+    expect(eventoPassado({ date: "2026-11-30", status: "" }, hoje)).toBe(true);
+  });
+
+  it("lets the status override the date", () => {
+    expect(
+      eventoPassado({ date: "2026-11-30", status: "upcoming" }, hoje),
+    ).toBe(false);
+    expect(eventoPassado({ date: "2026-12-10", status: "past" }, hoje)).toBe(
+      true,
+    );
   });
 });

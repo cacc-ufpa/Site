@@ -31,7 +31,8 @@ export const Route = createFileRoute("/eventos/")({
 });
 
 function Eventos() {
-  const [main, ...rest] = proximosEventos;
+  const [main, ...rest] = proximosEventos();
+  const passados = eventosPassados();
   return (
     <>
       <PageHead title="Agenda" />
@@ -51,13 +52,13 @@ function Eventos() {
           <Notice>Nenhum evento agendado no momento.</Notice>
         )}
       </section>
-      {eventosPassados.length > 0 && (
+      {passados.length > 0 && (
         <section className="mx-auto grid max-w-7xl gap-10 px-4 py-(--section-y) md:grid-cols-[1fr_2fr] md:px-8">
           <h2 className="display text-display-md">
             <DecodeText>Arquivo</DecodeText>
           </h2>
           <ul>
-            {eventosPassados.map((e) => (
+            {passados.map((e) => (
               <li key={e.slug} className="reveal border-t border-divider">
                 <ExternalLink href={e.url} className="block">
                   <ListRowContent
