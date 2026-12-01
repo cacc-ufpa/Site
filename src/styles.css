@@ -122,6 +122,7 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation: none !important; transition: none !important; }
+    ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
   }
 }
 
@@ -165,6 +166,33 @@
   justify-content: center;
   opacity: 0.55;
 }
+/* Page change: the old page fades out quickly and the new one fades in while rising, like the scroll reveal. */
+::view-transition-old(root) { animation: page-out 150ms ease-in both; }
+::view-transition-new(root) { animation: page-in 250ms ease-out both; }
+/*
+ * The home cover is full-bleed from the top of the viewport: rising with the page would open a dark strip above
+ * the image that then closes. It gets its own transition, so it only fades in place.
+ */
+.home-cover { view-transition-name: home-cover; }
+::view-transition-old(home-cover) { animation: page-out 150ms ease-in both; }
+::view-transition-new(home-cover) { animation: page-fade-in 250ms ease-out both; }
+/*
+ * Transition layers stack old-page names first and new-only names after them, so the cover (new-only when arriving
+ * home) would be drawn over the header for the whole transition. Pin the header on top.
+ */
+::view-transition-group(site-header) { z-index: 1; }
+/* The active nav link's underline keeps one name across pages, so the transition slides it to the new link. */
+.nav-underline { view-transition-name: nav-underline; }
+::view-transition-group(nav-underline) { z-index: 2; animation-duration: 300ms; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes page-out {
+  to { opacity: 0; }
+}
+@keyframes page-in {
+  from { opacity: 0; translate: 0 1rem; }
+}
+@keyframes page-fade-in {
+  from { opacity: 0; }
+}
 @utility grid-paper {
   background-image:
     linear-gradient(color-mix(in oklab, currentColor 9%, transparent) 1px, transparent 1px),
@@ -196,7 +224,8 @@
   & strong { font-weight: 700; }
 }
 
-.site-header { position: sticky; top: 0; z-index: 40; height: var(--header-h); pointer-events: none; }
+/* Its own view-transition name takes the header out of the page snapshot, so it stays still while pages change. */
+.site-header { position: sticky; top: 0; z-index: 40; height: var(--header-h); pointer-events: none; view-transition-name: site-header; }
 .site-header-bar {
   pointer-events: auto;
   width: fit-content;
