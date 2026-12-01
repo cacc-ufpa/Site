@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Notice, FilterChip, PageHead } from "@/components/site/Shell";
 import { NewsCard } from "@/components/site/Cards";
