@@ -11,7 +11,7 @@ Campos marcados com * são obrigatórios. Campos de imagem podem ficar vazios (`
 `title*`, `author*`, `description*`, `image`, `url` (repositório ou demonstração aberta pelo cartão; vazio = cartão sem link), `featured`, `month_project` (true em apenas um).
 
 ## acervo/
-`title*`, `type*` (Livro, Curso, Vídeo, Artigo, Ferramenta, Repositório), `category*` (uma das áreas: Introdução à Computação, Algoritmos e Estruturas de Dados, Desenvolvimento Web, Inteligência Artificial, Redes de Computadores, Cibersegurança, Sistemas Operacionais, Matemática e Computação), `description`, `url*`, `image`.
+`title*`, `type*` (Livro, Curso, Vídeo, Artigo, Ferramenta, Repositório, Prática, Trilha), `category*` (uma das áreas: Introdução à Computação, Algoritmos e Estruturas de Dados, Desenvolvimento Web, Inteligência Artificial, Redes de Computadores, Cibersegurança, Sistemas Operacionais, Matemática e Computação), `description`, `url*`, `image`.
 
 ## manuais/
 `title*`, `description*`, `category*`, `updated`, `related` (lista de `label` + `url`). Use `##` para seções — elas geram o sumário.

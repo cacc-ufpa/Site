@@ -1,8 +1,11 @@
 import { Link, useMatches } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
-import { Menu, X, Code2 } from "lucide-react";
+import { useEffect, useState, type ReactNode } from "react";
+import { ArrowUpRight, CalendarDays, Menu, X, Code2, Tag } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+import { DecodeText } from "@/components/site/DecodeText";
 import { LifeBackground } from "@/components/site/LifeBackground";
 import { site } from "@/lib/content";
+import { dataPtBr } from "@/lib/portal-content";
 
 const NAV = [
   { to: "/", label: "Início" },
@@ -185,6 +188,109 @@ export function Cover({
   );
 }
 
+/** Small uppercase link that leads to another page ("Ver mais", back links). */
+const NAV_LINK =
+  "inline-flex items-center gap-2 text-xs uppercase text-violet underline-offset-4 hover:text-neon hover:underline";
+
+const HIGHLIGHT_LABEL = "font-semibold normal-case text-neon";
+
+// Only the label is highlighted so the date stays gray; list rows light up the whole row on hover instead.
+const CARD_META_STYLE = {
+  none: { row: "text-xs", label: "" },
+  hover: { row: "text-sm transition-colors group-hover:text-neon", label: HIGHLIGHT_LABEL },
+  always: { row: "text-sm", label: HIGHLIGHT_LABEL },
+};
+
+export function CardMeta({
+  label,
+  icon: Icon = Tag,
+  date,
+  dateLabel,
+  highlight = "none",
+}: {
+  label: string;
+  icon?: LucideIcon;
+  date?: string | undefined;
+  dateLabel?: string;
+  highlight?: keyof typeof CARD_META_STYLE;
+}) {
+  return (
+    <div
+      className={`flex items-center justify-between gap-3 uppercase text-violet ${CARD_META_STYLE[highlight].row}`}
+    >
+      <span
+        className={`inline-flex min-w-0 items-center gap-1.5 ${CARD_META_STYLE[highlight].label}`}
+      >
+        {/* Sized in em so icons follow the row, which is larger on cards than on detail pages. */}
+        <Icon aria-hidden="true" className="size-[1.15em] shrink-0" />
+        {label}
+      </span>
+      {date && (
+        <time dateTime={date} className="inline-flex shrink-0 items-center gap-1.5 tabular-nums">
+          <CalendarDays aria-hidden="true" className="size-[1.15em] shrink-0" />
+          {dateLabel && `${dateLabel} `}
+          {dataPtBr(date)}
+        </time>
+      )}
+    </div>
+  );
+}
+
+export function CardArrow({ placement = "corner" }: { placement?: "corner" | "below" }) {
+  const arrow = (
+    <span
+      aria-hidden="true"
+      className={`grid size-7 place-items-center text-paper ${placement === "corner" ? "absolute right-4 bottom-4" : ""}`}
+    >
+      <ArrowUpRight className="size-5" />
+    </span>
+  );
+  return placement === "corner" ? (
+    arrow
+  ) : (
+    <div className="mt-auto flex justify-end pt-4">{arrow}</div>
+  );
+}
+
+type SectionPath = "/eventos" | "/projetos" | "/noticias" | "/oportunidades" | "/vida-academica";
+
+/** Display title over a rule, shared by page and section headings so both read as one system. */
+function TitleBar({
+  as: Heading,
+  title,
+  className = "",
+  children,
+}: {
+  as: "h1" | "h2";
+  title: string;
+  className?: string;
+  children?: ReactNode;
+}) {
+  return (
+    <div
+      className={`flex flex-wrap items-end justify-between gap-4 border-b border-divider pb-4 ${className}`}
+    >
+      <Heading className="display text-display-md">
+        <DecodeText>{title}</DecodeText>
+      </Heading>
+      {children}
+    </div>
+  );
+}
+
+export function SectionHeader({ title, to }: { title: string; to?: SectionPath }) {
+  return (
+    <TitleBar as="h2" title={title} className="reveal mb-(--section-y)">
+      {to && (
+        <Link to={to} className={`${NAV_LINK} shrink-0`}>
+          Ver mais<span className="sr-only">: {title}</span>
+          <ArrowUpRight aria-hidden="true" className="size-4" />
+        </Link>
+      )}
+    </TitleBar>
+  );
+}
+
 export function PageHead({
   n,
   title,
@@ -218,5 +324,43 @@ export function PageHead({
         </div>
       </div>
     </section>
+  );
+}
+
+/** Highlighted note: empty-state messages and short page notices share this one look. */
+export function Notice({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return (
+    <p className={`border-l-2 border-neon bg-card px-5 py-4 text-sm text-paper/70 ${className}`}>
+      {children}
+    </p>
+  );
+}
+
+/* Shows the whole image (no cropping) and fills the leftover space with a blurred copy of it. */
+export function ContainedImage({
+  src,
+  alt,
+  className = "",
+}: {
+  src: string;
+  alt: string;
+  className?: string;
+}) {
+  return (
+    <div className={`relative overflow-hidden ${className}`}>
+      <img
+        src={src}
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 h-full w-full scale-110 object-cover opacity-20 blur-xl"
+        loading="lazy"
+      />
+      <img
+        src={src}
+        alt={alt}
+        className="absolute inset-0 h-full w-full object-contain"
+        loading="lazy"
+      />
+    </div>
   );
 }

@@ -1,6 +1,6 @@
 ---
 title: "NOME DO MATERIAL — SUBSTITUIR"
-type: "Livro" # Livro | Curso | Vídeo | Artigo | Ferramenta | Repositório
+type: "Livro" # Livro | Curso | Vídeo | Artigo | Ferramenta | Repositório | Prática | Trilha
 # Deve corresponder EXATAMENTE a uma categoria reconhecida em src/lib/content.ts:
 category: "Algoritmos e Estruturas de Dados"
 description: "Resumo curto do material e para que ele é útil."

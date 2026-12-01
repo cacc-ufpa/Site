@@ -112,7 +112,7 @@ Modelo: `content/manuais/modelo-completo.md.example`.
 
 Modelo: `content/acervo/modelo-completo.md.example`.
 
-- `title` (nome do material), `type` (Livro, Curso, Vídeo, Artigo, Ferramenta, Repositório), `category`, `description`, `url`, `image`.
+- `title` (nome do material), `type` (Livro, Curso, Vídeo, Artigo, Ferramenta, Repositório, Prática, Trilha), `category`, `description`, `url`, `image`.
 - Categorias válidas para os filtros atuais (use **exatamente** a grafia):
   1. Introdução à Computação
   2. Algoritmos e Estruturas de Dados
@@ -223,9 +223,10 @@ Para blocos de código, use três crases e o nome da linguagem (por exemplo `ts`
 | Cores, fontes e elementos globais | `src/styles.css` |
 | Cabeçalho, rodapé e menu | `src/components/site/Shell.tsx` |
 | Hero e eventos na home | `src/routes/index.tsx` |
-| Notícias, oportunidades e atalhos na home | `src/components/site/PortalHome.tsx` |
+| Notícias e oportunidades na home | `src/components/site/PortalHome.tsx` |
 | Tipos, leitura e comportamento das coleções antigas | `src/lib/content.ts` |
 | Tipos, leitura e filtros das coleções novas | `src/lib/portal-content.ts` |
+| Cartões e linhas de lista compartilhados por todas as páginas | `src/components/site/Cards.tsx` |
 | Página de Vida Acadêmica (informações, manuais e acervo) | `src/routes/vida-academica.index.tsx` |
 | Página individual de manual | `src/routes/manuais.$slug.tsx` |
 | Artigos das coleções novas | `src/components/site/PortalArticle.tsx` |
