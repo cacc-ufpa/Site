@@ -135,6 +135,31 @@
   padding: 0.2rem 0.45rem;
   display: inline-block;
 }
+/*
+ * DecodeText: until it decodes, the text is transparent rather than hidden, so it stays in the accessibility tree.
+ * The delayed animation shows it anyway when JavaScript never runs. Reduced motion and print show it right away.
+ */
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-decode="pending"] { opacity: 0; animation: decode-fallback 0s 2s forwards; }
+  [data-decode="waiting"] { opacity: 0; }
+}
+@keyframes decode-fallback {
+  to { opacity: 1; }
+}
+/*
+ * A scrambled character keeps the real one's width: the real character is laid out but hidden, and the glyph is drawn
+ * over it, centered, so the title never reflows while decoding.
+ */
+.decode-glyph { position: relative; display: inline-block; visibility: hidden; }
+.decode-glyph::after {
+  content: attr(data-glyph);
+  visibility: visible;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  opacity: 0.55;
+}
 @utility grid-paper {
   background-image:
     linear-gradient(color-mix(in oklab, currentColor 9%, transparent) 1px, transparent 1px),
