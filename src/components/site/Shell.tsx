@@ -260,15 +260,25 @@ function TitleBar({
   );
 }
 
-export function SectionHeader({ title, to }: { title: string; to?: SectionPath }) {
+export function SectionHeader({
+  title,
+  to,
+  action,
+}: {
+  title: string;
+  to?: SectionPath;
+  /** Rendered on the title row in place of the "Ver mais" link. */
+  action?: ReactNode;
+}) {
   return (
     <TitleBar as="h2" title={title} className="reveal mb-(--section-y)">
-      {to && (
-        <Link to={to} className={`${NAV_LINK} shrink-0`}>
-          Ver mais<span className="sr-only">: {title}</span>
-          <ArrowUpRight aria-hidden="true" className="size-4" />
-        </Link>
-      )}
+      {action ??
+        (to && (
+          <Link to={to} className={`${NAV_LINK} shrink-0`}>
+            Ver mais<span className="sr-only">: {title}</span>
+            <ArrowUpRight aria-hidden="true" className="size-4" />
+          </Link>
+        ))}
     </TitleBar>
   );
 }
