@@ -14,6 +14,7 @@ import { Route as GestaoRouteImport } from './routes/gestao'
 import { Route as LojinhaRouteImport } from './routes/lojinha'
 import { Route as EventosIndexRouteImport } from './routes/eventos.index'
 import { Route as ManuaisSlugRouteImport } from './routes/manuais.$slug'
+import { Route as MuralEnviarRouteImport } from './routes/mural.enviar'
 import { Route as NoticiasIndexRouteImport } from './routes/noticias.index'
 import { Route as NoticiasSlugRouteImport } from './routes/noticias.$slug'
 import { Route as OportunidadesIndexRouteImport } from './routes/oportunidades.index'
@@ -44,6 +45,11 @@ const EventosIndexRoute = EventosIndexRouteImport.update({
 const ManuaisSlugRoute = ManuaisSlugRouteImport.update({
   id: '/manuais/$slug',
   path: '/manuais/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MuralEnviarRoute = MuralEnviarRouteImport.update({
+  id: '/mural/enviar',
+  path: '/mural/enviar',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NoticiasIndexRoute = NoticiasIndexRouteImport.update({
@@ -82,6 +88,7 @@ export interface FileRoutesByFullPath {
   '/gestao': typeof GestaoRoute
   '/lojinha': typeof LojinhaRoute
   '/manuais/$slug': typeof ManuaisSlugRoute
+  '/mural/enviar': typeof MuralEnviarRoute
   '/noticias/$slug': typeof NoticiasSlugRoute
   '/vida-academica/$slug': typeof VidaAcademicaSlugRoute
   '/eventos/': typeof EventosIndexRoute
@@ -95,6 +102,7 @@ export interface FileRoutesByTo {
   '/gestao': typeof GestaoRoute
   '/lojinha': typeof LojinhaRoute
   '/manuais/$slug': typeof ManuaisSlugRoute
+  '/mural/enviar': typeof MuralEnviarRoute
   '/noticias/$slug': typeof NoticiasSlugRoute
   '/vida-academica/$slug': typeof VidaAcademicaSlugRoute
   '/eventos': typeof EventosIndexRoute
@@ -109,6 +117,7 @@ export interface FileRoutesById {
   '/gestao': typeof GestaoRoute
   '/lojinha': typeof LojinhaRoute
   '/manuais/$slug': typeof ManuaisSlugRoute
+  '/mural/enviar': typeof MuralEnviarRoute
   '/noticias/$slug': typeof NoticiasSlugRoute
   '/vida-academica/$slug': typeof VidaAcademicaSlugRoute
   '/eventos/': typeof EventosIndexRoute
@@ -124,6 +133,7 @@ export interface FileRouteTypes {
     | '/gestao'
     | '/lojinha'
     | '/manuais/$slug'
+    | '/mural/enviar'
     | '/noticias/$slug'
     | '/vida-academica/$slug'
     | '/eventos/'
@@ -137,6 +147,7 @@ export interface FileRouteTypes {
     | '/gestao'
     | '/lojinha'
     | '/manuais/$slug'
+    | '/mural/enviar'
     | '/noticias/$slug'
     | '/vida-academica/$slug'
     | '/eventos'
@@ -150,6 +161,7 @@ export interface FileRouteTypes {
     | '/gestao'
     | '/lojinha'
     | '/manuais/$slug'
+    | '/mural/enviar'
     | '/noticias/$slug'
     | '/vida-academica/$slug'
     | '/eventos/'
@@ -164,6 +176,7 @@ export interface RootRouteChildren {
   GestaoRoute: typeof GestaoRoute
   LojinhaRoute: typeof LojinhaRoute
   ManuaisSlugRoute: typeof ManuaisSlugRoute
+  MuralEnviarRoute: typeof MuralEnviarRoute
   NoticiasSlugRoute: typeof NoticiasSlugRoute
   VidaAcademicaSlugRoute: typeof VidaAcademicaSlugRoute
   EventosIndexRoute: typeof EventosIndexRoute
@@ -208,6 +221,13 @@ declare module '@tanstack/react-router' {
       path: '/manuais/$slug'
       fullPath: '/manuais/$slug'
       preLoaderRoute: typeof ManuaisSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mural/enviar': {
+      id: '/mural/enviar'
+      path: '/mural/enviar'
+      fullPath: '/mural/enviar'
+      preLoaderRoute: typeof MuralEnviarRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/noticias/': {
@@ -260,6 +280,7 @@ const rootRouteChildren: RootRouteChildren = {
   GestaoRoute: GestaoRoute,
   LojinhaRoute: LojinhaRoute,
   ManuaisSlugRoute: ManuaisSlugRoute,
+  MuralEnviarRoute: MuralEnviarRoute,
   NoticiasSlugRoute: NoticiasSlugRoute,
   VidaAcademicaSlugRoute: VidaAcademicaSlugRoute,
   EventosIndexRoute: EventosIndexRoute,
