@@ -1,0 +1,24 @@
+---
+import CardArrow from "@/components/CardArrow.astro";
+import CardMeta from "@/components/CardMeta.astro";
+import DecodeText from "@/components/DecodeText.astro";
+import { CARD_CLASS } from "@/components/styles";
+import type { PaginaAcademicaItem } from "@/lib/collections";
+
+interface Props {
+  pagina: PaginaAcademicaItem;
+}
+const { pagina } = Astro.props;
+---
+
+<a
+  href={`/vida-academica/${pagina.slug}`}
+  class:list={["group card-spotlight card-surface p-5", CARD_CLASS]}
+>
+  <CardMeta label={pagina.category} highlight="always" />
+  <h3 class="mt-3 text-xl leading-tight font-bold">
+    <DecodeText text={pagina.title} />
+  </h3>
+  <p class="mt-3 text-sm text-paper/70">{pagina.description}</p>
+  <CardArrow placement="below" />
+</a>

@@ -1,0 +1,64 @@
+---
+import { CalendarDays } from "lucide-react";
+import DecodeText from "@/components/DecodeText.astro";
+import ExternalLink from "@/components/ExternalLink.astro";
+import ListRow from "@/components/ListRow.astro";
+import Notice from "@/components/Notice.astro";
+import PageHead from "@/components/PageHead.astro";
+import EventCard from "@/components/cards/EventCard.astro";
+import FeaturedEvent from "@/components/cards/FeaturedEvent.astro";
+import Base from "@/layouts/Base.astro";
+import { eventosPassados, proximosEventos } from "@/lib/collections";
+import { dataPtBr } from "@/lib/content";
+
+const [main, ...rest] = await proximosEventos();
+const passados = await eventosPassados();
+---
+
+<Base
+  title="Eventos — CACC"
+  description="Agenda de eventos, palestras e oficinas do CACC, e o arquivo de eventos passados."
+  og={{
+    title: "Eventos — CACC",
+    description: "Agenda visual de eventos da Computação.",
+  }}
+>
+  <PageHead title="Agenda" />
+  <section class="mx-auto max-w-7xl px-4 py-(--section-y) md:px-8">
+    {main ? (
+      <>
+        <FeaturedEvent event={main} />
+        {rest.length > 0 && (
+          <div class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {rest.map((e) => (
+              <EventCard event={e} />
+            ))}
+          </div>
+        )}
+      </>
+    ) : (
+      <Notice>Nenhum evento agendado no momento.</Notice>
+    )}
+  </section>
+  {passados.length > 0 && (
+    <section class="mx-auto grid max-w-7xl gap-10 px-4 py-(--section-y) md:grid-cols-[1fr_2fr] md:px-8">
+      <h2 class="display text-display-md">
+        <DecodeText text="Arquivo" />
+      </h2>
+      <ul>
+        {passados.map((e) => (
+          <li class="reveal border-t border-divider">
+            <ExternalLink href={e.url} class="block">
+              <ListRow
+                icon={CalendarDays}
+                label={dataPtBr(e.date)}
+                title={e.title}
+                linked={!!e.url}
+              />
+            </ExternalLink>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</Base>

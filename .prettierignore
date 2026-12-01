@@ -1,7 +1,4 @@
-node_modules
 dist
-.output
-.vinxi
-pnpm-lock.yaml
+.astro
 package-lock.json
-routeTree.gen.ts
+.claude

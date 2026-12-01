@@ -1,0 +1,8 @@
+# Pages that no longer exist keep answering, so shared links and search results land on their new home.
+/acervo                              /vida-academica  301
+/manuais                             /vida-academica  301
+/vida-academica/disciplinas          /vida-academica  301
+/vida-academica/disciplinas/:slug    /vida-academica  301
+/eventos/:slug                       /eventos         301
+/projetos/:slug                      /projetos        301
+/oportunidades/:slug                 /oportunidades   301

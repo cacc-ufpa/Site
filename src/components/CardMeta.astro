@@ -1,0 +1,61 @@
+---
+import type { LucideIcon } from "lucide-react";
+import { CalendarDays, Tag } from "lucide-react";
+import { dataPtBr } from "@/lib/content";
+
+const HIGHLIGHT_LABEL = "font-semibold normal-case text-accent";
+
+// Only the label is highlighted so the date stays gray; list rows light up the whole row on hover instead.
+const STYLES = {
+  none: { row: "text-xs", label: "" },
+  hover: {
+    row: "text-sm transition-colors group-hover:text-accent",
+    label: HIGHLIGHT_LABEL,
+  },
+  always: { row: "text-sm", label: HIGHLIGHT_LABEL },
+};
+
+/** Line above a title: icon and label on the left, DD/MM/YYYY date on the right. */
+interface Props {
+  label: string;
+  icon?: LucideIcon;
+  date?: string;
+  dateLabel?: string;
+  highlight?: keyof typeof STYLES;
+}
+const {
+  label,
+  icon: Icon = Tag,
+  date,
+  dateLabel,
+  highlight = "none",
+} = Astro.props;
+---
+
+<div
+  class:list={[
+    "flex items-center justify-between gap-3 text-muted uppercase",
+    STYLES[highlight].row,
+  ]}
+>
+  <span
+    class:list={[
+      "inline-flex min-w-0 items-center gap-1.5",
+      STYLES[highlight].label,
+    ]}
+  >
+    {/* Sized in em so icons follow the row, which is larger on cards than on detail pages. */}
+    <Icon aria-hidden="true" className="size-[1.15em] shrink-0" />
+    {label}
+  </span>
+  {date && (
+    <time
+      datetime={date}
+      class="inline-flex shrink-0 items-center gap-1.5 tabular-nums"
+    >
+      <CalendarDays aria-hidden="true" className="size-[1.15em] shrink-0" />
+      {dateLabel && `${dateLabel} `}
+      {dataPtBr(date)}
+    </time>
+  )}
+</div>

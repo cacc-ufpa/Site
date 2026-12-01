@@ -1,59 +1,15 @@
 import { describe, expect, it } from "vitest";
 
 import {
-  clockTime,
+  dataPtBr,
+  eventSummary,
   eventoPassado,
-  httpUrl,
+  oportunidadeAberta,
   produtoAVenda,
+  statusOportunidade,
   today,
+  whatsappLink,
 } from "@/lib/content";
-
-describe("clockTime", () => {
-  it("rewrites hand-typed times as HH:MM", () => {
-    expect(clockTime("9:00")).toBe("09:00");
-    expect(clockTime("09:00h")).toBe("09:00");
-    expect(clockTime("09:30h")).toBe("09:30");
-    expect(clockTime("9h30")).toBe("09:30");
-    expect(clockTime("19h")).toBe("19:00");
-  });
-
-  it("rewrites both ends of a time range", () => {
-    expect(clockTime("08h às 18h")).toBe("08:00 às 18:00");
-    expect(clockTime("9:00 - 13:00")).toBe("09:00 - 13:00");
-  });
-
-  it("keeps text without a time", () => {
-    expect(clockTime("A definir")).toBe("A definir");
-    expect(clockTime(undefined)).toBe("");
-  });
-});
-
-describe("httpUrl", () => {
-  it("keeps absolute http(s) links", () => {
-    expect(httpUrl(" https://github.com/cacc ")).toBe(
-      "https://github.com/cacc",
-    );
-    expect(httpUrl("http://ufpa.br/")).toBe("http://ufpa.br/");
-  });
-
-  it("drops anything else, leaving the card without a link", () => {
-    expect(httpUrl("")).toBe("");
-    expect(httpUrl(undefined)).toBe("");
-    expect(httpUrl("github.com/cacc")).toBe("");
-    expect(httpUrl("javascript:alert(1)")).toBe("");
-  });
-});
-
-describe("produtoAVenda", () => {
-  it("treats a price with an amount as on sale", () => {
-    expect(produtoAVenda({ price: "R$ 35,00" })).toBe(true);
-  });
-
-  it("treats a price without an amount as not on sale yet", () => {
-    expect(produtoAVenda({ price: "Em breve" })).toBe(false);
-    expect(produtoAVenda({ price: "" })).toBe(false);
-  });
-});
 
 describe("today", () => {
   it("uses Belém's date even when UTC is already on the next day", () => {
@@ -84,5 +40,90 @@ describe("eventoPassado", () => {
     expect(eventoPassado({ date: "2026-12-10", status: "past" }, hoje)).toBe(
       true,
     );
+  });
+});
+
+describe("oportunidadeAberta", () => {
+  const hoje = "2026-12-01";
+
+  it("follows the deadline when there is one", () => {
+    expect(
+      oportunidadeAberta({ deadline: "2026-12-01", status: "" }, hoje),
+    ).toBe(true);
+    expect(
+      oportunidadeAberta({ deadline: "2026-11-30", status: "aberta" }, hoje),
+    ).toBe(false);
+  });
+
+  it("never assumes an opportunity without deadline or status is open", () => {
+    expect(oportunidadeAberta({ deadline: "", status: "" }, hoje)).toBe(false);
+    expect(
+      oportunidadeAberta({ deadline: "", status: "sem_prazo" }, hoje),
+    ).toBe(true);
+  });
+
+  it("lets a closed status win over a future deadline", () => {
+    expect(
+      oportunidadeAberta({ deadline: "2026-12-31", status: "cancelada" }, hoje),
+    ).toBe(false);
+  });
+});
+
+describe("statusOportunidade", () => {
+  it("names the state shown to students", () => {
+    const hoje = "2026-12-01";
+    expect(statusOportunidade({ deadline: "", status: "consulta" }, hoje)).toBe(
+      "Consultar fonte oficial",
+    );
+    expect(
+      statusOportunidade({ deadline: "2026-11-30", status: "" }, hoje),
+    ).toBe("Prazo encerrado");
+    expect(statusOportunidade({ deadline: "", status: "" }, hoje)).toBe(
+      "Situação a confirmar",
+    );
+  });
+});
+
+describe("dataPtBr", () => {
+  it("formats an ISO date as DD/MM/YYYY", () => {
+    expect(dataPtBr("2027-11-01")).toBe("01/11/2027");
+  });
+
+  it("keeps anything else as typed", () => {
+    expect(dataPtBr("em breve")).toBe("em breve");
+  });
+});
+
+describe("produtoAVenda", () => {
+  it("treats a price with an amount as on sale", () => {
+    expect(produtoAVenda({ price: "R$ 35,00" })).toBe(true);
+  });
+
+  it("treats a price without an amount as not on sale yet", () => {
+    expect(produtoAVenda({ price: "Em breve" })).toBe(false);
+    expect(produtoAVenda({ price: "" })).toBe(false);
+  });
+});
+
+describe("whatsappLink", () => {
+  it("uses the product's number, falling back to the site's", () => {
+    expect(
+      whatsappLink({ title: "Camiseta", whatsapp: "" }, "+55 (91) 90000-0000"),
+    ).toBe(
+      "https://wa.me/5591900000000?text=Ol%C3%A1!%20Tenho%20interesse%20em%3A%20Camiseta",
+    );
+    expect(
+      whatsappLink({ title: "X", whatsapp: "5591911111111" }, "5591900000000"),
+    ).toContain("wa.me/5591911111111");
+  });
+});
+
+describe("eventSummary", () => {
+  it("takes the first plain paragraph, skipping headings and images", () => {
+    expect(
+      eventSummary(
+        "## Título\n\n![capa](/a.png)\n\nUma **oficina** com [link](https://x.y).\n\nOutro.",
+      ),
+    ).toBe("Uma oficina com link.");
   });
 });

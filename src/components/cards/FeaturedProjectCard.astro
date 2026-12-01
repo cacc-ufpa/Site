@@ -1,0 +1,42 @@
+---
+import { Trophy, UserRound } from "lucide-react";
+import CardArrow from "@/components/CardArrow.astro";
+import CardMeta from "@/components/CardMeta.astro";
+import ContainedImage from "@/components/ContainedImage.astro";
+import Cover from "@/components/Cover.astro";
+import DecodeText from "@/components/DecodeText.astro";
+import ExternalLink from "@/components/ExternalLink.astro";
+import type { ProjetoItem } from "@/lib/collections";
+
+interface Props {
+  project: ProjetoItem;
+}
+const { project } = Astro.props;
+---
+
+<ExternalLink
+  href={project.url}
+  spotlight
+  class="reveal project-card project-card-featured grid items-center gap-6 overflow-hidden p-5 md:grid-cols-[auto_1fr] md:gap-8"
+>
+  {project.image ? (
+    <ContainedImage
+      src={project.image}
+      alt={project.title}
+      class="aspect-square w-40"
+    />
+  ) : (
+    <Cover src="" alt={project.title} class="aspect-square w-40" />
+  )}
+  <div class="flex h-full flex-col">
+    <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+      <CardMeta label="Projeto do mês" icon={Trophy} highlight="always" />
+      <CardMeta label={project.author} icon={UserRound} highlight="always" />
+    </div>
+    <h2 class="display mt-3 text-display-md">
+      <DecodeText text={project.title} />
+    </h2>
+    <p class="mt-2 max-w-xl text-sm text-paper/70">{project.description}</p>
+    {project.url && <CardArrow placement="below" />}
+  </div>
+</ExternalLink>

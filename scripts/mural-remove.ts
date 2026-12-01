@@ -15,7 +15,7 @@ import {
 
 export interface Removal {
   slug: string;
-  /** Netlify submission ID, empty for contributions approved before it was stored. */
+  /** Netlify submission ID, so the workflow can delete the original submission too. */
   submission: string;
 }
 
@@ -29,10 +29,10 @@ export async function remove(reference: string): Promise<Removal> {
     throw new Error(
       `"${reference}" matches ${matches.length} contributions (${matches.map((c) => c.slug).join(", ")}); use the slug`,
     );
-  const [{ slug, data }] = matches as [(typeof matches)[number]];
+  const [{ slug, submission }] = matches as [(typeof matches)[number]];
   await rm(contentPath(slug));
   await rm(imagePath(slug), { force: true });
-  return { slug, submission: String(data["submission"] ?? "") };
+  return { slug, submission };
 }
 
 async function main() {
@@ -42,10 +42,7 @@ async function main() {
       "Usage: node scripts/mural-remove.ts <code-slug-or-submission-id>",
     );
   const { slug, submission } = await remove(reference);
-  const summary = submission
-    ? `Removida: ${slug}.`
-    : `Removida: ${slug}. Ela foi aprovada antes de o ID do envio ser guardado; apague o envio em Netlify → Forms → mural.`;
-  await report(summary, { slug, submission });
+  await report(`Removida: ${slug}.`, { slug, submission });
 }
 
 runAsScript(import.meta.url, main);

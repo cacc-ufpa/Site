@@ -6,6 +6,7 @@ import { appendFile, readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse as parseYaml } from "yaml";
+import { contribuicaoSchema, type Contribuicao } from "../src/lib/schemas.ts";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const CONTENT_DIR = path.join(ROOT, "content/mural");
@@ -15,20 +16,20 @@ export const contentPath = (slug: string) =>
   path.join(CONTENT_DIR, `${slug}.md`);
 export const imagePath = (slug: string) => path.join(IMAGE_DIR, `${slug}.png`);
 
-export interface ApprovedFile {
-  slug: string;
-  data: Record<string, unknown>;
-}
+export type ApprovedContribution = Contribuicao & { slug: string };
 
-export async function readApproved(): Promise<ApprovedFile[]> {
+/** Reads content/mural with the same schema the site builds with, so a broken file fails here too. */
+export async function readApproved(): Promise<ApprovedContribution[]> {
   if (!existsSync(CONTENT_DIR)) return [];
   const files = (await readdir(CONTENT_DIR)).filter((f) => f.endsWith(".md"));
   return Promise.all(
     files.map(async (file) => {
       const src = await readFile(path.join(CONTENT_DIR, file), "utf8");
-      const data =
-        parseYaml(src.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? "") ?? {};
-      return { slug: file.replace(/\.md$/, ""), data };
+      const frontmatter = src.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? "";
+      const parsed = contribuicaoSchema.safeParse(parseYaml(frontmatter));
+      if (!parsed.success)
+        throw new Error(`content/mural/${file}: ${parsed.error.message}`);
+      return { slug: file.replace(/\.md$/, ""), ...parsed.data };
     }),
   );
 }

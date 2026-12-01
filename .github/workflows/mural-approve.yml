@@ -28,8 +28,6 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      # sharp re-encodes the submitted image; only this workflow needs it, so it stays out of package.json.
-      - run: npm install --no-save sharp@0.33.5
       - id: approve
         run: node scripts/mural-approve.ts "$SUBMISSION_ID"
         env:
@@ -37,6 +35,7 @@ jobs:
           SUBMISSION_ID: ${{ inputs.submission }}
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: ${{ vars.NETLIFY_SITE_ID }}
+      # Reads every contribution with the site's schema and checks that none overlap.
       - run: npm test
       - name: Commit
         env:

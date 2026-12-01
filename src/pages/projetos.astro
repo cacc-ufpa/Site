@@ -1,0 +1,49 @@
+---
+import { ArrowUpRight } from "lucide-react";
+import PageHead from "@/components/PageHead.astro";
+import FeaturedProjectCard from "@/components/cards/FeaturedProjectCard.astro";
+import ProjectCard from "@/components/cards/ProjectCard.astro";
+import { buttonVariants } from "@/components/ui/button-variants";
+import Base from "@/layouts/Base.astro";
+import { projetos, site } from "@/lib/collections";
+
+const todos = await projetos();
+const { vote_url } = await site();
+const doMes = todos.find((p) => p.month_project);
+const outros = todos.filter((p) => p !== doMes);
+---
+
+<Base
+  title="Projetos — CACC"
+  description="Vitrine de projetos desenvolvidos por estudantes de Ciência da Computação."
+  og={{
+    title: "Projetos — CACC",
+    description: "O que a comunidade de Computação está construindo.",
+  }}
+>
+  <PageHead title="Projetos">
+    {vote_url && (
+      <a
+        href={vote_url}
+        target="_blank"
+        rel="noreferrer"
+        class={buttonVariants({ variant: "outline", size: "cta" })}
+        slot="action"
+      >
+        Votar no próximo <ArrowUpRight />
+      </a>
+    )}
+  </PageHead>
+  {doMes && (
+    <section class="mx-auto max-w-7xl px-4 pt-(--section-y) md:px-8">
+      <FeaturedProjectCard project={doMes} />
+    </section>
+  )}
+  <section class="mx-auto max-w-7xl px-4 py-(--section-y) md:px-8">
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {outros.map((p, i) => (
+        <ProjectCard project={p} alt={i % 2 === 1} />
+      ))}
+    </div>
+  </section>
+</Base>

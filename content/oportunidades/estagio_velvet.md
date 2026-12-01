@@ -3,7 +3,7 @@ title: "Vaga de estágio: Velvet"
 description: "Estágio em desenvolvimento"
 category: "Estágio" # Ex.: Bolsa, IC, Monitoria, Hackathon, Emprego, Seleção, Edital
 organization: "Instituição responsável"
-date: "AAAA-MM-DD" # Data da publicação deste item.
+date: "" # Data da publicação deste item (AAAA-MM-DD).
 deadline: "" # YYYY-MM-DD; vazio se não houver prazo confirmado.
 status: "aberta" # aberta | encerrada | cancelada | fechada | sem_prazo; vazio = confirmar.
 url: "https://www.velvet.dev.br/vagas?vaga=estagio#candidatura" # Página externa da oportunidade (https://...); vazio deixa o cartão sem link.

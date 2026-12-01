@@ -4,10 +4,24 @@ import type { Rect } from "@/lib/mural-geometry";
 export const MURAL_FORM = "mural";
 
 /**
- * Netlify Forms only registers forms it finds in static HTML at deploy time, and this site renders on the server, so
- * the form is declared in public/__forms.html and submissions post there.
+ * Fields of the mural form, besides the honeypot. Netlify Forms only accepts fields it found in the form's static HTML
+ * at deploy time, so /mural/enviar renders a hidden copy of the form from this list.
  */
-const FORMS_ENDPOINT = "/__forms.html";
+export const MURAL_FIELDS = [
+  "code",
+  "name",
+  "turma",
+  "x",
+  "y",
+  "width",
+  "height",
+  "consent",
+  "image",
+] as const;
+export const HONEYPOT_FIELD = "bot-field";
+
+export const MAX_NAME_LENGTH = 60;
+const FIRST_TURMA = 1970;
 
 export interface Submission {
   name: string;
@@ -32,44 +46,46 @@ export function newSubmissionCode(): string {
 /** Whether a moderator's reference, the code from the email or the Netlify submission ID, names this submission. */
 export function matchesSubmission(
   reference: string,
-  submission: { id: string; data: Record<string, unknown> },
+  submission: { id: string; code: string },
 ): boolean {
   const wanted = reference.trim();
   if (!wanted) return false;
-  return (
-    submission.id === wanted ||
-    String(submission.data["code"] ?? "") === wanted.toUpperCase()
-  );
+  return submission.id === wanted || submission.code === wanted.toUpperCase();
 }
 
-/**
- * Whether a moderator's reference names this approved contribution: its slug, or the same code or Netlify ID that
- * approved it (contributions approved before those were stored only answer to their slug).
- */
+/** Whether a moderator's reference names this approved contribution: its slug, or the code or Netlify ID that approved it. */
 export function matchesContribution(
   reference: string,
-  contribution: { slug: string; data: Record<string, unknown> },
+  contribution: { slug: string; code: string; submission: string },
 ): boolean {
-  const { slug, data } = contribution;
   return (
-    reference.trim() === slug ||
-    matchesSubmission(reference, { id: String(data["submission"] ?? ""), data })
+    reference.trim() === contribution.slug ||
+    matchesSubmission(reference, {
+      id: contribution.submission,
+      code: contribution.code,
+    })
   );
 }
-
-const CURRENT_YEAR = new Date().getFullYear();
 
 export type SubmissionField = "name" | "turma";
 
-/** Fields the student still has to fix; empty when the submission can go. */
-export function invalidFields({
-  name,
-  turma,
-}: Pick<Submission, SubmissionField>): SubmissionField[] {
+/**
+ * Fields that break the submission rules; empty when it can go. The form checks them before sending and the approval
+ * script again, since anyone can post to the form directly.
+ */
+export function invalidFields(
+  { name, turma }: Pick<Submission, SubmissionField>,
+  now = new Date(),
+): SubmissionField[] {
   const year = Number(turma);
+  const trimmed = name.trim();
   return [
-    ...(name.trim() ? [] : (["name"] as const)),
-    ...(/^\d{4}$/.test(turma) && year >= 1970 && year <= CURRENT_YEAR
+    ...(trimmed && trimmed.length <= MAX_NAME_LENGTH
+      ? []
+      : (["name"] as const)),
+    ...(/^\d{4}$/.test(turma) &&
+    year >= FIRST_TURMA &&
+    year <= now.getFullYear()
       ? []
       : (["turma"] as const)),
   ];
@@ -84,7 +100,7 @@ export async function submitContribution({
 }: Submission): Promise<"sent" | "simulated"> {
   const body = new FormData();
   body.set("form-name", MURAL_FORM);
-  body.set("bot-field", "");
+  body.set(HONEYPOT_FIELD, "");
   body.set("code", newSubmissionCode());
   body.set("name", name.trim());
   body.set("turma", turma);
@@ -95,7 +111,8 @@ export async function submitContribution({
   body.set("consent", "sim");
   body.set("image", png, "contribuicao.png");
   if (import.meta.env.DEV) return "simulated";
-  const response = await fetch(FORMS_ENDPOINT, { method: "POST", body });
+  // Netlify Forms takes the post on any static path; the page holding the form is the natural one.
+  const response = await fetch("/mural/enviar", { method: "POST", body });
   if (!response.ok)
     throw new Error(`Netlify Forms answered ${response.status}`);
   return "sent";

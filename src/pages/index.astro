@@ -1,0 +1,291 @@
+---
+import { Image } from "astro:assets";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import heroPhoto from "@/assets/hero-reitoria-ufpa.jpg";
+import DecodeText from "@/components/DecodeText.astro";
+import BinaryRainBackground from "@/components/BinaryRainBackground.astro";
+import ExternalLink from "@/components/ExternalLink.astro";
+import ListRow from "@/components/ListRow.astro";
+import Notice from "@/components/Notice.astro";
+import SectionHeader from "@/components/SectionHeader.astro";
+import EventListItem from "@/components/cards/EventListItem.astro";
+import FeaturedEvent from "@/components/cards/FeaturedEvent.astro";
+import NewsCard from "@/components/cards/NewsCard.astro";
+import OpportunityCard from "@/components/cards/OpportunityCard.astro";
+import ProjectCard from "@/components/cards/ProjectCard.astro";
+import { materialIcon } from "@/components/material-icon";
+import { Mural } from "@/components/mural/Mural";
+import { buttonVariants } from "@/components/ui/button-variants";
+import Base from "@/layouts/Base.astro";
+import {
+  acervo,
+  avisos,
+  contribuicoes,
+  manuais,
+  noticias,
+  oportunidades,
+  oportunidadesAbertas,
+  projetos,
+  proximosEventos,
+} from "@/lib/collections";
+
+const [mainEvent, ...otherEvents] = await proximosEventos();
+const [aviso] = await avisos();
+const ultimasNoticias = (await noticias()).slice(0, 3);
+const abertas = await oportunidadesAbertas();
+const destaquesOportunidades = (
+  abertas.length ? abertas : await oportunidades()
+).slice(0, 3);
+const destaquesProjetos = (await projetos()).slice(0, 4);
+const materiais = [
+  ...(await manuais()).map((m) => ({
+    key: `m${m.slug}`,
+    type: "Manual",
+    title: m.title,
+    href: `/manuais/${m.slug}`,
+    external: false,
+  })),
+  ...(await acervo()).map((r) => ({
+    key: `a${r.slug}`,
+    type: r.type,
+    title: r.title,
+    href: r.url,
+    external: true,
+  })),
+].slice(0, 6);
+const mural = await contribuicoes();
+const home = new URL("/", Astro.site).href;
+---
+
+<Base
+  title="Ciência da Computação UFPA | CACC — Centro Acadêmico"
+  description="Portal do Centro Acadêmico de Ciência da Computação da UFPA, em Belém. Eventos, vida acadêmica, oportunidades, notícias e manuais para estudantes."
+  canonical={home}
+  og={{
+    title: "CACC — Ciência da Computação UFPA",
+    description:
+      "Notícias, eventos, oportunidades e informações acadêmicas para estudantes de Ciência da Computação da UFPA.",
+    url: home,
+    image: new URL("/favicon-512x512.png", Astro.site).href,
+  }}
+>
+  <section
+    data-hero
+    class="home-cover relative isolate -mt-(--header-h) flex min-h-[75svh] flex-col overflow-hidden pt-(--header-h)"
+  >
+    <Image
+      src={heroPhoto}
+      alt=""
+      aria-hidden="true"
+      fetchpriority="high"
+      loading="eager"
+      widths={[828, 1280, 1920, 2560]}
+      sizes="100vw"
+      class="pointer-events-none absolute inset-0 -z-10 size-full object-cover object-[70%_center] saturate-50"
+    />
+    {/* Heavy, even veil: the photo is only a hint of place, so the binary rain and the content lead. It deepens
+        at the bottom to meet the notice band. */}
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 -z-10 bg-linear-to-b from-ink/92 via-ink/94 to-ink/98"
+    ></div>
+    <BinaryRainBackground />
+
+    <div class="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-4 py-10 text-center md:px-8 md:py-12">
+      {/* The name is only for screen readers and search engines: visually the mascot stands for it. */}
+      <h1 class="sr-only">Centro Acadêmico de Ciência da Computação da UFPA</h1>
+      {/* Tilted like a sticker; float and hover use translate vs rotate/scale, so they never fight.
+          The negative bottom margin cancels the PNG's transparent bottom band (~18% of its height). */}
+      <img
+        src="/favicon-512x512.png"
+        alt="Mascote do CACC"
+        width="512"
+        height="512"
+        class="-mb-8 w-52 animate-float rotate-12 drop-shadow-(--hero-shadow) transition-[rotate,scale] duration-300 hover:scale-105 hover:rotate-0 sm:-mb-10 sm:w-64 md:-mb-12 md:w-80"
+      />
+      <p class="hero-text-halo mt-4 max-w-xl text-lg leading-relaxed text-paper/75">
+        Eventos, projetos e tudo o que você precisa saber para sobreviver ao
+        curso. Feito por e para estudantes de Computação da UFPA.
+      </p>
+      <div class="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:justify-center sm:gap-4">
+        <a
+          href="/gestao"
+          class={buttonVariants({ size: "cta", className: "w-full sm:w-auto" })}
+        >
+          Conhecer o CACC <ArrowUpRight />
+        </a>
+        <a
+          href="/eventos"
+          class={buttonVariants({
+            variant: "outline",
+            size: "cta",
+            className: "w-full sm:w-auto",
+          })}
+        >
+          Próximos eventos <ArrowUpRight />
+        </a>
+      </div>
+    </div>
+
+    {/* CC BY 2.0 requires crediting the author wherever the photo is shown. */}
+    <p class="absolute right-4 bottom-3 text-xs text-paper/60 md:right-8">
+      Foto:{" "}
+      <a
+        href="https://commons.wikimedia.org/wiki/File:Reitoria_ufpa.jpg"
+        target="_blank"
+        rel="noreferrer"
+        class="underline hover:text-paper"
+      >
+        Luiz Pantoja
+      </a>
+      ,{" "}
+      <a
+        href="https://creativecommons.org/licenses/by/2.0/"
+        target="_blank"
+        rel="noreferrer"
+        class="underline hover:text-paper"
+      >
+        CC BY 2.0
+      </a>
+    </p>
+  </section>
+
+  {aviso && (
+    <section
+      class:list={[
+        "reveal notice-band text-ink",
+        aviso.important ? "bg-muted" : "bg-accent",
+      ]}
+    >
+      <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-5 md:flex-row md:items-center md:gap-8 md:px-8">
+        <span class="tag self-start border border-ink px-4 text-ink md:self-center">
+          ATENÇÃO
+        </span>
+        <p class="display text-display-sm">
+          <DecodeText text={aviso.title} />
+        </p>
+        <div
+          class="min-w-0 text-xs md:ml-auto md:max-w-sm [&_a]:font-semibold [&_a]:break-words [&_a]:underline [&_a:hover]:opacity-70"
+          set:html={aviso.html}
+        />
+      </div>
+    </section>
+  )}
+
+  <section
+    id="mural"
+    class="mx-auto max-w-7xl scroll-mt-(--header-offset) px-4 py-(--section-y) md:px-8"
+  >
+    <SectionHeader title="Mural">
+      <a
+        href="/mural/enviar"
+        class={buttonVariants({ size: "cta" })}
+        slot="action"
+      >
+        Deixar minha marca <ArrowRight />
+      </a>
+    </SectionHeader>
+    {/* Client-only: a contribution on its way from /mural/enviar lives in browser memory, so the server can't render it. */}
+    <Mural client:only="react" contributions={mural}>
+      <div slot="fallback" class="aspect-2/1 w-full bg-whiteboard"></div>
+    </Mural>
+  </section>
+
+  <section class="bg-ink">
+    <div class="mx-auto max-w-7xl px-4 py-(--section-y) md:px-8">
+      <SectionHeader title="Últimas notícias" href="/noticias" />
+      {ultimasNoticias.length ? (
+        <div class="grid gap-4 md:grid-cols-3">
+          {ultimasNoticias.map((noticia) => (
+            <NewsCard noticia={noticia} />
+          ))}
+        </div>
+      ) : (
+        <Notice>
+          As notícias serão publicadas aqui assim que a primeira matéria for
+          cadastrada.
+        </Notice>
+      )}
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-(--section-y) md:px-8">
+    <SectionHeader title="Próximos eventos" href="/eventos" />
+    {mainEvent ? (
+      <div class="grid gap-5 md:grid-cols-12">
+        <FeaturedEvent event={mainEvent} class="md:col-span-8" />
+        <ul class="md:col-span-4 [&>li:first-child]:border-t-0">
+          {otherEvents.slice(0, 4).map((e) => (
+            <EventListItem event={e} />
+          ))}
+          {otherEvents.length === 0 && (
+            <li class="reveal border-t border-divider py-4 text-sm text-paper/70">
+              Mais eventos em breve.
+            </li>
+          )}
+        </ul>
+      </div>
+    ) : (
+      <p class="text-paper/70">Nenhum evento agendado no momento.</p>
+    )}
+  </section>
+
+  <section class="bg-ink">
+    <div class="mx-auto max-w-7xl px-4 py-(--section-y) md:px-8">
+      <SectionHeader title="Oportunidades" href="/oportunidades" />
+      {destaquesOportunidades.length ? (
+        <div class="grid gap-4 md:grid-cols-3">
+          {destaquesOportunidades.map((item) => (
+            <OpportunityCard item={item} />
+          ))}
+        </div>
+      ) : (
+        <Notice>
+          Nenhuma oportunidade com inscrições confirmadas no momento. Confira o
+          mural completo.
+        </Notice>
+      )}
+    </div>
+  </section>
+
+  <section class="bg-ink">
+    <div class="mx-auto max-w-7xl px-4 py-(--section-y) md:px-8">
+      <SectionHeader title="Feito por aqui" href="/projetos" />
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {destaquesProjetos.map((p, i) => (
+          <ProjectCard project={p} alt={i % 2 === 1} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-ink">
+    <div class="mx-auto max-w-7xl px-4 py-(--section-y) md:px-8">
+      <SectionHeader title="Últimos materiais" href="/vida-academica" />
+      {/* The section header already draws the rule above the first row. */}
+      <ul class="[&>li:first-child]:border-t-0 [&>li:first-child>*>*]:pt-0">
+        {materiais.map((m) => (
+          <li class="reveal border-t border-divider">
+            {m.external ? (
+              <ExternalLink href={m.href} class="block">
+                <ListRow
+                  icon={materialIcon(m.type)}
+                  label={m.type}
+                  title={m.title}
+                />
+              </ExternalLink>
+            ) : (
+              <a href={m.href} class="group block">
+                <ListRow
+                  icon={materialIcon(m.type)}
+                  label={m.type}
+                  title={m.title}
+                />
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>

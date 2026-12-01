@@ -1,0 +1,55 @@
+---
+import CardArrow from "@/components/CardArrow.astro";
+import CardMeta from "@/components/CardMeta.astro";
+import ContainedImage from "@/components/ContainedImage.astro";
+import Cover from "@/components/Cover.astro";
+import DecodeText from "@/components/DecodeText.astro";
+import ExternalLink from "@/components/ExternalLink.astro";
+import EventInfo from "@/components/cards/EventInfo.astro";
+import { eventSummary } from "@/lib/content";
+import type { EventoItem } from "@/lib/collections";
+import { cn } from "@/lib/utils";
+
+interface Props {
+  event: EventoItem;
+  class?: string;
+}
+const { event, class: className } = Astro.props;
+---
+
+<ExternalLink
+  href={event.url}
+  spotlight
+  class={cn(
+    "reveal grid min-w-0 overflow-hidden md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:h-[430px]",
+    className,
+  )}
+>
+  {event.image ? (
+    <ContainedImage
+      src={event.image}
+      alt={event.title}
+      class="aspect-square min-h-[260px] w-full bg-card md:aspect-auto md:h-full md:min-h-[345px] lg:min-h-0"
+    />
+  ) : (
+    <Cover
+      src=""
+      alt={event.title}
+      class="aspect-square w-full md:aspect-auto md:h-full"
+    />
+  )}
+  <div class="card-surface relative flex min-w-0 flex-col p-5 text-paper md:min-h-[345px] lg:min-h-0 lg:p-6">
+    <CardMeta label={event.category} highlight="always" />
+    <h3 class="display mt-3 max-w-[12ch] text-display-md">
+      <DecodeText text={event.title} />
+    </h3>
+    <p class="mt-3 line-clamp-3 max-w-[40ch] pr-7 text-sm text-paper/70">
+      {eventSummary(event.body) ||
+        "Confira as informações completas deste evento."}
+    </p>
+    <div class="mt-5 pr-7">
+      <EventInfo event={event} />
+    </div>
+    {event.url && <CardArrow />}
+  </div>
+</ExternalLink>

@@ -45,7 +45,6 @@ jobs:
       # After the push, so a failure here never leaves the contribution on the site. The submission still holds the
       # image, name and entry year, which an LGPD request also covers.
       - name: Delete the Netlify submission
-        if: steps.remove.outputs.submission != ''
         env:
           SUBMISSION: ${{ steps.remove.outputs.submission }}
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}

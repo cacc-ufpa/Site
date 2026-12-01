@@ -1,0 +1,27 @@
+---
+import Article from "@/components/Article.astro";
+import Base from "@/layouts/Base.astro";
+import { article } from "@/lib/collections";
+
+export const getStaticPaths = () => article("vidaAcademica");
+type Props = Awaited<ReturnType<typeof getStaticPaths>>[number]["props"];
+const { item, Content, headings } = Astro.props as Props;
+---
+
+<Base
+  title={`${item.title} — Vida Acadêmica CACC`}
+  description={item.description}
+>
+  <Article
+    backTo="/vida-academica"
+    backLabel="Vida Acadêmica"
+    label={item.category}
+    title={item.title}
+    description={item.description}
+    date={item.updated}
+    sourceUrl={item.source_url}
+    headings={headings}
+  >
+    <Content />
+  </Article>
+</Base>

@@ -1,0 +1,25 @@
+---
+import { ArrowUpRight } from "lucide-react";
+import TitleBar from "@/components/TitleBar.astro";
+import { NAV_LINK_CLASS } from "@/components/styles";
+
+/** Section title with a "Ver mais" link to its page, or an `action` slot in its place. */
+interface Props {
+  title: string;
+  href?: string;
+}
+const { title, href } = Astro.props;
+---
+
+<TitleBar as="h2" title={title} class="reveal mb-(--section-y)">
+  {Astro.slots.has("action") ? (
+    <slot name="action" />
+  ) : (
+    href && (
+      <a href={href} class:list={[NAV_LINK_CLASS, "shrink-0"]}>
+        Ver mais<span class="sr-only">: {title}</span>
+        <ArrowUpRight aria-hidden="true" className="size-4" />
+      </a>
+    )
+  )}
+</TitleBar>
