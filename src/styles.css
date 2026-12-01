@@ -26,10 +26,14 @@
   --text-display-lg--line-height: 0.95;
 
   --animate-arrow-through: arrow-through 0.45s ease-in-out;
+  --animate-float: float 5s ease-in-out infinite;
   /* The arrow leaves through its tip and comes back from its tail, as if passing through the button. */
   @keyframes arrow-through {
     45% { translate: 0.7em -0.7em; opacity: 0; }
     55% { translate: -0.7em 0.7em; opacity: 0; }
+  }
+  @keyframes float {
+    50% { translate: 0 -10px; }
   }
 }
 
@@ -73,6 +77,7 @@
   --radius: 3px;
   --header-h: 3rem;
   --header-float: 0.75rem;
+  --hero-shadow: 0 2px 24px rgb(0 0 0 / 0.6);
   --neon: #C298F0;
   --deep: oklch(0.24 0 0);
   --ink: #121212;
@@ -254,8 +259,10 @@
   margin-inline: auto;
   background-color: var(--ink);
 }
-.hero-heading { font-size: 88px; }
-.hero-heading-intro { font-size: 53px; font-style: normal; margin-bottom: 4px; }
+/* Lifts the hero mascot off its background image. */
+.hero-image-shadow { filter: drop-shadow(var(--hero-shadow)); }
+/* A dark halo hugging each letter, so body text stays legible over the revealed bits. */
+.hero-text-halo { text-shadow: 0 0 6px var(--ink), 0 0 12px var(--ink), 0 0 24px var(--ink); }
 .project-card { background: var(--project-gradient); }
 .project-card-alt { background: var(--project-gradient-alt); }
 /* Kept faint because it sits behind the footer text. The grid wraps top to bottom, so those edges fade out to hide cells jumping across. */
@@ -263,6 +270,16 @@
   opacity: 0.22;
   mask-image: linear-gradient(transparent, black 20%, black 80%, transparent);
 }
+/* Both hero bit layers fade out under the header so the nav links stay legible. */
+.home-cover { --below-header-fade: linear-gradient(transparent var(--header-h), black calc(var(--header-h) * 2.5)); }
+/* Dimmed toward the center, where the mascot and text sit, so it frames the content instead of running through it. */
+.binary-rain-background {
+  opacity: 0.45;
+  mask-image: radial-gradient(ellipse at center, rgb(0 0 0 / 0.25) 15%, black 70%), var(--below-header-fade);
+  mask-composite: intersect;
+}
+/* Not dimmed at the center: the pointer decides where bits show. */
+.bit-reveal { mask-image: var(--below-header-fade); }
 .placeholder-art { background-image: var(--project-gradient); container-type: inline-size; }
 @container (max-width: 155px) {
   .placeholder-art > .tag { font-size: 8px; padding: 2px; }
@@ -272,16 +289,6 @@
 .notice-band { position: relative; overflow: hidden; }
 .notice-band::after { content: ""; position: absolute; right: 0; top: 0; width: 7%; height: 100%; background: repeating-linear-gradient(135deg, transparent 0 7px, var(--ink) 7px 11px); }
 .notice-band > div { padding-right: 9%; }
-@media (max-width: 1100px) and (min-width: 768px) {
-  .hero-heading { font-size: 70px; }
-  .hero-heading-intro { font-size: 40px; }
-}
 @media (max-width: 767px) {
-  .hero-heading { font-size: 64px; }
-  .hero-heading-intro { font-size: 36px; }
   .notice-band::after { width: 4%; }
-}
-@media (max-width: 380px) {
-  .hero-heading { font-size: 54px; }
-  .hero-heading-intro { font-size: 30px; }
 }

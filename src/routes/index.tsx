@@ -1,9 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, Clock3, MapPin, Code2, Box, Users } from "lucide-react";
-import heroUfpa from "@/assets/hero-ufpa.jpg";
+import heroPhoto from "@/assets/hero-reitoria-ufpa.jpg";
 import { Button } from "@/components/ui/button";
 import ReactMarkdown from "react-markdown";
 import { Cover } from "@/components/site/Shell";
+import { BinaryRainBackground } from "@/components/site/BinaryRainBackground";
 import { acervo, avisos, fmtDate, manuais, projetos, proximosEventos } from "@/lib/content";
 
 import { PortalHomeNews, PortalHomeOpportunities } from "@/components/site/PortalHome";
@@ -59,54 +60,75 @@ function Home() {
     <>
       {/* Capa */}
       <section
-        className="home-cover relative isolate overflow-hidden bg-cover bg-center"
-        style={{ backgroundImage: `url(${heroUfpa})` }}
+        data-hero
+        className="home-cover relative isolate -mt-(--header-h) flex min-h-[75svh] flex-col overflow-hidden pt-(--header-h)"
       >
+        <img
+          src={heroPhoto}
+          alt=""
+          aria-hidden="true"
+          fetchPriority="high"
+          className="pointer-events-none absolute inset-0 -z-10 size-full object-cover object-[70%_center] saturate-50"
+        />
+        {/* Heavy, even veil: the photo is only a hint of place, so the binary rain and the content lead. It deepens
+            at the bottom to meet the notice band. */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-linear-to-r from-[#121214] via-[#121214]/80 to-[#121214]/15 max-md:to-[#121214]/75"
+          className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-b from-ink/92 via-ink/94 to-ink/98"
         />
+        <BinaryRainBackground />
 
-        <div className="relative z-10 mx-auto grid min-h-[520px] max-w-7xl items-center gap-8 px-4 py-10 md:grid-cols-[1.05fr_1fr] md:px-8 md:py-12">
-          <div className="relative z-10">
-            <p className="mb-5 font-mono text-xs uppercase">
-              <span className="text-neon">∴ CACC</span> / UFPA
-            </p>
-            <h1 className="display hero-heading">
-              <span className="hero-heading-intro block">Centro Acadêmico de</span>
-              <span className="block italic text-neon">
-                Ciência da
-                <br />
-                Computação
-              </span>
-            </h1>
-            <p className="mt-5 max-w-lg text-xs leading-relaxed text-paper/85">
-              O CACC representa os estudantes de Ciência da Computação, organiza eventos, divulga o
-              que construímos e reúne o que todo o mundo precisa saber para sobreviver ao curso.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-4">
-              <Button asChild size="cta">
-                <Link to="/gestao">
-                  Conhecer o CACC <ArrowUpRight />
-                </Link>
-              </Button>
-              <Button asChild variant="outline" size="cta">
-                <Link to="/eventos">
-                  Próximos eventos <ArrowUpRight />
-                </Link>
-              </Button>
-            </div>
-          </div>
-          <div className="relative min-w-0">
-            <img
-              src={heroUfpa}
-              alt="Colagem ilustrada de universidade e computador em roxo e verde-lima"
-              width={1200}
-              height={960}
-              className="aspect-[5/4] w-full object-cover"
-            />
+        <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-4 py-10 text-center md:px-8 md:py-12">
+          {/* The name is only for screen readers and search engines: visually the mascot stands for it. */}
+          <h1 className="sr-only">Centro Acadêmico de Ciência da Computação da UFPA</h1>
+          {/* Tilted like a sticker; float and hover use translate vs rotate/scale, so they never fight.
+              The negative bottom margin cancels the PNG's transparent bottom band (~18% of its height). */}
+          <img
+            src="/favicon-512x512.png"
+            alt="Mascote do CACC"
+            width={512}
+            height={512}
+            className="-mb-8 w-52 animate-float rotate-12 hero-image-shadow transition-[rotate,scale] duration-300 hover:rotate-0 hover:scale-105 sm:-mb-10 sm:w-64 md:-mb-12 md:w-80"
+          />
+          <p className="mt-4 max-w-xl text-lg leading-relaxed text-paper/75 hero-text-halo">
+            Eventos, projetos e tudo o que você precisa saber para sobreviver ao curso. Feito por e
+            para estudantes de Computação da UFPA.
+          </p>
+          <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:justify-center sm:gap-4">
+            <Button asChild size="cta" className="w-full sm:w-auto">
+              <Link to="/gestao">
+                Conhecer o CACC <ArrowUpRight />
+              </Link>
+            </Button>
+            <Button asChild variant="outline" size="cta" className="w-full sm:w-auto">
+              <Link to="/eventos">
+                Próximos eventos <ArrowUpRight />
+              </Link>
+            </Button>
           </div>
         </div>
+
+        {/* CC BY 2.0 requires crediting the author wherever the photo is shown. */}
+        <p className="absolute right-4 bottom-3 text-xs text-paper/60 md:right-8">
+          Foto:{" "}
+          <a
+            href="https://commons.wikimedia.org/wiki/File:Reitoria_ufpa.jpg"
+            target="_blank"
+            rel="noreferrer"
+            className="underline hover:text-paper"
+          >
+            Luiz Pantoja
+          </a>
+          ,{" "}
+          <a
+            href="https://creativecommons.org/licenses/by/2.0/"
+            target="_blank"
+            rel="noreferrer"
+            className="underline hover:text-paper"
+          >
+            CC BY 2.0
+          </a>
+        </p>
       </section>
 
       {/* Aviso */}
