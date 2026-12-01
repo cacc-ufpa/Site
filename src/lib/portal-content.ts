@@ -2,7 +2,7 @@
  * Conteúdos novos do portal acadêmico, separados do carregador original.
  * O código e os documentos anteriores do CACC permanecem inalterados.
  */
-import { httpUrl, parseFrontmatter } from "@/lib/content";
+import { httpUrl, parseFrontmatter, type Frontmatter } from "@/lib/content";
 
 const rawNoticias = import.meta.glob("/content/noticias/*.md", {
   query: "?raw",
@@ -33,13 +33,13 @@ export const isoDate = (value: unknown): string => {
 
 function load<T>(
   files: Record<string, string>,
-  parse: (d: Record<string, unknown>, body: string, slug: string) => T,
+  parse: (d: Frontmatter, body: string, slug: string) => T,
 ): T[] {
   return Object.entries(files).flatMap(([filename, source]) => {
     const { data, body } = parseFrontmatter(source);
-    if (!data?.title || data.published === false || data.draft === true) return [];
+    if (!data.title || data.published === false || data.draft === true) return [];
     const slug = filename.split("/").pop()!.replace(/\.md$/, "");
-    return [parse(data as Record<string, unknown>, body, slug)];
+    return [parse(data, body, slug)];
   });
 }
 

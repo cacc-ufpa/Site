@@ -41,10 +41,51 @@ const raw = {
   site: import.meta.glob("/content/site.md", { query: "?raw", import: "default", eager: true }),
 } as Record<string, Record<string, string>>;
 
-export function parseFrontmatter(src: string): { data: any; body: string } {
+/** Fields the loaders read. Naming them makes a misspelled field a type error instead of a silently empty value. */
+type FrontmatterField =
+  | "title"
+  | "description"
+  | "date"
+  | "updated"
+  | "time"
+  | "location"
+  | "category"
+  | "organizer"
+  | "organization"
+  | "author"
+  | "type"
+  | "status"
+  | "deadline"
+  | "image"
+  | "images"
+  | "url"
+  | "source_url"
+  | "tags"
+  | "related"
+  | "featured"
+  | "month_project"
+  | "important"
+  | "price"
+  | "sizes"
+  | "availability"
+  | "whatsapp"
+  | "published"
+  | "draft"
+  | "demo"
+  | "intro"
+  | "photo"
+  | "members"
+  | "vote_url"
+  | "instagram"
+  | "email"
+  | "gestao_periodo";
+/** Values come straight from hand-written YAML, so each loader normalizes them before use. */
+export type Frontmatter = { readonly [K in FrontmatterField]?: unknown };
+
+export function parseFrontmatter(src: string): { data: Frontmatter; body: string } {
   const m = src.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
   if (!m) return { data: {}, body: src };
-  return { data: (parseYaml(m[1] ?? "") as any) ?? {}, body: m[2] ?? "" };
+  return { data: (parseYaml(m[1] ?? "") as Frontmatter | null) ?? {}, body: m[2] ?? "" };
 }
 
 const slugify = (s: string) =>
@@ -75,7 +116,7 @@ export function renderMarkdown(body: string): { html: string; headings: Heading[
   return { html, headings };
 }
 
-function load<T>(kind: string, map: (data: any, body: string, slug: string) => T): T[] {
+function load<T>(kind: string, map: (data: Frontmatter, body: string, slug: string) => T): T[] {
   return Object.entries(raw[kind] ?? {}).map(([path, src]) => {
     const slug = path.split("/").pop()!.replace(/\.md$/, "");
     const { data, body } = parseFrontmatter(src);
@@ -85,7 +126,6 @@ function load<T>(kind: string, map: (data: any, body: string, slug: string) => T
 
 const str = (v: unknown) => (v == null ? "" : String(v));
 const arr = <T = string>(v: unknown): T[] => (Array.isArray(v) ? (v as T[]) : []);
-
 /** Keeps only absolute http(s) links, so a typo never becomes a relative or script URL. */
 export const httpUrl = (v: unknown): string => {
   const url = str(v).trim();
@@ -241,7 +281,7 @@ export const produtos: Produto[] = load("lojinha", (d, body, slug) => ({
   whatsapp: str(d.whatsapp),
 }));
 
-const gestaoData: any = load("gestao", (d) => d)[0] ?? {};
+const gestaoData: Frontmatter = load("gestao", (d) => d)[0] ?? {};
 export const gestao = {
   demo: !!gestaoData.demo,
   intro: str(gestaoData.intro),
@@ -252,7 +292,7 @@ export const gestao = {
   })),
 };
 
-const siteData: any = load("site", (d) => d)[0] ?? {};
+const siteData: Frontmatter = load("site", (d) => d)[0] ?? {};
 export const site = {
   whatsapp: str(siteData.whatsapp),
   vote_url: str(siteData.vote_url),
