@@ -4,24 +4,32 @@
 
 @custom-variant dark (&:is(.dark *));
 
-@font-face {
-  font-family: "Terminus";
-  src: url("/fonts/Terminus.ttf") format("truetype");
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Terminus";
-  src: url("/fonts/Terminus-Bold.ttf") format("truetype");
-  font-weight: 700;
-  font-display: swap;
+@theme {
+  --text-*: initial;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: calc(1 / 0.75);
+  --text-sm: 0.875rem;
+  --text-sm--line-height: calc(1.25 / 0.875);
+  --text-base: 1rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: calc(1.75 / 1.125);
+  --text-xl: 1.25rem;
+  --text-xl--line-height: calc(1.75 / 1.25);
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: calc(2 / 1.5);
+  --text-display-sm: clamp(1.875rem, 1.6rem + 0.75vw, 2.25rem);
+  --text-display-sm--line-height: 0.95;
+  --text-display-md: clamp(2.25rem, 1.8rem + 1.5vw, 3rem);
+  --text-display-md--line-height: 0.95;
+  --text-display-lg: clamp(3rem, 2rem + 3.75vw, 5rem);
+  --text-display-lg--line-height: 0.95;
 }
 
 @theme inline {
-  --font-display: "Barlow Condensed", "Terminus", sans-serif;
-  --font-sans: "JetBrains Mono", "Terminus", ui-monospace, monospace;
-  --font-title: "Space Grotesk", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --radius-sm: 1px;
   --radius-md: 2px;
   --radius-lg: var(--radius);
@@ -94,8 +102,8 @@
     color: var(--color-foreground);
     font-family: var(--font-sans);
    -webkit-font-smoothing: antialiased;
-   font-size: 13px;
-   line-height: 1.6;
+   font-size: var(--text-base);
+   line-height: var(--text-base--line-height);
   }
   :focus-visible { outline: 3px solid var(--violet); outline-offset: 2px; }
   ::selection { background: var(--neon); color: var(--ink); }
@@ -113,8 +121,8 @@
   text-transform: uppercase;
 }
 @utility tag {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
   text-transform: uppercase;
   letter-spacing: 0;
   padding: 0.2rem 0.45rem;
@@ -134,11 +142,8 @@
 }
 
 @utility prose-cacc {
-  max-width: 68ch;
-  font-size: 1.05rem;
-  line-height: 1.7;
-  & h2 { font-family: var(--font-display); font-weight: 700; font-size: 2rem; line-height: 1; margin: 2.5rem 0 1rem; scroll-margin-top: 6rem; }
-  & h3 { font-weight: 700; font-size: 1.25rem; margin: 1.75rem 0 0.5rem; }
+  & h2 { font-family: var(--font-display); font-weight: 800; font-size: var(--text-display-sm); line-height: var(--text-display-sm--line-height); margin: 2.5rem 0 1rem; scroll-margin-top: 6rem; }
+  & h3 { font-weight: 700; font-size: var(--text-xl); margin: 1.75rem 0 0.5rem; }
   & p { margin: 0 0 1rem; }
   & ul { list-style: square; padding-left: 1.4rem; margin: 0 0 1rem; }
   & ol { list-style: decimal; padding-left: 1.6rem; margin: 0 0 1rem; }
@@ -148,13 +153,12 @@
   & code { font-family: var(--font-mono); font-size: 0.9em; background: var(--muted); padding: 0.1em 0.35em; }
   & pre { background: var(--ink); color: var(--neon); padding: 1rem; overflow-x: auto; margin: 0 0 1rem; }
   & pre code { background: transparent; }
-  & blockquote { border-left: 6px solid var(--coral); background: color-mix(in oklab, var(--coral) 14%, transparent); padding: 0.75rem 1rem; margin: 0 0 1.5rem; font-size: 0.95rem; }
+  & blockquote { border-left: 6px solid var(--coral); background: color-mix(in oklab, var(--coral) 14%, transparent); padding: 0.75rem 1rem; margin: 0 0 1.5rem; }
   & blockquote p { margin: 0; }
   & img { max-width: 100%; margin: 1rem 0; }
   & strong { font-weight: 700; }
 }
 
-@utility font-title { font-family: var(--font-title); }
 .hero-heading { font-size: 88px; }
 .hero-heading-intro { font-size: 53px; font-style: normal; margin-bottom: 4px; }
 .project-card { background: var(--project-gradient); }
