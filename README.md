@@ -12,7 +12,7 @@ O site é um portal **estático** com React, TanStack Router e Tailwind. Notíci
 
 | Área exibida | Pasta/arquivo de edição | O que o arquivo permite definir |
 | --- | --- | --- |
-| **Início** (`/`) | Reúne várias coleções | Hero fixo em TSX; faixa do aviso mais recente; próximos eventos; 3 notícias recentes; oportunidades abertas; projetos e atalhos. |
+| **Início** (`/`) | Reúne várias coleções | Hero fixo em TSX; faixa do aviso mais recente; 3 notícias recentes; próximos eventos; oportunidades abertas; projetos em destaque; últimos manuais e materiais do acervo. |
 | **Eventos** (`/eventos`) | `content/eventos/*.md` | Data, horário, local, organizador, categoria, imagem, inscrições e `status: upcoming`/`past`. |
 | **Gestão** (`/gestao`) | `content/gestao/integrantes.md` | Foto coletiva, diretoria, cargos, biografias, links, destaque e modo de demonstração. |
 | **Projetos** (`/projetos`) | `content/projetos/*.md` | Autoria, descrição, imagem, link externo (`url`), `featured` e `month_project`. |
