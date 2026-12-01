@@ -78,7 +78,13 @@ type FrontmatterField =
   | "vote_url"
   | "instagram"
   | "email"
-  | "gestao_periodo";
+  | "gestao_periodo"
+  | "name"
+  | "turma"
+  | "x"
+  | "y"
+  | "width"
+  | "height";
 /** Values come straight from hand-written YAML, so each loader normalizes them before use. */
 export type Frontmatter = { readonly [K in FrontmatterField]?: unknown };
 
