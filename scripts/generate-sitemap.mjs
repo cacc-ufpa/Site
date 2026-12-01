@@ -12,7 +12,6 @@ const fixed = [
   "/projetos",
   "/lojinha",
   "/vida-academica",
-  "/vida-academica/disciplinas",
   "/acervo",
   "/manuais",
   "/oportunidades",
@@ -23,7 +22,6 @@ const collections = [
   ["projetos", "/projetos", false],
   ["manuais", "/manuais", false],
   ["vida-academica", "/vida-academica", true],
-  ["disciplinas", "/vida-academica/disciplinas", true],
   ["oportunidades", "/oportunidades", true],
   ["noticias", "/noticias", true],
 ];

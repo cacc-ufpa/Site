@@ -25,8 +25,6 @@ import { Route as ProjetosIndexRouteImport } from './routes/projetos.index'
 import { Route as ProjetosSlugRouteImport } from './routes/projetos.$slug'
 import { Route as VidaAcademicaIndexRouteImport } from './routes/vida-academica.index'
 import { Route as VidaAcademicaSlugRouteImport } from './routes/vida-academica.$slug'
-import { Route as VidaAcademicaDisciplinasIndexRouteImport } from './routes/vida-academica.disciplinas.index'
-import { Route as VidaAcademicaDisciplinasSlugRouteImport } from './routes/vida-academica.disciplinas.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -108,18 +106,6 @@ const VidaAcademicaSlugRoute = VidaAcademicaSlugRouteImport.update({
   path: '/vida-academica/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const VidaAcademicaDisciplinasIndexRoute =
-  VidaAcademicaDisciplinasIndexRouteImport.update({
-    id: '/vida-academica/disciplinas/',
-    path: '/vida-academica/disciplinas/',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const VidaAcademicaDisciplinasSlugRoute =
-  VidaAcademicaDisciplinasSlugRouteImport.update({
-    id: '/vida-academica/disciplinas/$slug',
-    path: '/vida-academica/disciplinas/$slug',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -138,8 +124,6 @@ export interface FileRoutesByFullPath {
   '/oportunidades/': typeof OportunidadesIndexRoute
   '/projetos/': typeof ProjetosIndexRoute
   '/vida-academica/': typeof VidaAcademicaIndexRoute
-  '/vida-academica/disciplinas/$slug': typeof VidaAcademicaDisciplinasSlugRoute
-  '/vida-academica/disciplinas/': typeof VidaAcademicaDisciplinasIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -158,8 +142,6 @@ export interface FileRoutesByTo {
   '/oportunidades': typeof OportunidadesIndexRoute
   '/projetos': typeof ProjetosIndexRoute
   '/vida-academica': typeof VidaAcademicaIndexRoute
-  '/vida-academica/disciplinas/$slug': typeof VidaAcademicaDisciplinasSlugRoute
-  '/vida-academica/disciplinas': typeof VidaAcademicaDisciplinasIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -179,8 +161,6 @@ export interface FileRoutesById {
   '/oportunidades/': typeof OportunidadesIndexRoute
   '/projetos/': typeof ProjetosIndexRoute
   '/vida-academica/': typeof VidaAcademicaIndexRoute
-  '/vida-academica/disciplinas/$slug': typeof VidaAcademicaDisciplinasSlugRoute
-  '/vida-academica/disciplinas/': typeof VidaAcademicaDisciplinasIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -201,8 +181,6 @@ export interface FileRouteTypes {
     | '/oportunidades/'
     | '/projetos/'
     | '/vida-academica/'
-    | '/vida-academica/disciplinas/$slug'
-    | '/vida-academica/disciplinas/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -221,8 +199,6 @@ export interface FileRouteTypes {
     | '/oportunidades'
     | '/projetos'
     | '/vida-academica'
-    | '/vida-academica/disciplinas/$slug'
-    | '/vida-academica/disciplinas'
   id:
     | '__root__'
     | '/'
@@ -241,8 +217,6 @@ export interface FileRouteTypes {
     | '/oportunidades/'
     | '/projetos/'
     | '/vida-academica/'
-    | '/vida-academica/disciplinas/$slug'
-    | '/vida-academica/disciplinas/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -262,8 +236,6 @@ export interface RootRouteChildren {
   OportunidadesIndexRoute: typeof OportunidadesIndexRoute
   ProjetosIndexRoute: typeof ProjetosIndexRoute
   VidaAcademicaIndexRoute: typeof VidaAcademicaIndexRoute
-  VidaAcademicaDisciplinasSlugRoute: typeof VidaAcademicaDisciplinasSlugRoute
-  VidaAcademicaDisciplinasIndexRoute: typeof VidaAcademicaDisciplinasIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -380,20 +352,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VidaAcademicaSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/vida-academica/disciplinas/': {
-      id: '/vida-academica/disciplinas/'
-      path: '/vida-academica/disciplinas'
-      fullPath: '/vida-academica/disciplinas/'
-      preLoaderRoute: typeof VidaAcademicaDisciplinasIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/vida-academica/disciplinas/$slug': {
-      id: '/vida-academica/disciplinas/$slug'
-      path: '/vida-academica/disciplinas/$slug'
-      fullPath: '/vida-academica/disciplinas/$slug'
-      preLoaderRoute: typeof VidaAcademicaDisciplinasSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
@@ -414,8 +372,6 @@ const rootRouteChildren: RootRouteChildren = {
   OportunidadesIndexRoute: OportunidadesIndexRoute,
   ProjetosIndexRoute: ProjetosIndexRoute,
   VidaAcademicaIndexRoute: VidaAcademicaIndexRoute,
-  VidaAcademicaDisciplinasSlugRoute: VidaAcademicaDisciplinasSlugRoute,
-  VidaAcademicaDisciplinasIndexRoute: VidaAcademicaDisciplinasIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

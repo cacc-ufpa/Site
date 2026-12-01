@@ -19,7 +19,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Portal do Centro Acadêmico de Ciência da Computação da UFPA, em Belém. Eventos, disciplinas, vida acadêmica, oportunidades, notícias e guias para estudantes.",
+          "Portal do Centro Acadêmico de Ciência da Computação da UFPA, em Belém. Eventos, vida acadêmica, oportunidades, notícias e guias para estudantes.",
       },
       { property: "og:title", content: "CACC — Ciência da Computação UFPA" },
       {

@@ -84,7 +84,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Portal do Centro Acadêmico de Ciência da Computação da UFPA, em Belém: eventos, notícias, disciplinas, bolsas, projetos e vida acadêmica.",
+          "Portal do Centro Acadêmico de Ciência da Computação da UFPA, em Belém: eventos, notícias, bolsas, projetos e vida acadêmica.",
       },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "CACC — Ciência da Computação UFPA" },

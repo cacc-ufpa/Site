@@ -44,13 +44,12 @@ Cada pasta de conteúdo possui um `modelo-completo.md.example` com **todos os ca
 | `gestao/` | Arquivo único `integrantes.md`: `demo`, `intro`, `photo`, `members` (nome, cargo, bio, foto, destaque, links). |
 | `noticias/` | `title`, `description`, `date`, `updated`, `category`, `author`, `image`, `source_url`, `published`, `draft`. |
 | `oportunidades/` | `title`, `description`, `category`, `organization`, `date`, `deadline`, `status`, `source_url`, `tags`, `published`, `draft`. |
-| `disciplinas/` | `title`, `code`, `ppc`, `semester`, `workload`, `prerequisites`, `description`, `source_url`, `published`, `draft`. |
 | `vida-academica/` | `title`, `description`, `category`, `updated`, `source_url`, `published`, `draft`. |
 | `site.md` | Arquivo único: `whatsapp`, `vote_url`, `instagram`, `email`, `gestao_periodo`. Use `content/modelo-site.md.example` como referência. |
 
 **Não crie segundos arquivos `.md` em `gestao/` ou outro `site.md`**: esses conteúdos são de configuração única. Modifique os arquivos existentes.
 
-**Rascunhos:** `published: false` e `draft: true` ocultam itens somente nas quatro coleções novas. Nos conteúdos originais, até `published: false` seria ignorado. Mantenha modelos e rascunhos antigos em `.md.example`.
+**Rascunhos:** `published: false` e `draft: true` ocultam itens somente nas três coleções novas (`noticias`, `oportunidades`, `vida-academica`). Nos conteúdos originais, até `published: false` seria ignorado. Mantenha modelos e rascunhos antigos em `.md.example`.
 
 **Imagens:** arquivos em `public/images/...` são referenciados por `/images/...`. **Datas:** `YYYY-MM-DD` entre aspas. **Links externos:** use `https://...` e revise as fontes. **Markdown:** `##` seções, listas, tabelas, links e blocos de código continuam funcionando nos artigos.
 

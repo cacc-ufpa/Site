@@ -14,11 +14,6 @@ const rawOportunidades = import.meta.glob("/content/oportunidades/*.md", {
   import: "default",
   eager: true,
 }) as Record<string, string>;
-const rawDisciplinas = import.meta.glob("/content/disciplinas/*.md", {
-  query: "?raw",
-  import: "default",
-  eager: true,
-}) as Record<string, string>;
 const rawVidaAcademica = import.meta.glob("/content/vida-academica/*.md", {
   query: "?raw",
   import: "default",
@@ -78,18 +73,6 @@ export type Oportunidade = {
   tags: string[];
   body: string;
 };
-export type Disciplina = {
-  slug: string;
-  title: string;
-  code: string;
-  ppc: string[];
-  semester: string;
-  prerequisites: string[];
-  workload: string;
-  description: string;
-  source_url: string;
-  body: string;
-};
 export type PaginaAcademica = {
   slug: string;
   title: string;
@@ -126,21 +109,6 @@ export const oportunidades: Oportunidade[] = load(rawOportunidades, (d, body, sl
   source_url: httpUrl(d.source_url),
   tags: strings(d.tags),
 })).sort((a, b) => a.deadline.localeCompare(b.deadline) || b.date.localeCompare(a.date));
-
-export const disciplinas: Disciplina[] = load(rawDisciplinas, (d, body, slug) => ({
-  slug,
-  body,
-  title: str(d.title),
-  code: str(d.code),
-  ppc: strings(d.ppc),
-  semester: str(d.semester),
-  prerequisites: strings(d.prerequisites),
-  workload: str(d.workload),
-  description: str(d.description),
-  source_url: httpUrl(d.source_url),
-})).sort(
-  (a, b) => Number(a.semester || 999) - Number(b.semester || 999) || a.title.localeCompare(b.title),
-);
 
 export const paginasAcademicas: PaginaAcademica[] = load(rawVidaAcademica, (d, body, slug) => ({
   slug,

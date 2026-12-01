@@ -18,7 +18,7 @@ Este manual documenta o **comportamento implementado no código** `src/lib/conte
 2. Copie para `titulo-descritivo.md` na **mesma pasta**; deixe o arquivo `.example` intacto.
 3. Edite os campos do frontmatter. No YAML, listas usam `- item` e valores com caracteres especiais podem exigir aspas.
 4. Preencha o corpo com Markdown, sem credenciais, dados pessoais sensíveis, conteúdos sem autorização ou fatos não conferidos.
-5. Nas quatro coleções novas, deixe `published: false` e `draft: true` até a revisão. Na hora de publicar: `published: true`, `draft: false`.
+5. Nas três coleções novas (`noticias`, `oportunidades`, `vida-academica`), deixe `published: false` e `draft: true` até a revisão. Na hora de publicar: `published: true`, `draft: false`.
 6. Rode `npm run build`, confira a página localmente e faça o commit na branch de trabalho; depois envie um PR.
 
 ## 2. Mapa das páginas
@@ -30,8 +30,7 @@ Este manual documenta o **comportamento implementado no código** `src/lib/conte
 | **Gestão** `/gestao` | `content/gestao/integrantes.md` | Um arquivo de configuração. |
 | **Projetos** `/projetos` e `/projetos/:slug` | `content/projetos/*.md` | Projeto do mês e lista. |
 | **Lojinha** `/lojinha` | `content/lojinha/*.md` + `content/site.md` | Catálogo com modal e pedidos por WhatsApp. |
-| **Vida Acadêmica** `/vida-academica` e `/vida-academica/:slug` | `content/vida-academica/*.md` | O hub também tem atalhos fixos para Guias, Disciplinas e Acervo. |
-| **Disciplinas** `/vida-academica/disciplinas` e detalhe | `content/disciplinas/*.md` | Filtros por PPC e semestre, além de busca. |
+| **Vida Acadêmica** `/vida-academica` e `/vida-academica/:slug` | `content/vida-academica/*.md` | O hub também tem atalhos fixos para Guias e Acervo. |
 | **Guias/Manuais** `/manuais` e `/manuais/:slug` | `content/manuais/*.md` | Página de leitura com sumário automático. |
 | **Acervo** `/acervo` | `content/acervo/*.md` | Cartões que abrem URLs externas; não há artigo interno. |
 | **Oportunidades** `/oportunidades` e detalhe | `content/oportunidades/*.md` | Categoria, situação e filtro de inscrições abertas. |
@@ -161,28 +160,17 @@ Modelo: `content/oportunidades/modelo-completo.md.example`.
 - `published: false` ou `draft: true` ocultam a oportunidade. Confirme sempre o edital original.
 - A data atual usada pelo cálculo de prazo é da zona `America/Belem`; edite a fonte se a vaga for de outro fuso e o prazo encerrar por horário.
 
-## 12. Disciplinas — `content/disciplinas/`
-
-Modelo: `content/disciplinas/modelo-completo.md.example`.
-
-- `title`, `code`, `ppc`, `semester`, `workload`, `prerequisites`, `description`, `source_url` e corpo Markdown.
-- `ppc` aceita lista, por exemplo `["2010", "2024"]`; informe múltiplos PPCs **somente quando os dados forem realmente equivalentes**.
-- `semester` é texto, como `"1"`, e o catálogo o ordena numericamente; `prerequisites` é lista YAML.
-- Busca por nome, código e descrição; filtros por PPC e semestre são derivados dos arquivos publicados.
-- A ementa, bibliografia e orientações ficam no corpo Markdown. Separe **dados oficiais** de **dicas dos alunos**; registre o link do PPC em `source_url`.
-- `published: false` ou `draft: true` ocultam a disciplina até sua revisão.
-
-## 13. Vida Acadêmica — `content/vida-academica/`
+## 12. Vida Acadêmica — `content/vida-academica/`
 
 Modelo: `content/vida-academica/modelo-completo.md.example`.
 
 - `title`, `description`, `category`, `updated`, `source_url` e corpo Markdown.
 - Use para procedimentos, calendários, PPCs, TCC, estágio e normas que merecem página própria.
 - Não substitui **Manuais**: preferencialmente, use `manuais/` quando o conteúdo for um passo a passo operacional e `vida-academica/` quando for um tema acadêmico amplo, regulamento ou referência.
-- O hub `/vida-academica` possui blocos fixos para Guias, Disciplinas e Acervo. Os artigos desta pasta aparecem na seção de informações acadêmicas.
+- O hub `/vida-academica` possui blocos fixos para Guias e Acervo. Os artigos desta pasta aparecem na seção de informações acadêmicas.
 - `published: false` ou `draft: true` ocultam o item.
 
-## 14. Configuração geral — `content/site.md`
+## 13. Configuração geral — `content/site.md`
 
 Modelo de referência: `content/modelo-site.md.example`. **Modifique o arquivo existente.**
 
@@ -191,7 +179,7 @@ Modelo de referência: `content/modelo-site.md.example`. **Modifique o arquivo e
 - `instagram`, `email`, `gestao_periodo`: dados globais disponíveis para os componentes atuais. Nem todos são necessariamente exibidos em todas as páginas.
 - A home (Hero e composição gráfica) é controlada em `src/routes/index.tsx`, com complementos em `src/components/site/PortalHome.tsx`. **Não existe um Markdown genérico que altera o layout da página inicial**.
 
-## 15. Regras de Markdown e design
+## 14. Regras de Markdown e design
 
 ```md
 ## Seção que aparece no sumário
@@ -211,7 +199,7 @@ Para blocos de código, use três crases e o nome da linguagem (por exemplo `ts`
 
 **Cuidado com segurança:** o site injeta o HTML gerado de Markdown em algumas páginas. Não aceite HTML arbitrário de pessoas não confiáveis; revise PRs e links, sobretudo imagens e URLs externas.
 
-## 16. Checklist antes do commit
+## 15. Checklist antes do commit
 
 - [ ] Usei um arquivo com nome simples (`meu-titulo.md`) na pasta correta.
 - [ ] Copiei o modelo e substituí TODOS os textos fictícios, fontes e caminhos.
@@ -226,7 +214,7 @@ Para blocos de código, use três crases e o nome da linguagem (por exemplo `ts`
 - [ ] Rodei `npm run build` e testei mobile e desktop.
 - [ ] `git diff --check` passou e nenhum conteúdo anterior foi removido sem intenção.
 
-## 17. Onde mudar a interface, se necessário
+## 16. Onde mudar a interface, se necessário
 
 | Objetivo | Código principal |
 | --- | --- |
@@ -240,3 +228,7 @@ Para blocos de código, use três crases e o nome da linguagem (por exemplo `ts`
 | Artigos das coleções novas | `src/components/site/PortalArticle.tsx` |
 
 Não edite código apenas para publicar conteúdo regular: os templates Markdown são suficientes na maioria dos casos.
+
+## Decisões
+
+- **Não há coleção de Disciplinas.** Ela foi removida com sua página porque não havia disciplinas publicadas, só modelos. Os endereços antigos redirecionam para `/vida-academica` (as regras de redirecionamento ficam em `vite.config.ts`).

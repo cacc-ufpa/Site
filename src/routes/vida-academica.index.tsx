@@ -1,12 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowUpRight,
-  BookOpenText,
-  GraduationCap,
-  LibraryBig,
-  ListTree,
-  School,
-} from "lucide-react";
+import { ArrowUpRight, BookOpenText, GraduationCap, LibraryBig, School } from "lucide-react";
 import { PageHead } from "@/components/site/Shell";
 import { manuais } from "@/lib/content";
 import { paginasAcademicas } from "@/lib/portal-content";
@@ -18,7 +11,7 @@ export const Route = createFileRoute("/vida-academica/")({
       {
         name: "description",
         content:
-          "Guias, disciplinas, materiais, PPCs e informações acadêmicas para estudantes de Ciência da Computação.",
+          "Guias, materiais, PPCs e informações acadêmicas para estudantes de Ciência da Computação.",
       },
     ],
   }),
@@ -34,18 +27,11 @@ const entradas = [
     n: "01",
   },
   {
-    to: "/vida-academica/disciplinas" as const,
-    title: "Catálogo de Disciplinas",
-    detail: "Matrizes, ementas, pré-requisitos e bibliografias.",
-    icon: ListTree,
-    n: "02",
-  },
-  {
     to: "/acervo" as const,
     title: "Acervo",
     detail: "Livros, cursos, ferramentas e materiais de estudo.",
     icon: LibraryBig,
-    n: "03",
+    n: "02",
   },
 ];
 

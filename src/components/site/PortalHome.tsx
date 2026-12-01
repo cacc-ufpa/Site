@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, BookOpen, LibraryBig, ListTree } from "lucide-react";
+import { ArrowUpRight, BookOpen, LibraryBig } from "lucide-react";
 import {
   dataPtBr,
   noticias,
@@ -103,12 +103,6 @@ export function PortalAcademicShortcuts() {
       icon: BookOpen,
       title: "Guias e Calouros",
       description: "Procedimentos e primeiros passos.",
-    },
-    {
-      to: "/vida-academica/disciplinas" as const,
-      icon: ListTree,
-      title: "Disciplinas",
-      description: "Matrizes, ementas e pré-requisitos.",
     },
     {
       to: "/acervo" as const,
