@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { invalidFields, matchesSubmission, newSubmissionCode } from "@/lib/mural-submission";
+import {
+  invalidFields,
+  matchesContribution,
+  matchesSubmission,
+  newSubmissionCode,
+} from "@/lib/mural-submission";
 
 describe("invalidFields", () => {
   it("accepts a name and an entry year", () => {
@@ -44,5 +49,33 @@ describe("matchesSubmission", () => {
   it("doesn't match another code, or a submission sent without one", () => {
     expect(matchesSubmission("K7P2QY", submission)).toBe(false);
     expect(matchesSubmission("", { id: "abc", data: {} })).toBe(false);
+  });
+});
+
+describe("matchesContribution", () => {
+  const contribution = {
+    slug: "2026-12-01-ana-c4d5e6",
+    data: { name: "Ana", code: "K7P2QX", submission: "65a1f0c2e4b0d1a2b3c4d5e6" },
+  };
+
+  it("finds a contribution by its slug", () => {
+    expect(matchesContribution(" 2026-12-01-ana-c4d5e6 ", contribution)).toBe(true);
+  });
+
+  it("finds a contribution by the code or Netlify ID it was approved with", () => {
+    expect(matchesContribution("k7p2qx", contribution)).toBe(true);
+    expect(matchesContribution("65a1f0c2e4b0d1a2b3c4d5e6", contribution)).toBe(true);
+  });
+
+  it("finds one approved before codes were stored only by its slug", () => {
+    const legacy = { slug: "2026-12-01-vanel-10261a", data: { name: "Vanel" } };
+    expect(matchesContribution("2026-12-01-vanel-10261a", legacy)).toBe(true);
+    expect(matchesContribution("10261a", legacy)).toBe(false);
+    expect(matchesContribution("", legacy)).toBe(false);
+  });
+
+  it("doesn't match by name or part of the slug", () => {
+    expect(matchesContribution("Ana", contribution)).toBe(false);
+    expect(matchesContribution("2026-12-01-ana", contribution)).toBe(false);
   });
 });

@@ -5,18 +5,20 @@
 //   NETLIFY_AUTH_TOKEN=… NETLIFY_SITE_ID=… node scripts/mural-approve.ts <code-or-submission-id>
 
 import { existsSync } from "node:fs";
-import { appendFile, mkdir, readFile, readdir, writeFile } from "node:fs/promises";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { mkdir, writeFile } from "node:fs/promises";
 import sharp from "sharp";
-import { parse as parseYaml } from "yaml";
 import { placeApproved, type Rect } from "../src/lib/mural-geometry.ts";
 import { MURAL_FORM, matchesSubmission } from "../src/lib/mural-submission.ts";
 import { MAX_SIDE } from "../src/lib/whiteboard.ts";
-
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const CONTENT_DIR = path.join(ROOT, "content/mural");
-const IMAGE_DIR = path.join(ROOT, "public/images/mural");
+import {
+  CONTENT_DIR,
+  IMAGE_DIR,
+  contentPath,
+  imagePath,
+  readApproved,
+  report,
+  runAsScript,
+} from "./mural-files.ts";
 
 interface NetlifySubmission {
   id: string;
@@ -79,15 +81,12 @@ const slugify = (s: string) =>
     .replace(/(^-|-$)/g, "");
 
 async function approvedRects(): Promise<Rect[]> {
-  if (!existsSync(CONTENT_DIR)) return [];
-  const files = (await readdir(CONTENT_DIR)).filter((f) => f.endsWith(".md"));
-  return Promise.all(
-    files.map(async (file) => {
-      const src = await readFile(path.join(CONTENT_DIR, file), "utf8");
-      const data = parseYaml(src.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? "") ?? {};
-      return { x: data.x, y: data.y, width: data.width, height: data.height };
-    }),
-  );
+  return (await readApproved()).map(({ data }) => ({
+    x: Number(data["x"]),
+    y: Number(data["y"]),
+    width: Number(data["width"]),
+    height: Number(data["height"]),
+  }));
 }
 
 export interface Approval {
@@ -117,7 +116,7 @@ export async function approve(submission: NetlifySubmission, image: Buffer): Pro
 
   const date = submission.created_at.slice(0, 10);
   const slug = `${date}-${slugify(name) || "contribuicao"}-${submission.id.slice(-6)}`;
-  const mdPath = path.join(CONTENT_DIR, `${slug}.md`);
+  const mdPath = contentPath(slug);
   if (existsSync(mdPath)) throw new Error(`Already approved: ${slug}`);
 
   // Re-encoding drops whatever the browser sent besides pixels (metadata, extra chunks) and caps the size.
@@ -131,7 +130,7 @@ export async function approve(submission: NetlifySubmission, image: Buffer): Pro
 
   await mkdir(IMAGE_DIR, { recursive: true });
   await mkdir(CONTENT_DIR, { recursive: true });
-  await writeFile(path.join(IMAGE_DIR, `${slug}.png`), png);
+  await writeFile(imagePath(slug), png);
   // JSON strings are valid YAML double-quoted scalars, which keeps names with quotes or colons safe.
   const frontmatter = [
     `name: ${JSON.stringify(name)}`,
@@ -142,6 +141,10 @@ export async function approve(submission: NetlifySubmission, image: Buffer): Pro
     `width: ${rect.width}`,
     `height: ${rect.height}`,
     `date: ${date}`,
+    // Both let a moderator remove the contribution later by the same reference they approved it with, and the
+    // removal workflow deletes the Netlify submission by its ID.
+    `code: ${JSON.stringify(String(data["code"] ?? ""))}`,
+    `submission: ${JSON.stringify(submission.id)}`,
   ].join("\n");
   await writeFile(mdPath, `---\n${frontmatter}\n---\n`);
   return { slug, rect, moved };
@@ -158,16 +161,7 @@ async function main() {
   const summary = moved
     ? `Aprovada: ${slug}. O lugar pedido já estava ocupado; foi movida para x=${rect.x}, y=${rect.y}.`
     : `Aprovada: ${slug}, em x=${rect.x}, y=${rect.y}.`;
-  console.log(summary);
-  if (process.env["GITHUB_STEP_SUMMARY"])
-    await appendFile(process.env["GITHUB_STEP_SUMMARY"], `${summary}\n`);
-  if (process.env["GITHUB_OUTPUT"])
-    await appendFile(process.env["GITHUB_OUTPUT"], `slug=${slug}\n`);
+  await report(summary, { slug });
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  main().catch((error: unknown) => {
-    console.error(error instanceof Error ? error.message : error);
-    process.exit(1);
-  });
-}
+runAsScript(import.meta.url, main);

@@ -39,6 +39,21 @@ export function matchesSubmission(
   return submission.id === wanted || String(submission.data["code"] ?? "") === wanted.toUpperCase();
 }
 
+/**
+ * Whether a moderator's reference names this approved contribution: its slug, or the same code or Netlify ID that
+ * approved it (contributions approved before those were stored only answer to their slug).
+ */
+export function matchesContribution(
+  reference: string,
+  contribution: { slug: string; data: Record<string, unknown> },
+): boolean {
+  const { slug, data } = contribution;
+  return (
+    reference.trim() === slug ||
+    matchesSubmission(reference, { id: String(data["submission"] ?? ""), data })
+  );
+}
+
 const CURRENT_YEAR = new Date().getFullYear();
 
 export type SubmissionField = "name" | "turma";
