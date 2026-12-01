@@ -5,8 +5,8 @@ A shared whiteboard on the home page (`/#mural`) where students leave a drawing 
 ## Contribution flow
 
 1. **Make it** at `/mural/enviar`: draw on the page (`DrawingPad`) or upload an image (`WhiteboardConverter`), which is converted to the whiteboard style (background removed, colors snapped to the marker palette). Both produce a PNG cropped to its visible pixels.
-2. **Place it** on the home board: it arrives selected on a random free spot; the author drags it and resizes it from the corners.
-3. **Send it**: "Confirmar" asks for name, entry year and consent, and posts the PNG plus its position to Netlify Forms (form `mural`). Nothing reaches the repository yet.
+2. **Place it** on the home board: "Colocar no mural" keeps the PNG in memory and changes page without reloading (`navigate` from `astro:transitions/client`), so it survives the trip; a reload drops it. It arrives selected on a random free spot; the author drags it and resizes it from the corners.
+3. **Send it**: "Confirmar" asks for name, entry year and consent, checks them (`invalidFields` in `src/lib/mural-submission.ts`) and posts the PNG plus its position to Netlify Forms (form `mural`). Nothing reaches the repository yet.
 4. **Moderate it** (see below). Once approved, it is a commit and appears after the next deploy.
 
 ## Whiteboard conversion
@@ -38,7 +38,7 @@ code: "K7P2QX" # code from the notification email
 submission: "65a1f0c2e4b0d1a2b3c4d5e6" # Netlify submission ID
 ```
 
-The slug is `<approval date>-<name>-<last 6 characters of the submission ID>`. Contributions approved before `code` and `submission` were stored don't have them.
+The slug is `<approval date>-<name>-<last 6 characters of the submission ID>`. Every field is required: the site, the tests and both scripts read these files with `contribuicaoSchema` (`src/lib/schemas.ts`), so a broken file fails the build, the tests and the next moderation run alike. The home page passes the board only the fields it shows, so `code` and `submission` never reach the page HTML.
 
 ## Board rules
 
@@ -54,6 +54,7 @@ Moderators are the people with write access to the GitHub repository. None of th
 
 1. Netlify emails each moderator a notice for every new submission, with the name, the entry year, a link to the image and a six-character code.
 2. **Approve**: in GitHub go to **Actions → Aprovar contribuição do mural → Run workflow** and paste the code (the submission ID from Netlify → Forms → mural works too). The workflow (`scripts/mural-approve.ts`):
+   - checks the name and entry year with the same rules as the form, since anyone can post to Netlify Forms directly;
    - re-encodes the image (drops anything besides pixels, caps it at 1024 px);
    - corrects the size to the image's proportions and the limits;
    - if another approved contribution already took that area, moves it to the nearest free spot and says so in the run summary;
@@ -62,7 +63,7 @@ Moderators are the people with write access to the GitHub repository. None of th
 4. **Remove** (an author's request under the LGPD, or something that slipped past moderation): in GitHub go to **Actions → Remover contribuição do mural → Run workflow** and paste the email code or the slug (the file name in `content/mural/` without `.md`). The workflow (`scripts/mural-remove.ts`):
    - stops without changes if the reference matches no contribution or more than one;
    - deletes the two files, runs the tests and commits to `main`, which triggers the deploy;
-   - then deletes the submission from Netlify Forms, which still holds the image, name and entry year. For a contribution approved before the submission ID was stored, the run summary asks to delete it in Netlify by hand.
+   - then deletes the submission from Netlify Forms, which still holds the image, name and entry year.
 
    The workflow has no field for a reason: its logs and commits are public.
 
@@ -70,7 +71,7 @@ Approval and removal share one `concurrency` group, so they run one at a time: t
 
 ### Setup
 
-- Netlify: form detection enabled. It finds the form declared in `public/__forms.html`; its fields must match `src/lib/mural-submission.ts`.
+- Netlify: form detection enabled. It finds the hidden form that `/mural/enviar` renders from `MURAL_FIELDS` (`src/lib/mural-submission.ts`), so the form and what the page posts can't drift apart.
 - Netlify: one form submission email notification for the `mural` form per moderator. Addresses outside the Netlify team work for free once their owner confirms them.
 - GitHub repository secret `NETLIFY_AUTH_TOKEN`: a Netlify personal access token that can read and delete the site's form submissions.
 - GitHub repository variable `NETLIFY_SITE_ID`: the site ID from Netlify (Site configuration → Site details).
@@ -80,7 +81,7 @@ In local development there is no Netlify Forms, so sending is simulated and the 
 
 ## Checks
 
-CI (`.github/workflows/ci.yml`) runs the tests on every push, including one that fails if any two contributions in `content/mural` overlap or leave the board.
+CI (`.github/workflows/ci.yml`) runs the tests on every push, including one that reads `content/mural` with the schema and fails if any two contributions overlap or leave the board. Both moderation workflows run the same tests before committing.
 
 ## Decisions
 
