@@ -47,7 +47,7 @@ Template: `content/eventos/modelo-completo.md.example`.
 | --- | --- | --- |
 | `title` | texto | Título do evento. |
 | `date` | texto `YYYY-MM-DD` | Data e ordenação; necessária para classificar automaticamente. |
-| `time`, `location` | texto | Horário e local. |
+| `time`, `location` | texto | Horário e local. O horário é exibido sempre como HH:MM, mesmo se digitado como "9h", "09:00h" ou "08h às 18h". |
 | `category` | texto | Etiqueta: oficina, palestra, defesa etc. |
 | `organizer` | texto | Organizador. |
 | `image` | caminho ou URL | Capa; vazio usa o tratamento gráfico existente. |

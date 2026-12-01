@@ -86,6 +86,15 @@ function load<T>(kind: string, map: (data: any, body: string, slug: string) => T
 const str = (v: unknown) => (v == null ? "" : String(v));
 const arr = <T = string>(v: unknown): T[] => (Array.isArray(v) ? (v as T[]) : []);
 
+// Event times are typed by hand ("9:00", "09:00h", "08h às 18h"); rewrite every time in them as HH:MM.
+export const clockTime = (v: unknown): string =>
+  str(v)
+    .trim()
+    .replace(
+      /\b(\d{1,2})\s*(?::|h)\s*(\d{2})?\s*h?\b/gi,
+      (_, h: string, m?: string) => `${h.padStart(2, "0")}:${m ?? "00"}`,
+    );
+
 export type Evento = {
   slug: string;
   title: string;
@@ -157,7 +166,7 @@ export const eventos: Evento[] = load("eventos", (d, body, slug) => ({
   body,
   title: str(d.title),
   date: str(d.date),
-  time: str(d.time),
+  time: clockTime(d.time),
   location: str(d.location),
   category: str(d.category),
   organizer: str(d.organizer),

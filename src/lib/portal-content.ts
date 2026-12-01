@@ -34,6 +34,13 @@ const httpUrl = (value: unknown): string => {
   return /^https?:\/\//i.test(url) ? url : "";
 };
 
+// Normalizes hand-typed dates such as "2027-11-1" so they sort and compare as ISO strings.
+export const isoDate = (value: unknown): string => {
+  const date = str(value);
+  const [, year, month, day] = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(date) ?? [];
+  return year && month && day ? `${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}` : date;
+};
+
 function load<T>(
   files: Record<string, string>,
   parse: (d: Record<string, unknown>, body: string, slug: string) => T,
@@ -98,8 +105,8 @@ export const noticias: Noticia[] = load(rawNoticias, (d, body, slug) => ({
   body,
   title: str(d.title),
   description: str(d.description),
-  date: str(d.date),
-  updated: str(d.updated),
+  date: isoDate(d.date),
+  updated: isoDate(d.updated),
   category: str(d.category) || "Notícias",
   author: str(d.author),
   image: str(d.image),
@@ -113,8 +120,8 @@ export const oportunidades: Oportunidade[] = load(rawOportunidades, (d, body, sl
   description: str(d.description),
   category: str(d.category) || "Outras",
   organization: str(d.organization),
-  date: str(d.date),
-  deadline: str(d.deadline),
+  date: isoDate(d.date),
+  deadline: isoDate(d.deadline),
   status: str(d.status).toLowerCase(),
   source_url: httpUrl(d.source_url),
   tags: strings(d.tags),
@@ -141,7 +148,7 @@ export const paginasAcademicas: PaginaAcademica[] = load(rawVidaAcademica, (d, b
   title: str(d.title),
   description: str(d.description),
   category: str(d.category) || "Vida Acadêmica",
-  updated: str(d.updated),
+  updated: isoDate(d.updated),
   source_url: httpUrl(d.source_url),
 })).sort((a, b) => a.title.localeCompare(b.title));
 
