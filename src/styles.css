@@ -63,19 +63,19 @@
 
 :root {
   --radius: 3px;
-  --neon: #B6FF3B;
-  --deep: oklch(0.24 0.07 300);
-  --ink: #121214;
+  --neon: #C298F0;
+  --deep: oklch(0.24 0 0);
+  --ink: #121212;
   --paper: #F2F2F2;
-  --violet: #C25CFF;
+  --violet: #A3A3A3;
   --coral: var(--violet);
-  --project-blue: oklch(0.23 0.065 260);
+  --project-blue: oklch(0.23 0 0);
   --project-gradient: linear-gradient(135deg, var(--ink), var(--deep));
   --project-gradient-alt: linear-gradient(135deg, var(--ink), var(--project-blue));
 
   --background: var(--ink);
   --foreground: var(--paper);
-  --card: oklch(0.2 0.01 300);
+  --card: oklch(0.2 0 0);
   --card-foreground: var(--paper);
   --popover: var(--ink);
   --popover-foreground: var(--paper);
@@ -83,15 +83,15 @@
   --primary-foreground: var(--ink);
   --secondary: var(--deep);
   --secondary-foreground: var(--paper);
-  --muted: oklch(0.25 0.012 300);
-  --muted-foreground: oklch(0.76 0.008 300);
+  --muted: oklch(0.25 0 0);
+  --muted-foreground: oklch(0.76 0 0);
   --accent: var(--violet);
   --accent-foreground: var(--ink);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: var(--paper);
   --border: #ffffff22;
   --input: #ffffff44;
-  --ring: var(--violet);
+  --ring: var(--neon);
 }
 
 @layer base {
@@ -105,7 +105,7 @@
    font-size: var(--text-base);
    line-height: var(--text-base--line-height);
   }
-  :focus-visible { outline: 3px solid var(--violet); outline-offset: 2px; }
+  :focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
   ::selection { background: var(--neon); color: var(--ink); }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }

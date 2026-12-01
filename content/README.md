@@ -17,7 +17,7 @@ Campos marcados com * são obrigatórios. Campos de imagem podem ficar vazios (`
 `title*`, `description*`, `category*`, `updated`, `related` (lista de `label` + `url`). Use `##` para seções — elas geram o sumário.
 
 ## avisos/
-`title*`, `date*`, `important` (true = fundo roxo na capa). O aviso mais recente aparece na página inicial.
+`title*`, `date*`, `important` (true = faixa cinza na capa). O aviso mais recente aparece na página inicial.
 
 ## lojinha/
 `title*`, `price*`, `images` (lista), `sizes` (lista), `availability` (só preencha se confirmado), `whatsapp` (opcional; senão usa o de `site.md`).
@@ -39,7 +39,7 @@ Cada pasta de conteúdo possui um `modelo-completo.md.example` com **todos os ca
 | `projetos/` | `title`, `author`, `description`, `image`, `url`, `featured: true/false`, `month_project: true/false`. Cartão abre `url` externa, corpo Markdown não é usado. |
 | `acervo/` | `title`, `type`, `category`, `description`, `url`, `image`. Abre link externo, corpo Markdown não é usado. |
 | `manuais/` | `title`, `description`, `category`, `updated`, `related: [{ label, url }]`. Três ou mais títulos `##` geram sumário. |
-| `avisos/` | `title`, `date`, `important`. Mais recente aparece na home; importante é roxo, normal é verde. |
+| `avisos/` | `title`, `date`, `important`. Mais recente aparece na home; importante é cinza, normal é lilás. |
 | `lojinha/` | `title`, `price`, `images: []`, `sizes: []`, `availability`, `whatsapp`. Sem carrinho/estoque automático. |
 | `gestao/` | Arquivo único `integrantes.md`: `demo`, `intro`, `photo`, `members` (nome, cargo, bio, foto, destaque, links). |
 | `noticias/` | `title`, `description`, `date`, `updated`, `category`, `author`, `image`, `source_url`, `published`, `draft`. |

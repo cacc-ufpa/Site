@@ -8,7 +8,7 @@ npm run dev
 <!-- CACC-MODELOS-INICIO -->
 ## Portal do CACC: páginas, conteúdos e modelos Markdown
 
-O site é um portal **estático** com React, TanStack Router e Tailwind. Notícias, oportunidades, eventos e demais conteúdos são administrados com arquivos `.md` em `content/`: você edita o arquivo, revisa e faz commit para publicar. A identidade visual (tema escuro, verde-lima, roxo, fontes e componentes) permanece definida em `src/`.
+O site é um portal **estático** com React, TanStack Router e Tailwind. Notícias, oportunidades, eventos e demais conteúdos são administrados com arquivos `.md` em `content/`: você edita o arquivo, revisa e faz commit para publicar. A identidade visual (tema escuro, destaque lilás, fontes e componentes) permanece definida em `src/`.
 
 | Área exibida | Pasta/arquivo de edição | O que o arquivo permite definir |
 | --- | --- | --- |
@@ -20,7 +20,7 @@ O site é um portal **estático** com React, TanStack Router e Tailwind. Notíci
 | **Vida Acadêmica** (`/vida-academica`) | `content/vida-academica/*.md`, `content/manuais/*.md`, `content/acervo/*.md` | Informações acadêmicas (procedimentos, PPCs, estágio, TCC), manuais passo a passo (cada um com página em `/manuais/:slug`) e acervo de materiais por categoria. |
 | **Oportunidades** (`/oportunidades`) | `content/oportunidades/*.md` | Vagas, bolsas, hackathons, editais, prazo, status e fonte. |
 | **Notícias** (`/noticias`) | `content/noticias/*.md` | Publicações com data, categoria, autor, capa, fontes e conteúdo. |
-| **Avisos** (faixa da home) | `content/avisos/*.md` | Mensagem breve; `important: false` verde / `true` roxo. |
+| **Avisos** (faixa da home) | `content/avisos/*.md` | Mensagem breve; `important: false` lilás / `true` cinza. |
 | **Configuração geral** | `content/site.md` | WhatsApp padrão da lojinha, link de votação, redes, e-mail e período da gestão. |
 
 **Comece pelos modelos** em cada pasta: `modelo-completo.md.example`. Eles não são publicados. Para criar uma notícia, por exemplo, copie `content/noticias/modelo-completo.md.example` para `content/noticias/titulo-da-noticia.md`, preencha os dados e marque `published: true` e `draft: false` quando estiver revisada.

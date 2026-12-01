@@ -131,7 +131,7 @@ Modelo: `content/acervo/modelo-completo.md.example`.
 Modelo: `content/avisos/modelo-completo.md.example`.
 
 - `title`: título da faixa; `date`: dia de publicação `YYYY-MM-DD`.
-- `important: false` → faixa **verde**; `important: true` → faixa **roxa**, conforme o tema atual.
+- `important: false` → faixa **lilás**; `important: true` → faixa **cinza**, conforme o tema atual.
 - O conteúdo Markdown é a mensagem da faixa. O site seleciona **o primeiro aviso depois de ordenar por data decrescente**; não há expiração automática.
 - Para um aviso que deixou de ser relevante, remova/arquive o `.md` ou publique outro mais recente. Para uma matéria longa, use `noticias/`.
 

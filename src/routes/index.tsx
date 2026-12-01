@@ -119,12 +119,10 @@ function Home() {
       {/* Aviso */}
       {aviso && (
         <section
-          className={`notice-band ${aviso.important ? "bg-violet text-paper" : "bg-neon text-ink"}`}
+          className={`notice-band ${aviso.important ? "bg-violet text-ink" : "bg-neon text-ink"}`}
         >
           <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-5 md:flex-row md:items-center md:gap-8 md:px-8">
-            <span
-              className={`tag self-start border px-4 md:self-center ${aviso.important ? "border-paper text-paper" : "border-ink text-ink"}`}
-            >
+            <span className="tag self-start border border-ink px-4 text-ink md:self-center">
               ATENÇÃO
             </span>
             <p className="display text-3xl md:text-4xl">{aviso.title}</p>

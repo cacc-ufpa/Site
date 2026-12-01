@@ -79,7 +79,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { name: "theme-color", content: "#121214" },
+      { name: "theme-color", content: "#121212" },
       { title: "CACC — Ciência da Computação UFPA | Portal Acadêmico" },
       {
         name: "description",
