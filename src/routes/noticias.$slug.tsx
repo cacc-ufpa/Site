@@ -31,7 +31,8 @@ function NoticiaPage() {
       description={noticia.description}
       date={noticia.date}
       sourceUrl={noticia.source_url}
-      body={noticia.body}
+      html={noticia.html}
+      headings={noticia.headings}
       extra={
         noticia.author ? (
           <span className="text-xs text-paper/60">Publicado por: {noticia.author}</span>

@@ -2,7 +2,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import heroPhoto from "@/assets/hero-reitoria-ufpa.jpg";
 import { Button } from "@/components/ui/button";
-import ReactMarkdown from "react-markdown";
 import { DecodeText } from "@/components/site/DecodeText";
 import { SectionHeader } from "@/components/site/Shell";
 import {
@@ -152,24 +151,10 @@ function Home() {
             <p className="display text-display-sm">
               <DecodeText>{aviso.title}</DecodeText>
             </p>
-            <div className="min-w-0 text-xs md:ml-auto md:max-w-sm [&_a]:break-words">
-              <ReactMarkdown
-                components={{
-                  a: ({ href, children }) => (
-                    <a
-                      href={href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="font-semibold underline hover:opacity-70"
-                    >
-                      {children}
-                    </a>
-                  ),
-                }}
-              >
-                {aviso.body.trim()}
-              </ReactMarkdown>
-            </div>
+            <div
+              className="min-w-0 text-xs md:ml-auto md:max-w-sm [&_a]:font-semibold [&_a]:break-words [&_a]:underline [&_a:hover]:opacity-70"
+              dangerouslySetInnerHTML={{ __html: aviso.html }}
+            />
           </div>
         </section>
       )}

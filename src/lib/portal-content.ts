@@ -2,23 +2,24 @@
  * Conteúdos novos do portal acadêmico, separados do carregador original.
  * O código e os documentos anteriores do CACC permanecem inalterados.
  */
-import { httpUrl, parseFrontmatter, type Frontmatter } from "@/lib/content";
+import type { ContentFile, Frontmatter, Heading } from "../../plugins/markdown-content";
+import { httpUrl } from "@/lib/content";
 
 const rawNoticias = import.meta.glob("/content/noticias/*.md", {
-  query: "?raw",
+  query: "?content",
   import: "default",
   eager: true,
-}) as Record<string, string>;
+}) as Record<string, ContentFile>;
 const rawOportunidades = import.meta.glob("/content/oportunidades/*.md", {
-  query: "?raw",
+  query: "?content",
   import: "default",
   eager: true,
-}) as Record<string, string>;
+}) as Record<string, ContentFile>;
 const rawVidaAcademica = import.meta.glob("/content/vida-academica/*.md", {
-  query: "?raw",
+  query: "?content",
   import: "default",
   eager: true,
-}) as Record<string, string>;
+}) as Record<string, ContentFile>;
 
 const str = (value: unknown): string => (value == null ? "" : String(value).trim());
 const strings = (value: unknown): string[] =>
@@ -32,14 +33,14 @@ export const isoDate = (value: unknown): string => {
 };
 
 function load<T>(
-  files: Record<string, string>,
-  parse: (d: Frontmatter, body: string, slug: string) => T,
+  files: Record<string, ContentFile>,
+  parse: (d: Frontmatter, file: ContentFile, slug: string) => T,
 ): T[] {
-  return Object.entries(files).flatMap(([filename, source]) => {
-    const { data, body } = parseFrontmatter(source);
+  return Object.entries(files).flatMap(([filename, file]) => {
+    const { data } = file;
     if (!data.title || data.published === false || data.draft === true) return [];
     const slug = filename.split("/").pop()!.replace(/\.md$/, "");
-    return [parse(data, body, slug)];
+    return [parse(data, file, slug)];
   });
 }
 
@@ -53,7 +54,8 @@ export type Noticia = {
   author: string;
   image: string;
   source_url: string;
-  body: string;
+  html: string;
+  headings: Heading[];
 };
 export type Oportunidade = {
   slug: string;
@@ -74,12 +76,14 @@ export type PaginaAcademica = {
   category: string;
   updated: string;
   source_url: string;
-  body: string;
+  html: string;
+  headings: Heading[];
 };
 
-export const noticias: Noticia[] = load(rawNoticias, (d, body, slug) => ({
+export const noticias: Noticia[] = load(rawNoticias, (d, { html, headings }, slug) => ({
   slug,
-  body,
+  html,
+  headings,
   title: str(d.title),
   description: str(d.description),
   date: isoDate(d.date),
@@ -103,15 +107,19 @@ export const oportunidades: Oportunidade[] = load(rawOportunidades, (d, _b, slug
   tags: strings(d.tags),
 })).sort((a, b) => a.deadline.localeCompare(b.deadline) || b.date.localeCompare(a.date));
 
-export const paginasAcademicas: PaginaAcademica[] = load(rawVidaAcademica, (d, body, slug) => ({
-  slug,
-  body,
-  title: str(d.title),
-  description: str(d.description),
-  category: str(d.category) || "Vida Acadêmica",
-  updated: isoDate(d.updated),
-  source_url: httpUrl(d.source_url),
-})).sort((a, b) => a.title.localeCompare(b.title));
+export const paginasAcademicas: PaginaAcademica[] = load(
+  rawVidaAcademica,
+  (d, { html, headings }, slug) => ({
+    slug,
+    html,
+    headings,
+    title: str(d.title),
+    description: str(d.description),
+    category: str(d.category) || "Vida Acadêmica",
+    updated: isoDate(d.updated),
+    source_url: httpUrl(d.source_url),
+  }),
+).sort((a, b) => a.title.localeCompare(b.title));
 
 /**
  * Sem prazo e sem status explícito NÃO significa que uma vaga está aberta.

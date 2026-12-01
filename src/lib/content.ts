@@ -1,132 +1,52 @@
-import { parse as parseYaml } from "yaml";
-import { marked } from "marked";
+import type { ContentFile, Frontmatter, Heading } from "../../plugins/markdown-content";
 
-/* Markdown files are discovered at build time via Vite glob imports. */
+/* Markdown files are discovered and parsed at build time; see plugins/markdown-content.ts. */
 const raw = {
   eventos: import.meta.glob("/content/eventos/*.md", {
-    query: "?raw",
+    query: "?content",
     import: "default",
     eager: true,
   }),
   projetos: import.meta.glob("/content/projetos/*.md", {
-    query: "?raw",
+    query: "?content",
     import: "default",
     eager: true,
   }),
   acervo: import.meta.glob("/content/acervo/*.md", {
-    query: "?raw",
+    query: "?content",
     import: "default",
     eager: true,
   }),
   manuais: import.meta.glob("/content/manuais/*.md", {
-    query: "?raw",
+    query: "?content",
     import: "default",
     eager: true,
   }),
   avisos: import.meta.glob("/content/avisos/*.md", {
-    query: "?raw",
+    query: "?content",
     import: "default",
     eager: true,
   }),
   lojinha: import.meta.glob("/content/lojinha/*.md", {
-    query: "?raw",
+    query: "?content",
     import: "default",
     eager: true,
   }),
   gestao: import.meta.glob("/content/gestao/*.md", {
-    query: "?raw",
+    query: "?content",
     import: "default",
     eager: true,
   }),
-  site: import.meta.glob("/content/site.md", { query: "?raw", import: "default", eager: true }),
-} as Record<string, Record<string, string>>;
+  site: import.meta.glob("/content/site.md", { query: "?content", import: "default", eager: true }),
+} as Record<string, Record<string, ContentFile>>;
 
-/** Fields the loaders read. Naming them makes a misspelled field a type error instead of a silently empty value. */
-type FrontmatterField =
-  | "title"
-  | "description"
-  | "date"
-  | "updated"
-  | "time"
-  | "location"
-  | "category"
-  | "organizer"
-  | "organization"
-  | "author"
-  | "type"
-  | "status"
-  | "deadline"
-  | "image"
-  | "images"
-  | "url"
-  | "source_url"
-  | "tags"
-  | "related"
-  | "featured"
-  | "month_project"
-  | "important"
-  | "price"
-  | "sizes"
-  | "availability"
-  | "whatsapp"
-  | "published"
-  | "draft"
-  | "demo"
-  | "intro"
-  | "photo"
-  | "members"
-  | "vote_url"
-  | "instagram"
-  | "email"
-  | "gestao_periodo"
-  | "name"
-  | "turma"
-  | "x"
-  | "y"
-  | "width"
-  | "height";
-/** Values come straight from hand-written YAML, so each loader normalizes them before use. */
-export type Frontmatter = { readonly [K in FrontmatterField]?: unknown };
-
-export function parseFrontmatter(src: string): { data: Frontmatter; body: string } {
-  const m = src.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
-  if (!m) return { data: {}, body: src };
-  return { data: (parseYaml(m[1] ?? "") as Frontmatter | null) ?? {}, body: m[2] ?? "" };
-}
-
-const slugify = (s: string) =>
-  s
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "");
-
-export type Heading = { id: string; text: string };
-
-export function renderMarkdown(body: string): { html: string; headings: Heading[] } {
-  const headings: Heading[] = [];
-  let html = marked.parse(body, { async: false }) as string;
-
-  html = html.replace(/<h([1-6])>(.*?)<\/h\1>/g, (_, level: string, inner: string) => {
-    const text = inner.replace(/<[^>]+>/g, "");
-    const id = slugify(text);
-
-    if (level === "2") {
-      headings.push({ id, text });
-    }
-
-    return `<h${level} id="${id}">${inner}</h${level}>`;
-  });
-
-  return { html, headings };
-}
-
-function load<T>(kind: string, map: (data: Frontmatter, body: string, slug: string) => T): T[] {
-  return Object.entries(raw[kind] ?? {}).map(([path, src]) => {
+function load<T>(
+  kind: string,
+  map: (data: Frontmatter, file: ContentFile, slug: string) => T,
+): T[] {
+  return Object.entries(raw[kind] ?? {}).map(([path, file]) => {
     const slug = path.split("/").pop()!.replace(/\.md$/, "");
-    const { data, body } = parseFrontmatter(src);
-    return map(data, body, slug);
+    return map(file.data, file, slug);
   });
 }
 
@@ -186,9 +106,10 @@ export type Manual = {
   category: string;
   updated: string;
   related: { label: string; url: string }[];
-  body: string;
+  html: string;
+  headings: Heading[];
 };
-export type Aviso = { slug: string; title: string; date: string; important: boolean; body: string };
+export type Aviso = { slug: string; title: string; date: string; important: boolean; html: string };
 export type Produto = {
   slug: string;
   title: string;
@@ -197,7 +118,7 @@ export type Produto = {
   sizes: string[];
   availability: string;
   whatsapp: string;
-  body: string;
+  html: string;
 };
 export type Integrante = {
   name: string;
@@ -210,7 +131,7 @@ export type Integrante = {
 
 const today = () => new Date().toISOString().slice(0, 10);
 
-export const eventos: Evento[] = load("eventos", (d, body, slug) => ({
+export const eventos: Evento[] = load("eventos", (d, { body }, slug) => ({
   slug,
   body,
   title: str(d.title),
@@ -258,9 +179,10 @@ export const acervo: Recurso[] = load("acervo", (d, _b, slug) => ({
   image: str(d.image),
 }));
 
-export const manuais: Manual[] = load("manuais", (d, body, slug) => ({
+export const manuais: Manual[] = load("manuais", (d, { html, headings }, slug) => ({
   slug,
-  body,
+  html,
+  headings,
   title: str(d.title),
   description: str(d.description),
   category: str(d.category) || "Geral",
@@ -268,17 +190,18 @@ export const manuais: Manual[] = load("manuais", (d, body, slug) => ({
   related: arr(d.related),
 }));
 
-export const avisos: Aviso[] = load("avisos", (d, body, slug) => ({
+export const avisos: Aviso[] = load("avisos", (d, { html }, slug) => ({
   slug,
-  body,
+  // A notice sits in the home page banner, so its links open in a new tab instead of leaving the site.
+  html: html.replaceAll("<a ", '<a target="_blank" rel="noreferrer" '),
   title: str(d.title),
   date: str(d.date),
   important: !!d.important,
 })).sort((a, b) => b.date.localeCompare(a.date));
 
-export const produtos: Produto[] = load("lojinha", (d, body, slug) => ({
+export const produtos: Produto[] = load("lojinha", (d, { html }, slug) => ({
   slug,
-  body,
+  html,
   title: str(d.title),
   price: str(d.price),
   images: arr(d.images),
