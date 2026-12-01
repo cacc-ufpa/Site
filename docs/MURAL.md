@@ -34,7 +34,11 @@ y: 900
 width: 200
 height: 200
 date: 2026-11-30
+code: "K7P2QX" # code from the notification email
+submission: "65a1f0c2e4b0d1a2b3c4d5e6" # Netlify submission ID
 ```
+
+The slug is `<approval date>-<name>-<last 6 characters of the submission ID>`. Contributions approved before `code` and `submission` were stored don't have them.
 
 ## Board rules
 

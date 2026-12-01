@@ -141,6 +141,10 @@ export async function approve(submission: NetlifySubmission, image: Buffer): Pro
     `width: ${rect.width}`,
     `height: ${rect.height}`,
     `date: ${date}`,
+    // Both let a moderator remove the contribution later by the same reference they approved it with, and the
+    // removal workflow deletes the Netlify submission by its ID.
+    `code: ${JSON.stringify(String(data["code"] ?? ""))}`,
+    `submission: ${JSON.stringify(submission.id)}`,
   ].join("\n");
   await writeFile(mdPath, `---\n${frontmatter}\n---\n`);
   return { slug, rect, moved };
