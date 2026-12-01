@@ -1,78 +1,110 @@
-import { Link } from "@tanstack/react-router";
-import { useState } from "react";
-import { Menu, X, Code2, Globe2 } from "lucide-react";
+import { Link, useMatches } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { Menu, X, Code2 } from "lucide-react";
 import { site } from "@/lib/content";
 
 const NAV = [
-  { to: "/", label: "Início", n: "00" },
-  { to: "/eventos", label: "Eventos", n: "01" },
-  { to: "/gestao", label: "Gestão", n: "02" },
-  { to: "/projetos", label: "Projetos", n: "03" },
-  { to: "/lojinha", label: "Lojinha", n: "04" },
-  { to: "/vida-academica", label: "Vida Acadêmica", n: "05" },
-  { to: "/oportunidades", label: "Oportunidades", n: "06" },
-  { to: "/noticias", label: "Notícias", n: "07" },
+  { to: "/", label: "Início" },
+  { to: "/eventos", label: "Eventos" },
+  { to: "/gestao", label: "Gestão" },
+  { to: "/projetos", label: "Projetos" },
+  { to: "/lojinha", label: "Lojinha" },
+  { to: "/vida-academica", label: "Vida Acadêmica" },
+  { to: "/oportunidades", label: "Oportunidades" },
+  { to: "/noticias", label: "Notícias" },
 ] as const;
 
+/** Scroll position past which the bar may slide away: below the page hero (marked `data-hero`), or one screen down on pages without one. */
+function hideBarAfter(): number {
+  const hero = document.querySelector<HTMLElement>("[data-hero]");
+  return hero ? hero.getBoundingClientRect().bottom + window.scrollY : window.innerHeight;
+}
+
+/**
+ * Path of the page currently on screen. Link's own active state follows the navigation target, which changes as soon
+ * as a link is clicked, before the view transition captures the old page; rendered matches change inside it.
+ */
+function useRenderedPath(): string {
+  return useMatches({ select: (matches) => matches.at(-1)?.pathname ?? "" });
+}
+
+const isNavActive = (to: string, path: string) =>
+  to === "/" ? path === "/" : path === to || path.startsWith(`${to}/`);
+
 export function Header() {
+  const renderedPath = useRenderedPath();
   const [open, setOpen] = useState(false);
+  const [floating, setFloating] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  useEffect(() => {
+    let lastY = window.scrollY;
+    const update = () => {
+      const y = window.scrollY;
+      setFloating(y > 8);
+      // Ignore tiny deltas so trackpad jitter doesn't flicker the bar.
+      if (Math.abs(y - lastY) < 6) return;
+      setHidden(y > lastY && y >= hideBarAfter());
+      lastY = y;
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background">
-      <div className="mx-auto flex max-w-7xl items-stretch justify-between px-4 md:px-8">
-        <Link to="/" className="flex items-center gap-3 py-3" aria-label="CACC — Início">
-          <span className="font-mono bg-neon px-2 py-0.5 text-2xl font-bold leading-tight text-ink">
-            CACC
-          </span>
-          <span className="hidden font-mono text-[0.6rem] uppercase leading-tight sm:block">
-            Centro Acadêmico de
-            <br />
-            Ciência da Computação
-          </span>
-        </Link>
-        <span className="mr-auto ml-5 hidden items-center gap-2 border-l border-border pl-5 font-mono font-bold sm:flex">
-          <Globe2 className="size-5" />
-          UFPA
-        </span>
-        <nav aria-label="Principal" className="hidden xl:flex">
-          {NAV.map((i) => (
-            <Link
-              key={i.to}
-              to={i.to}
-              className="group flex items-center gap-1 border-b-2 border-transparent px-3 text-xs hover:text-neon"
-              activeProps={{ className: "border-neon text-paper" }}
-            >
-              <span className="font-mono text-[0.6rem] opacity-60">{i.n}</span>
-              {i.label}
-            </Link>
-          ))}
-        </nav>
-        <button
-          type="button"
-          className="flex h-9 w-9 items-center justify-center xl:hidden"
-          onClick={() => setOpen(!open)}
-          aria-expanded={open}
-          aria-label={open ? "Fechar menu" : "Abrir menu"}
-        >
-          {open ? <X /> : <Menu />}
-        </button>
+    <header
+      className="site-header"
+      data-floating={floating || undefined}
+      data-hidden={(hidden && !open) || undefined}
+      data-menu-open={open || undefined}
+    >
+      <div className="site-header-bar">
+        <div className="flex h-(--header-h) items-stretch justify-end px-2 xl:justify-center">
+          <nav aria-label="Principal" className="hidden xl:flex">
+            {NAV.map((i) => (
+              <Link
+                key={i.to}
+                to={i.to}
+                className="flex items-center px-3 text-sm font-medium not-data-[status=active]:hover:text-neon"
+                activeOptions={{ exact: i.to === "/" }}
+              >
+                <span className="relative">
+                  {i.label}
+                  {isNavActive(i.to, renderedPath) && (
+                    <span
+                      aria-hidden="true"
+                      className="nav-underline absolute inset-x-0 -bottom-0.5 h-px bg-neon"
+                    />
+                  )}
+                </span>
+              </Link>
+            ))}
+          </nav>
+          <button
+            type="button"
+            className="flex h-9 w-9 items-center justify-center self-center xl:hidden"
+            onClick={() => setOpen(!open)}
+            aria-expanded={open}
+            aria-label={open ? "Fechar menu" : "Abrir menu"}
+          >
+            {open ? <X /> : <Menu />}
+          </button>
+        </div>
+        {open && (
+          <nav aria-label="Principal (celular)" className="border-t border-divider xl:hidden">
+            {NAV.map((i) => (
+              <Link
+                key={i.to}
+                to={i.to}
+                onClick={() => setOpen(false)}
+                className="block border-b border-divider px-4 py-3 text-paper data-[status=active]:underline data-[status=active]:decoration-neon data-[status=active]:decoration-1 data-[status=active]:underline-offset-4"
+                activeOptions={{ exact: i.to === "/" }}
+              >
+                <span className="display text-display-sm">{i.label}</span>
+              </Link>
+            ))}
+          </nav>
+        )}
       </div>
-      {open && (
-        <nav aria-label="Principal (celular)" className="border-t border-border bg-ink xl:hidden">
-          {NAV.map((i) => (
-            <Link
-              key={i.to}
-              to={i.to}
-              onClick={() => setOpen(false)}
-              className="flex items-baseline gap-3 border-b border-paper/10 px-4 py-3 text-paper"
-              activeProps={{ className: "text-neon" }}
-              activeOptions={{ exact: i.to === "/" }}
-            >
-              <span className="font-mono text-xs opacity-60">{i.n}</span>
-              <span className="display text-3xl">{i.label}</span>
-            </Link>
-          ))}
-        </nav>
-      )}
     </header>
   );
 }
@@ -91,7 +123,6 @@ export function Footer() {
         <nav aria-label="Rodapé" className="grid grid-cols-2 gap-2 text-sm md:col-span-2">
           {NAV.map((i) => (
             <Link key={i.to} to={i.to} className="hover:text-neon">
-              <span className="mr-2 font-mono text-xs text-paper/50">{i.n}</span>
               {i.label}
             </Link>
           ))}

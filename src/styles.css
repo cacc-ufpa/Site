@@ -58,6 +58,7 @@
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
+  --color-divider: var(--divider);
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-neon: var(--neon);
@@ -70,6 +71,8 @@
 
 :root {
   --radius: 3px;
+  --header-h: 3rem;
+  --header-float: 0.75rem;
   --neon: #C298F0;
   --deep: oklch(0.24 0 0);
   --ink: #121212;
@@ -97,6 +100,8 @@
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: var(--paper);
   --border: #ffffff22;
+  /* Rules between content (headings, list rows, footer): kept faint so they separate without drawing the eye. */
+  --divider: color-mix(in oklab, var(--paper) 12%, transparent);
   --input: #ffffff44;
   --ring: var(--neon);
 }
@@ -191,6 +196,35 @@
   & strong { font-weight: 700; }
 }
 
+.site-header { position: sticky; top: 0; z-index: 40; height: var(--header-h); pointer-events: none; }
+.site-header-bar {
+  pointer-events: auto;
+  width: fit-content;
+  max-width: calc(100% - 2 * var(--header-float));
+  margin-inline: auto var(--header-float);
+  border: 1px solid transparent;
+  transition: translate 0.3s, background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+@media (min-width: 80rem) {
+  .site-header-bar { margin-inline: auto; }
+}
+.site-header[data-floating] .site-header-bar {
+  translate: 0 var(--header-float);
+  background-color: color-mix(in oklab, var(--ink) 85%, transparent);
+  backdrop-filter: blur(12px);
+  border-color: var(--border);
+  box-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.6);
+}
+/* Slides away while scrolling down; keyboard focus inside the bar brings it back (a clicked link keeps plain focus, so :focus-within would pin it). */
+.site-header[data-hidden] .site-header-bar:not(:has(:focus-visible)) {
+  translate: 0 calc(-100% - var(--header-float));
+  box-shadow: none;
+}
+.site-header[data-menu-open] .site-header-bar {
+  width: calc(100% - 2 * var(--header-float));
+  margin-inline: auto;
+  background-color: var(--ink);
+}
 .hero-heading { font-size: 88px; }
 .hero-heading-intro { font-size: 53px; font-style: normal; margin-bottom: 4px; }
 .project-card { background: var(--project-gradient); }
