@@ -25,12 +25,16 @@ function ManualPage() {
   const { html, headings } = renderMarkdown(m.body);
   return (
     <article className="mx-auto max-w-6xl px-4 py-10 md:px-8">
-      <Link to="/manuais" className="font-mono text-xs uppercase link-under">← Manuais</Link>
+      <Link to="/manuais" className="font-mono text-xs uppercase link-under">
+        ← Manuais
+      </Link>
       <header className="mt-6 border-b border-border pb-6">
         <p className="tag bg-deep text-paper">{m.category}</p>
         <h1 className="display mt-3 text-5xl md:text-7xl">{m.title}</h1>
         <p className="mt-3 max-w-2xl text-lg">{m.description}</p>
-        {m.updated && <p className="mt-2 font-mono text-xs">Atualizado em {(fmtDate(m.updated) as any).full}</p>}
+        {m.updated && (
+          <p className="mt-2 font-mono text-xs">Atualizado em {(fmtDate(m.updated) as any).full}</p>
+        )}
       </header>
       <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_14rem]">
         <div>
@@ -45,7 +49,13 @@ function ManualPage() {
             <aside className="mt-10 max-w-[68ch] border border-border bg-deep p-5">
               <h2 className="display text-2xl">Recursos relacionados</h2>
               <ul className="mt-2">
-                {m.related.map((r) => <li key={r.url}><a href={r.url} target="_blank" rel="noreferrer" className="link-under">{r.label}</a></li>)}
+                {m.related.map((r) => (
+                  <li key={r.url}>
+                    <a href={r.url} target="_blank" rel="noreferrer" className="link-under">
+                      {r.label}
+                    </a>
+                  </li>
+                ))}
               </ul>
             </aside>
           )}
@@ -66,7 +76,13 @@ function ManualPage() {
 function Toc({ headings }: { headings: { id: string; text: string }[] }) {
   return (
     <ol className="mt-2 space-y-1 text-sm">
-      {headings.map((h) => <li key={h.id}><a href={`#${h.id}`} className="hover:text-violet">{h.text}</a></li>)}
+      {headings.map((h) => (
+        <li key={h.id}>
+          <a href={`#${h.id}`} className="hover:text-violet">
+            {h.text}
+          </a>
+        </li>
+      ))}
     </ol>
   );
 }

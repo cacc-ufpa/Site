@@ -8,7 +8,11 @@ export const Route = createFileRoute("/acervo")({
   head: () => ({
     meta: [
       { title: "Acervo — CACC" },
-      { name: "description", content: "Biblioteca de livros, cursos, vídeos e ferramentas gratuitas para estudantes de Computação." },
+      {
+        name: "description",
+        content:
+          "Biblioteca de livros, cursos, vídeos e ferramentas gratuitas para estudantes de Computação.",
+      },
       { property: "og:title", content: "Acervo — CACC" },
       { property: "og:description", content: "Materiais gratuitos organizados por área." },
     ],
@@ -16,7 +20,13 @@ export const Route = createFileRoute("/acervo")({
   component: Acervo,
 });
 
-const tones = ["bg-deep text-neon", "bg-violet text-ink", "bg-coral text-ink", "bg-ink text-neon", "bg-deep text-neon"];
+const tones = [
+  "bg-deep text-neon",
+  "bg-violet text-ink",
+  "bg-coral text-ink",
+  "bg-ink text-neon",
+  "bg-deep text-neon",
+];
 
 function Acervo() {
   const [cat, setCat] = useState<string | null>(null);
@@ -28,9 +38,18 @@ function Acervo() {
         Livros, cursos, vídeos e ferramentas gratuitas, organizados por área.
       </PageHead>
       <div className="sticky top-[61px] z-30 border-b border-border bg-background">
-        <div className="mx-auto flex max-w-7xl gap-1 overflow-x-auto px-4 py-3 md:px-8" role="group" aria-label="Filtrar por área">
+        <div
+          className="mx-auto flex max-w-7xl gap-1 overflow-x-auto px-4 py-3 md:px-8"
+          role="group"
+          aria-label="Filtrar por área"
+        >
           {[null, ...cats].map((c) => (
-            <button key={c ?? "all"} onClick={() => setCat(c)} aria-pressed={cat === c} className={`shrink-0 border border-border px-3 py-1 text-sm font-semibold ${cat === c ? "bg-ink text-neon" : "hover:bg-neon/10"}`}>
+            <button
+              key={c ?? "all"}
+              onClick={() => setCat(c)}
+              aria-pressed={cat === c}
+              className={`shrink-0 border border-border px-3 py-1 text-sm font-semibold ${cat === c ? "bg-ink text-neon" : "hover:bg-neon/10"}`}
+            >
               {c ?? "Tudo"}
             </button>
           ))}
@@ -40,11 +59,25 @@ function Acervo() {
         {list.map((r) => {
           const tone = tones[Math.max(0, ACERVO_CATEGORIAS.indexOf(r.category)) % tones.length];
           return (
-            <a key={r.slug} href={r.url} target="_blank" rel="noreferrer" className="group flex flex-col">
+            <a
+              key={r.slug}
+              href={r.url}
+              target="_blank"
+              rel="noreferrer"
+              className="group flex flex-col"
+            >
               {r.image ? (
-                <img src={r.image} alt={r.title} className="aspect-[4/3] w-full bg-[#1a1724] p-3 object-contain transition-colors group-hover:bg-[#292038]" loading="lazy" />
+                <img
+                  src={r.image}
+                  alt={r.title}
+                  className="aspect-[4/3] w-full bg-[#1a1724] p-3 object-contain transition-colors group-hover:bg-[#292038]"
+                  loading="lazy"
+                />
               ) : (
-                <div className={`flex aspect-[4/3] flex-col justify-between p-4 ${tone}`} aria-hidden>
+                <div
+                  className={`flex aspect-[4/3] flex-col justify-between p-4 ${tone}`}
+                  aria-hidden
+                >
                   <span className="font-mono text-[0.65rem] uppercase">{r.category}</span>
                   <span className="display line-clamp-5 text-3xl">{r.title}</span>
                   <span className="font-mono text-xs uppercase">{r.type}</span>

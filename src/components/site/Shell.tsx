@@ -20,14 +20,19 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b border-border bg-background">
       <div className="mx-auto flex max-w-7xl items-stretch justify-between px-4 md:px-8">
         <Link to="/" className="flex items-center gap-3 py-3" aria-label="CACC — Início">
-          <span className="font-mono bg-neon px-2 py-0.5 text-2xl font-bold leading-tight text-ink">CACC</span>
+          <span className="font-mono bg-neon px-2 py-0.5 text-2xl font-bold leading-tight text-ink">
+            CACC
+          </span>
           <span className="hidden font-mono text-[0.6rem] uppercase leading-tight sm:block">
             Centro Acadêmico de
             <br />
             Ciência da Computação
           </span>
         </Link>
-        <span className="mr-auto ml-5 hidden items-center gap-2 border-l border-border pl-5 font-mono font-bold sm:flex"><Globe2 className="size-5" />UFPA</span>
+        <span className="mr-auto ml-5 hidden items-center gap-2 border-l border-border pl-5 font-mono font-bold sm:flex">
+          <Globe2 className="size-5" />
+          UFPA
+        </span>
         <nav aria-label="Principal" className="hidden xl:flex">
           {NAV.map((i) => (
             <Link
@@ -79,7 +84,8 @@ export function Footer() {
         <div>
           <p className="display text-6xl text-neon md:text-7xl">CACC</p>
           <p className="mt-4 max-w-sm text-sm text-paper/70">
-            Portal do Centro Acadêmico de Ciência da Computação. Feito pela comunidade, para a comunidade.
+            Portal do Centro Acadêmico de Ciência da Computação. Feito pela comunidade, para a
+            comunidade.
           </p>
         </div>
         <nav aria-label="Rodapé" className="grid grid-cols-2 gap-2 text-sm md:col-span-2">
@@ -99,7 +105,15 @@ export function Footer() {
 }
 
 /* Typographic placeholder used when no image has been provided. Never fakes a real photo. */
-export function Placeholder({ label, tone = "deep", className = "" }: { label: string; tone?: "deep" | "violet" | "coral" | "ink" | "neon"; className?: string }) {
+export function Placeholder({
+  label,
+  tone = "deep",
+  className = "",
+}: {
+  label: string;
+  tone?: "deep" | "violet" | "coral" | "ink" | "neon";
+  className?: string;
+}) {
   const tones = {
     deep: "bg-deep text-neon",
     violet: "bg-deep text-violet",
@@ -108,7 +122,11 @@ export function Placeholder({ label, tone = "deep", className = "" }: { label: s
     neon: "bg-deep text-neon",
   };
   return (
-    <div className={`placeholder-art grid-paper relative flex flex-col justify-between overflow-hidden border border-border p-5 ${tones[tone]} ${className}`} role="img" aria-label={`Sem imagem: ${label}`}>
+    <div
+      className={`placeholder-art grid-paper relative flex flex-col justify-between overflow-hidden border border-border p-5 ${tones[tone]} ${className}`}
+      role="img"
+      aria-label={`Sem imagem: ${label}`}
+    >
       <span className="tag bg-ink/80 text-paper self-start">imagem pendente</span>
       <Code2 className="my-4 size-16 self-center text-neon" strokeWidth={1} aria-hidden="true" />
       <span className="font-title line-clamp-3 text-xl font-bold text-paper">{label}</span>
@@ -116,11 +134,37 @@ export function Placeholder({ label, tone = "deep", className = "" }: { label: s
   );
 }
 
-export function Cover({ src, alt, tone = "deep", className = "" }: { src: string; alt: string; tone?: "deep" | "violet" | "coral" | "ink" | "neon" | undefined; className?: string }) {
-  return src ? <img src={src} alt={alt} className={`object-cover ${className}`} loading="lazy" /> : <Placeholder label={alt} tone={tone} className={className} />;
+export function Cover({
+  src,
+  alt,
+  tone = "deep",
+  className = "",
+}: {
+  src: string;
+  alt: string;
+  tone?: "deep" | "violet" | "coral" | "ink" | "neon" | undefined;
+  className?: string;
+}) {
+  return src ? (
+    <img src={src} alt={alt} className={`object-cover ${className}`} loading="lazy" />
+  ) : (
+    <Placeholder label={alt} tone={tone} className={className} />
+  );
 }
 
-export function PageHead({ n, title, kicker, tone = "paper", children }: { n: string; title: string; kicker: string; tone?: "paper" | "ink" | "neon" | "violet" | "deep"; children?: React.ReactNode }) {
+export function PageHead({
+  n,
+  title,
+  kicker,
+  tone = "paper",
+  children,
+}: {
+  n: string;
+  title: string;
+  kicker: string;
+  tone?: "paper" | "ink" | "neon" | "violet" | "deep";
+  children?: React.ReactNode;
+}) {
   const tones = {
     paper: "bg-background text-foreground",
     ink: "bg-background text-foreground",
@@ -135,7 +179,9 @@ export function PageHead({ n, title, kicker, tone = "paper", children }: { n: st
         <div>
           <p className="tag mb-4 text-neon">{kicker}</p>
           <h1 className="display text-6xl md:text-8xl">{title}</h1>
-          {children && <div className="mt-6 max-w-2xl text-sm text-muted-foreground">{children}</div>}
+          {children && (
+            <div className="mt-6 max-w-2xl text-sm text-muted-foreground">{children}</div>
+          )}
         </div>
       </div>
     </section>

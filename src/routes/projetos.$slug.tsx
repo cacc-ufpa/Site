@@ -26,12 +26,23 @@ function ProjetoPage() {
   const { html } = renderMarkdown(p.body);
   return (
     <article className="mx-auto max-w-5xl px-4 py-10 md:px-8">
-      <Link to="/projetos" className="font-mono text-xs uppercase link-under">← Projetos</Link>
+      <Link to="/projetos" className="font-mono text-xs uppercase link-under">
+        ← Projetos
+      </Link>
       <header className="mt-6 grid gap-8 border-b border-border pb-8 md:grid-cols-[12rem_1fr]">
         {p.image ? (
           <div className="relative aspect-square w-48 overflow-hidden bg-[#15131d]">
-            <img src={p.image} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-20 blur-xl" />
-            <img src={p.image} alt={p.title} className="absolute inset-0 h-full w-full object-contain p-2" />
+            <img
+              src={p.image}
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 h-full w-full scale-110 object-cover opacity-20 blur-xl"
+            />
+            <img
+              src={p.image}
+              alt={p.title}
+              className="absolute inset-0 h-full w-full object-contain p-2"
+            />
           </div>
         ) : (
           <Cover src={p.image} alt={p.title} tone="deep" className="aspect-square w-48" />
@@ -42,11 +53,33 @@ function ProjetoPage() {
           <p className="mt-2 text-lg">{p.description}</p>
           <p className="mt-2 font-mono text-xs uppercase">{p.author}</p>
           <div className="mt-4 flex flex-wrap gap-1">
-            {p.technologies.map((t) => <span key={t} className="tag bg-ink text-neon">{t}</span>)}
+            {p.technologies.map((t) => (
+              <span key={t} className="tag bg-ink text-neon">
+                {t}
+              </span>
+            ))}
           </div>
           <div className="mt-6 flex flex-wrap gap-3">
-            {p.repository_url && <a href={p.repository_url} target="_blank" rel="noreferrer" className="bg-ink px-4 py-2 font-semibold text-neon hover:bg-deep">Repositório →</a>}
-            {p.demo_url && <a href={p.demo_url} target="_blank" rel="noreferrer" className="bg-neon px-4 py-2 font-semibold text-ink hover:bg-ink hover:text-neon">Demonstração →</a>}
+            {p.repository_url && (
+              <a
+                href={p.repository_url}
+                target="_blank"
+                rel="noreferrer"
+                className="bg-ink px-4 py-2 font-semibold text-neon hover:bg-deep"
+              >
+                Repositório →
+              </a>
+            )}
+            {p.demo_url && (
+              <a
+                href={p.demo_url}
+                target="_blank"
+                rel="noreferrer"
+                className="bg-neon px-4 py-2 font-semibold text-ink hover:bg-ink hover:text-neon"
+              >
+                Demonstração →
+              </a>
+            )}
           </div>
         </div>
       </header>

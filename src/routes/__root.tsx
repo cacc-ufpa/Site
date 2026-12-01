@@ -81,7 +81,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "theme-color", content: "#121214" },
       { title: "CACC — Ciência da Computação UFPA | Portal Acadêmico" },
-      { name: "description", content: "Portal do Centro Acadêmico de Ciência da Computação da UFPA, em Belém: eventos, notícias, disciplinas, bolsas, projetos e vida acadêmica." },
+      {
+        name: "description",
+        content:
+          "Portal do Centro Acadêmico de Ciência da Computação da UFPA, em Belém: eventos, notícias, disciplinas, bolsas, projetos e vida acadêmica.",
+      },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "CACC — Ciência da Computação UFPA" },
       { property: "og:locale", content: "pt_BR" },
@@ -99,8 +103,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "manifest", href: "/site.webmanifest" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,800;0,900;1,800;1,900&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap"},
-      { rel: "preload", href: "/fonts/Terminus-Bold.ttf", as: "font", type: "font/ttf", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,800;0,900;1,800;1,900&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap",
+      },
+      {
+        rel: "preload",
+        href: "/fonts/Terminus-Bold.ttf",
+        as: "font",
+        type: "font/ttf",
+        crossOrigin: "anonymous",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -129,7 +142,12 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-neon focus:p-2">Pular para o conteúdo</a>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-neon focus:p-2"
+      >
+        Pular para o conteúdo
+      </a>
       <Header />
       <main id="main">
         <Outlet />

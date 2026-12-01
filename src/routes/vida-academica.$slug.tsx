@@ -8,16 +8,29 @@ export const Route = createFileRoute("/vida-academica/$slug")({
     if (!pagina) throw notFound();
     return pagina;
   },
-  head: ({ loaderData }) => ({ meta: loaderData ? [
-    { title: `${loaderData.title} — Vida Acadêmica CACC` },
-    { name: "description", content: loaderData.description },
-  ] : [{ title: "Página não encontrada — CACC" }, { name: "robots", content: "noindex" }] }),
+  head: ({ loaderData }) => ({
+    meta: loaderData
+      ? [
+          { title: `${loaderData.title} — Vida Acadêmica CACC` },
+          { name: "description", content: loaderData.description },
+        ]
+      : [{ title: "Página não encontrada — CACC" }, { name: "robots", content: "noindex" }],
+  }),
   component: PaginaAcademica,
 });
 
 function PaginaAcademica() {
   const item = Route.useLoaderData();
-  return <PortalArticle backTo="/vida-academica" backLabel="Vida Acadêmica"
-    label={item.category} title={item.title} description={item.description}
-    date={item.updated} sourceUrl={item.source_url} body={item.body} />;
+  return (
+    <PortalArticle
+      backTo="/vida-academica"
+      backLabel="Vida Acadêmica"
+      label={item.category}
+      title={item.title}
+      description={item.description}
+      date={item.updated}
+      sourceUrl={item.source_url}
+      body={item.body}
+    />
+  );
 }
