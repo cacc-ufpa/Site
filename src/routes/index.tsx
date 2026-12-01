@@ -14,6 +14,7 @@ import {
 } from "@/components/site/Cards";
 import { materialIcon } from "@/components/site/material-icon";
 import { BinaryRainBackground } from "@/components/site/BinaryRainBackground";
+import { Mural } from "@/components/site/Mural";
 import { acervo, avisos, manuais, projetos, proximosEventos } from "@/lib/content";
 
 import { PortalHomeNews, PortalHomeOpportunities } from "@/components/site/PortalHome";
@@ -172,6 +173,8 @@ function Home() {
           </div>
         </section>
       )}
+
+      <Mural />
 
       <PortalHomeNews />
 

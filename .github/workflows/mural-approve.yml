@@ -1,0 +1,49 @@
+name: Aprovar contribuição do mural
+
+# Run from the Actions tab with the code from the Netlify notification email (or the submission ID from Forms → mural). Only people with write access to the
+# repository can run it, which is what makes them the moderators.
+on:
+  workflow_dispatch:
+    inputs:
+      submission:
+        description: Código do envio (no e-mail de aviso do Netlify) ou ID do envio no Netlify Forms
+        required: true
+
+permissions:
+  contents: write
+
+# One approval at a time: each one places its contribution against everything approved before it, so two runs at
+# once could both take the same free spot.
+concurrency:
+  group: mural-approve
+  cancel-in-progress: false
+
+jobs:
+  approve:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # sharp re-encodes the submitted image; only this workflow needs it, so it stays out of package.json.
+      - run: npm install --no-save sharp@0.33.5
+      - id: approve
+        run: node scripts/mural-approve.ts "$SUBMISSION_ID"
+        env:
+          # Passed through env, never interpolated into the script, so the input can't inject shell commands.
+          SUBMISSION_ID: ${{ inputs.submission }}
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ vars.NETLIFY_SITE_ID }}
+      - run: npm test
+      - name: Commit
+        env:
+          SLUG: ${{ steps.approve.outputs.slug }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/mural public/images/mural
+          git commit -m "feat(mural): approve contribution $SLUG"
+          git push
