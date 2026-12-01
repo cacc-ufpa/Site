@@ -88,6 +88,8 @@
   --project-blue: oklch(0.23 0 0);
   --project-gradient: linear-gradient(135deg, var(--ink), var(--deep));
   --project-gradient-alt: linear-gradient(135deg, var(--ink), var(--project-blue));
+  /* The accent marks highlights, so only the project of the month gets an accent-tinted card. */
+  --project-gradient-featured: linear-gradient(135deg, var(--ink), color-mix(in oklab, var(--neon) 35%, var(--ink)));
 
   --background: var(--ink);
   --foreground: var(--paper);
@@ -220,13 +222,6 @@
     linear-gradient(90deg, color-mix(in oklab, currentColor 9%, transparent) 1px, transparent 1px);
   background-size: 24px 24px;
 }
-@utility link-under {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-  &:hover { text-decoration-color: var(--violet); }
-}
-
 @utility prose-cacc {
   & h2 { font-family: var(--font-display); font-weight: 800; font-size: var(--text-display-sm); line-height: var(--text-display-sm--line-height); margin: 2.5rem 0 1rem; scroll-margin-top: 6rem; }
   & h3 { font-weight: 700; font-size: var(--text-xl); margin: 1.75rem 0 0.5rem; }
@@ -281,6 +276,7 @@
 .hero-text-halo { text-shadow: 0 0 6px var(--ink), 0 0 12px var(--ink), 0 0 24px var(--ink); }
 .project-card { background: var(--project-gradient); }
 .project-card-alt { background: var(--project-gradient-alt); }
+.project-card-featured { background: var(--project-gradient-featured); --spot-color: var(--neon); }
 /* Spotlight that follows the pointer; --spot-x/--spot-y are set on pointermove. */
 @property --spot-x { syntax: "<length-percentage>"; inherits: true; initial-value: 50%; }
 @property --spot-y { syntax: "<length-percentage>"; inherits: true; initial-value: 50%; }
@@ -340,9 +336,7 @@
 .bit-reveal { mask-image: var(--below-header-fade); }
 .placeholder-art { background-image: var(--project-gradient); container-type: inline-size; }
 @container (max-width: 155px) {
-  .placeholder-art > .tag { font-size: 8px; padding: 2px; }
-  .placeholder-art > svg { width: 24px; height: 24px; margin: 2px auto; flex-shrink: 0; }
-  .placeholder-art > .font-title { font-size: 11px; line-height: 1.2; }
+  .placeholder-art > svg { width: 24px; height: 24px; flex-shrink: 0; }
 }
 .notice-band { position: relative; overflow: hidden; }
 .notice-band::after { content: ""; position: absolute; right: 0; top: 0; width: 7%; height: 100%; background: repeating-linear-gradient(135deg, transparent 0 7px, var(--ink) 7px 11px); }

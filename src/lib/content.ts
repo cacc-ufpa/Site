@@ -268,10 +268,3 @@ export const whatsappLink = (p: Produto) => {
   const n = (p.whatsapp || site.whatsapp).replace(/\D/g, "");
   return `https://wa.me/${n}?text=${encodeURIComponent(`Olá! Tenho interesse em: ${p.title}`)}`;
 };
-
-const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
-export function fmtDate(d: string) {
-  const [y, m, day] = d.split("-");
-  if (!m) return d;
-  return { day, month: MESES[Number(m) - 1], year: y, full: `${day} ${MESES[Number(m) - 1]} ${y}` };
-}

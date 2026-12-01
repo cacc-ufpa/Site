@@ -1,7 +1,8 @@
 import { Link, useMatches } from "@tanstack/react-router";
-import { useEffect, useState, type ReactNode } from "react";
-import { ArrowUpRight, CalendarDays, Menu, X, Code2, Tag } from "lucide-react";
+import { useEffect, useId, useState, type ReactNode } from "react";
+import { ArrowLeft, ArrowUpRight, CalendarDays, Menu, X, Code2, Tag } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { Checkbox } from "@/components/ui/checkbox";
 import { DecodeText } from "@/components/site/DecodeText";
 import { LifeBackground } from "@/components/site/LifeBackground";
 import { site } from "@/lib/content";
@@ -141,31 +142,14 @@ export function Footer() {
 }
 
 /* Typographic placeholder used when no image has been provided. Never fakes a real photo. */
-export function Placeholder({
-  label,
-  tone = "deep",
-  className = "",
-}: {
-  label: string;
-  tone?: "deep" | "violet" | "coral" | "ink" | "neon";
-  className?: string;
-}) {
-  const tones = {
-    deep: "bg-deep text-neon",
-    violet: "bg-deep text-violet",
-    coral: "bg-deep text-neon",
-    ink: "bg-ink text-neon",
-    neon: "bg-deep text-neon",
-  };
+export function Placeholder({ label, className = "" }: { label: string; className?: string }) {
   return (
     <div
-      className={`placeholder-art grid-paper relative flex flex-col justify-between overflow-hidden border border-border p-5 ${tones[tone]} ${className}`}
+      className={`placeholder-art grid-paper relative flex overflow-hidden border border-border bg-deep p-5 text-neon ${className}`}
       role="img"
       aria-label={`Sem imagem: ${label}`}
     >
-      <span className="tag bg-ink/80 text-paper self-start">imagem pendente</span>
-      <Code2 className="my-4 size-16 self-center text-neon" strokeWidth={1} aria-hidden="true" />
-      <span className="font-title line-clamp-3 text-xl font-bold text-paper">{label}</span>
+      <Code2 className="m-auto size-16 text-neon" strokeWidth={1} aria-hidden="true" />
     </div>
   );
 }
@@ -173,18 +157,16 @@ export function Placeholder({
 export function Cover({
   src,
   alt,
-  tone = "deep",
   className = "",
 }: {
   src: string;
   alt: string;
-  tone?: "deep" | "violet" | "coral" | "ink" | "neon" | undefined;
   className?: string;
 }) {
   return src ? (
     <img src={src} alt={alt} className={`object-cover ${className}`} loading="lazy" />
   ) : (
-    <Placeholder label={alt} tone={tone} className={className} />
+    <Placeholder label={alt} className={className} />
   );
 }
 
@@ -291,39 +273,90 @@ export function SectionHeader({ title, to }: { title: string; to?: SectionPath }
   );
 }
 
+export type BackPath = "/noticias" | "/vida-academica";
+
+export function BackLink({ to, label }: { to: BackPath; label: string }) {
+  return (
+    <Link to={to} className={NAV_LINK}>
+      <ArrowLeft aria-hidden="true" className="size-4" />
+      {label}
+    </Link>
+  );
+}
+
 export function PageHead({
-  n,
   title,
-  kicker,
-  tone = "paper",
+  action,
   children,
 }: {
-  n: string;
   title: string;
-  kicker: string;
-  tone?: "paper" | "ink" | "neon" | "violet" | "deep";
-  children?: React.ReactNode;
+  /** Rendered on the title row, aligned right. */
+  action?: ReactNode;
+  children?: ReactNode;
 }) {
-  const tones = {
-    paper: "bg-background text-foreground",
-    ink: "bg-background text-foreground",
-    neon: "bg-background text-foreground",
-    violet: "bg-background text-foreground",
-    deep: "bg-background text-foreground",
-  };
   return (
-    <section className={`border-b border-border ${tones[tone]}`}>
-      <div className="mx-auto grid max-w-7xl gap-6 px-4 pb-10 pt-12 md:grid-cols-[auto_1fr] md:px-8 md:pt-20">
-        <span className="font-mono text-xl text-violet md:text-2xl">{n}</span>
-        <div>
-          <p className="tag mb-4 text-neon">{kicker}</p>
-          <h1 className="display text-6xl md:text-8xl">{title}</h1>
-          {children && (
-            <div className="mt-6 max-w-2xl text-sm text-muted-foreground">{children}</div>
-          )}
-        </div>
+    <section className="bg-background text-foreground">
+      <div className="mx-auto max-w-7xl px-4 pt-12 md:px-8 md:pt-20">
+        <TitleBar as="h1" title={title}>
+          {action}
+        </TitleBar>
+        {children && <div className="mt-4 text-sm text-paper/70">{children}</div>}
       </div>
     </section>
+  );
+}
+
+/** Shared look of filter controls: outlined at rest, filled with the accent when on. */
+const filterChipClass = (active: boolean) =>
+  `shrink-0 border px-3 py-2 text-xs uppercase ${active ? "border-neon bg-neon text-ink" : "border-paper/30 hover:border-neon"}`;
+
+export function FilterChip({
+  active,
+  onClick,
+  children,
+}: {
+  active: boolean;
+  onClick: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={active}
+      className={filterChipClass(active)}
+    >
+      {children}
+    </button>
+  );
+}
+
+/** On/off filter styled as a filter chip, with a square check box in front of the label. */
+export function FilterCheckbox({
+  checked,
+  onCheckedChange,
+  className = "",
+  children,
+}: {
+  checked: boolean;
+  onCheckedChange: (checked: boolean) => void;
+  className?: string;
+  children: ReactNode;
+}) {
+  const id = useId();
+  return (
+    <label
+      htmlFor={id}
+      className={`inline-flex cursor-pointer items-center gap-2 ${filterChipClass(checked)} ${className}`}
+    >
+      <Checkbox
+        id={id}
+        checked={checked}
+        onCheckedChange={(value) => onCheckedChange(value === true)}
+        className="size-3.5 rounded-none border-paper/60 shadow-none data-[state=checked]:border-ink data-[state=checked]:bg-ink data-[state=checked]:text-neon [&_svg]:size-3"
+      />
+      {children}
+    </label>
   );
 }
 

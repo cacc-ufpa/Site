@@ -2,7 +2,7 @@
 
 Cada item é um arquivo `.md` próprio. Basta criar o arquivo na pasta certa (e a imagem em `public/images/...`) — ele aparece no site após publicar. Nenhum código precisa ser alterado. Nas coleções com página própria, o nome do arquivo vira o endereço (ex.: `manuais/conectar-wifi.md` → `/manuais/conectar-wifi`). Use letras minúsculas e hífens.
 
-Campos marcados com * são obrigatórios. Campos de imagem podem ficar vazios (`""`): o site mostra um espaço "imagem pendente".
+Campos marcados com * são obrigatórios. Campos de imagem podem ficar vazios (`""`): o site mostra um espaço reservado no lugar da imagem.
 
 ## eventos/
 `title*`, `date*` (AAAA-MM-DD), `time`, `location`, `category`, `organizer`, `image` (`/images/eventos/arquivo.jpg`), `url` (página externa aberta pelo cartão; vazio = cartão sem link), `status` (`upcoming` ou `past`; se omitido, é calculado pela data). Corpo: só o primeiro parágrafo aparece, como resumo do evento em destaque.

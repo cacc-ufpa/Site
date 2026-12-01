@@ -124,7 +124,7 @@ Modelo: `content/acervo/modelo-completo.md.example`.
   8. Matemática e Computação
 - Os materiais aparecem na seção **Acervo** de `/vida-academica`, logo após os manuais, com filtro por categoria. Não há página própria do Acervo.
 - Os cards são links para `url`. O corpo Markdown **não é utilizado**, portanto descreva brevemente em `description`.
-- Sem imagem o site monta uma capa visual usando título, tipo e categoria.
+- Sem imagem, o cartão mostra só o tipo, o título e a descrição.
 
 ## 9. Avisos — `content/avisos/`
 

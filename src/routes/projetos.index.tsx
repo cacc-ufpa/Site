@@ -1,5 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Cover, PageHead } from "@/components/site/Shell";
+import { ArrowUpRight } from "lucide-react";
+import { PageHead } from "@/components/site/Shell";
+import { FeaturedProjectCard, ProjectCard } from "@/components/site/Cards";
+import { Button } from "@/components/ui/button";
 import { projetos, site } from "@/lib/content";
 
 export const Route = createFileRoute("/projetos/")({
@@ -22,67 +25,30 @@ function Projetos() {
   const outros = projetos.filter((p) => p !== doMes);
   return (
     <>
-      <PageHead n="03" title="Projetos" kicker="Vitrine" tone="neon">
-        Software feito por estudantes: bots, compiladores, ferramentas e experimentos.
-      </PageHead>
+      <PageHead
+        title="Projetos"
+        action={
+          site.vote_url && (
+            <Button asChild variant="outline" size="cta">
+              <a href={site.vote_url} target="_blank" rel="noreferrer">
+                Votar no próximo <ArrowUpRight />
+              </a>
+            </Button>
+          )
+        }
+      />
       {doMes && (
-        <section className="border-b border-border bg-deep text-paper">
-          <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-10 md:grid-cols-[auto_1fr_auto] md:px-8">
-            <Cover src={doMes.image} alt={doMes.title} tone="neon" className="aspect-square w-40" />
-            <div>
-              <span className="tag bg-neon text-ink">Projeto do mês</span>
-              <a href={doMes.url || undefined} target="_blank" rel="noreferrer">
-                <h2 className="display mt-3 text-5xl hover:underline md:text-6xl">{doMes.title}</h2>
-              </a>
-              <p className="mt-2 max-w-xl">{doMes.description}</p>
-              <p className="mt-2 font-mono text-xs uppercase opacity-80">{doMes.author}</p>
-            </div>
-            {site.vote_url && (
-              <a
-                href={site.vote_url}
-                target="_blank"
-                rel="noreferrer"
-                className="display self-start bg-neon px-5 py-3 text-2xl text-ink hover:bg-neon/90 md:self-center"
-              >
-                Votar no próximo →
-              </a>
-            )}
-          </div>
+        <section className="mx-auto max-w-7xl px-4 pt-(--section-y) md:px-8">
+          <FeaturedProjectCard project={doMes} />
         </section>
       )}
-      <div className="mx-auto max-w-7xl px-4 py-14 md:px-8">
-        <ol>
+      <section className="mx-auto max-w-7xl px-4 py-(--section-y) md:px-8">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {outros.map((p, i) => (
-            <li key={p.slug} className="border-t border-border">
-              <a
-                href={p.url || undefined}
-                target="_blank"
-                rel="noreferrer"
-                className="group grid items-center gap-6 py-6 md:grid-cols-[3rem_6rem_1fr_1fr]"
-              >
-                <span className="display text-3xl opacity-40">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <Cover
-                  src={p.image}
-                  alt={p.title}
-                  tone={i % 2 ? "coral" : "deep"}
-                  className="aspect-square w-24"
-                />
-                <div>
-                  <h3 className="font-title text-3xl font-bold group-hover:text-violet">
-                    {p.title}
-                  </h3>
-                  <p className="font-mono text-xs uppercase opacity-70">{p.author}</p>
-                </div>
-                <div>
-                  <p>{p.description}</p>
-                </div>
-              </a>
-            </li>
+            <ProjectCard key={p.slug} project={p} alt={i % 2 === 1} />
           ))}
-        </ol>
-      </div>
+        </div>
+      </section>
     </>
   );
 }

@@ -1,12 +1,26 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, CalendarDays, Clock3, MapPin, UserRound, UsersRound } from "lucide-react";
+import {
+  ArrowUpRight,
+  CalendarDays,
+  Clock3,
+  MapPin,
+  Trophy,
+  UserRound,
+  UsersRound,
+} from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { DecodeText } from "@/components/site/DecodeText";
+import { materialIcon } from "@/components/site/material-icon";
 import { followPointer } from "@/components/site/spotlight";
 import { CardArrow, CardMeta, ContainedImage, Cover } from "@/components/site/Shell";
-import type { Evento, Projeto } from "@/lib/content";
-import { dataPtBr, type Noticia, type Oportunidade } from "@/lib/portal-content";
+import type { Evento, Manual, Projeto, Recurso } from "@/lib/content";
+import {
+  dataPtBr,
+  type Noticia,
+  type Oportunidade,
+  type PaginaAcademica,
+} from "@/lib/portal-content";
 
 const CARD = "reveal flex flex-col overflow-hidden";
 const LIST_ARROW = "size-5 shrink-0 text-paper transition-colors group-hover:text-neon";
@@ -133,6 +147,30 @@ export function FeaturedEvent({ event, className = "" }: { event: Evento; classN
   );
 }
 
+export function EventCard({ event }: { event: Evento }) {
+  return (
+    <ExternalLink href={event.url} spotlight className={CARD}>
+      {event.image && (
+        <ContainedImage
+          src={event.image}
+          alt={event.title}
+          className="aspect-[4/3] w-full bg-ink"
+        />
+      )}
+      <div className="card-surface flex grow flex-col p-5">
+        <CardMeta label={event.category} highlight="always" />
+        <h3 className="mt-3 text-2xl font-bold leading-tight">
+          <DecodeText>{event.title}</DecodeText>
+        </h3>
+        <div className="mt-auto pt-5 pr-8">
+          <EventInfo event={event} />
+        </div>
+        {event.url && <CardArrow />}
+      </div>
+    </ExternalLink>
+  );
+}
+
 export function EventListItem({ event }: { event: Evento }) {
   return (
     <li className="reveal border-t border-divider">
@@ -209,6 +247,94 @@ export function ProjectCard({ project, alt = false }: { project: Projeto; alt?: 
         {project.url && <CardArrow placement="below" />}
       </div>
     </ExternalLink>
+  );
+}
+
+export function FeaturedProjectCard({ project }: { project: Projeto }) {
+  return (
+    <ExternalLink
+      href={project.url}
+      spotlight
+      className="reveal project-card project-card-featured grid items-center gap-6 overflow-hidden p-5 md:grid-cols-[auto_1fr] md:gap-8"
+    >
+      {project.image ? (
+        <ContainedImage src={project.image} alt={project.title} className="aspect-square w-40" />
+      ) : (
+        <Cover src="" alt={project.title} className="aspect-square w-40" />
+      )}
+      <div className="flex h-full flex-col">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <CardMeta label="Projeto do mês" icon={Trophy} highlight="always" />
+          <CardMeta label={project.author} icon={UserRound} highlight="always" />
+        </div>
+        <h2 className="display mt-3 text-display-md">
+          <DecodeText>{project.title}</DecodeText>
+        </h2>
+        <p className="mt-2 max-w-xl text-sm text-paper/70">{project.description}</p>
+        {project.url && <CardArrow placement="below" />}
+      </div>
+    </ExternalLink>
+  );
+}
+
+export function AcademicPageCard({ pagina }: { pagina: PaginaAcademica }) {
+  return (
+    <Link
+      to="/vida-academica/$slug"
+      params={{ slug: pagina.slug }}
+      onPointerMove={followPointer}
+      className={`group card-spotlight ${CARD} card-surface p-5`}
+    >
+      <CardMeta label={pagina.category} highlight="always" />
+      <h3 className="mt-3 text-xl font-bold leading-tight">
+        <DecodeText>{pagina.title}</DecodeText>
+      </h3>
+      <p className="mt-3 text-sm text-paper/70">{pagina.description}</p>
+      <CardArrow placement="below" />
+    </Link>
+  );
+}
+
+export function MaterialCard({ recurso }: { recurso: Recurso }) {
+  return (
+    <ExternalLink href={recurso.url} spotlight className={`${CARD} min-h-60`}>
+      {recurso.image && (
+        <img
+          src={recurso.image}
+          alt=""
+          className="aspect-[16/8] w-full object-contain p-4"
+          loading="lazy"
+        />
+      )}
+      <div className="card-surface flex grow flex-col p-5">
+        <CardMeta label={recurso.type} icon={materialIcon(recurso.type)} highlight="always" />
+        <h3 className="mt-3 text-xl font-bold leading-tight">
+          <DecodeText>{recurso.title}</DecodeText>
+        </h3>
+        <p className="mt-3 text-sm text-paper/70">{recurso.description}</p>
+        <CardArrow placement="below" />
+      </div>
+    </ExternalLink>
+  );
+}
+
+export function ManualListItem({ manual }: { manual: Manual }) {
+  return (
+    <li className="reveal border-t border-divider">
+      <Link
+        to="/manuais/$slug"
+        params={{ slug: manual.slug }}
+        className="group flex items-start justify-between gap-4 py-4"
+      >
+        <span>
+          <span className="block text-lg font-semibold leading-snug transition-colors group-hover:text-neon">
+            <DecodeText>{manual.title}</DecodeText>
+          </span>
+          <span className="mt-1 block text-sm text-paper/70">{manual.description}</span>
+        </span>
+        <ArrowUpRight aria-hidden="true" className={`mt-0.5 ${LIST_ARROW}`} />
+      </Link>
+    </li>
   );
 }
 

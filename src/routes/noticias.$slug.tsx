@@ -34,7 +34,7 @@ function NoticiaPage() {
       body={noticia.body}
       extra={
         noticia.author ? (
-          <span className="font-mono text-xs text-paper/60">Publicado por: {noticia.author}</span>
+          <span className="text-xs text-paper/60">Publicado por: {noticia.author}</span>
         ) : undefined
       }
     />
