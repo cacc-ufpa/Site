@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Check, Maximize, Minus, Plus, X } from "lucide-react";
+import { ArrowRight, Check, Minus, Plus, X } from "lucide-react";
 import { toast } from "sonner";
 import { FilterChip, SectionHeader } from "@/components/site/Shell";
 import { WHITEBOARD_CLASS } from "@/components/site/board";
@@ -373,11 +373,6 @@ export function Mural() {
           {[
             { label: "Diminuir zoom", icon: Minus, onClick: () => zoomBy(1 / 1.4) },
             { label: "Aumentar zoom", icon: Plus, onClick: () => zoomBy(1.4) },
-            {
-              label: "Afastar ao máximo",
-              icon: Maximize,
-              onClick: () => setView(zoomedOutView(viewportSize(), BOARD)),
-            },
           ].map(({ label, icon: Icon, onClick }) => (
             <button
               key={label}
