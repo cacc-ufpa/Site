@@ -1,6 +1,6 @@
 # Mural
 
-A shared whiteboard on the home page (`/#mural`) where students leave a drawing or signature. Contributions are only added, never edited by others, and every one is moderated before it shows up.
+A shared whiteboard on the home page (`/#mural`) where students leave a drawing or signature. Contributions are never edited by others, every one is moderated before it shows up, and moderators can remove one later.
 
 ## Contribution flow
 
@@ -59,15 +59,20 @@ Moderators are the people with write access to the GitHub repository. None of th
    - if another approved contribution already took that area, moves it to the nearest free spot and says so in the run summary;
    - commits the two files to `main`, which triggers the deploy.
 3. **Reject**: do nothing, or ask someone with Netlify access to delete the submission. Nothing was ever public.
-4. **Remove later** (author's request, LGPD): delete the two files in a commit.
+4. **Remove** (an author's request under the LGPD, or something that slipped past moderation): in GitHub go to **Actions → Remover contribuição do mural → Run workflow** and paste the email code or the slug (the file name in `content/mural/` without `.md`). The workflow (`scripts/mural-remove.ts`):
+   - stops without changes if the reference matches no contribution or more than one;
+   - deletes the two files, runs the tests and commits to `main`, which triggers the deploy;
+   - then deletes the submission from Netlify Forms, which still holds the image, name and entry year. For a contribution approved before the submission ID was stored, the run summary asks to delete it in Netlify by hand.
 
-Approvals run one at a time (`concurrency` in the workflow), so two can't take the same spot.
+   The workflow has no field for a reason: its logs and commits are public.
+
+Approval and removal share one `concurrency` group, so they run one at a time: two approvals can't take the same spot, and no run has its push rejected by another.
 
 ### Setup
 
 - Netlify: form detection enabled. It finds the form declared in `public/__forms.html`; its fields must match `src/lib/mural-submission.ts`.
 - Netlify: one form submission email notification for the `mural` form per moderator. Addresses outside the Netlify team work for free once their owner confirms them.
-- GitHub repository secret `NETLIFY_AUTH_TOKEN`: a Netlify personal access token that can read the site's form submissions.
+- GitHub repository secret `NETLIFY_AUTH_TOKEN`: a Netlify personal access token that can read and delete the site's form submissions.
 - GitHub repository variable `NETLIFY_SITE_ID`: the site ID from Netlify (Site configuration → Site details).
 - Each moderator is a GitHub collaborator with write access.
 
@@ -85,4 +90,6 @@ CI (`.github/workflows/ci.yml`) runs the tests on every push, including one that
 - **Markers are matched by hue in OKLab.** Matching by full color distance turned muted purples black. CIELAB hue bends blues toward purple and left the CACC mascot halfway between the blue and purple markers. Background distance stays in CIELAB, where the level slider was tuned.
 - **Drawings and uploads are both PNG.** Storing strokes as vectors would add a second format with no gain on the board.
 - **Moderators work from email and GitHub, not the Netlify dashboard.** Netlify charges per team member and GitHub collaborators are free, so any number of moderators can approve. The submission code exists because the notification email may not show Netlify's submission ID.
+- **Removal deletes the files instead of hiding them.** A hidden contribution would keep the image public in the repository, which doesn't answer an LGPD request. The image still stays in git history; erasing it from there would mean rewriting `main`, which is left for a concrete request that needs it.
+- **Removal also deletes the Netlify submission, after the push.** Otherwise the author's data would outlive the removal. It runs last so that a Netlify failure never leaves the contribution on the site.
 - **Netlify Forms instead of a backend.** The site has no database or login; Netlify Forms gives private storage, spam filtering and email notices for free. Identity is self-declared (name and entry year), checked by moderation.

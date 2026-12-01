@@ -13,9 +13,9 @@ permissions:
   contents: write
 
 # One approval at a time: each one places its contribution against everything approved before it, so two runs at
-# once could both take the same free spot.
+# once could both take the same free spot. Removal shares the group, since it commits to the same folder.
 concurrency:
-  group: mural-approve
+  group: mural
   cancel-in-progress: false
 
 jobs:
