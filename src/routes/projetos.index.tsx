@@ -11,10 +11,14 @@ export const Route = createFileRoute("/projetos/")({
       { title: "Projetos — CACC" },
       {
         name: "description",
-        content: "Vitrine de projetos desenvolvidos por estudantes de Ciência da Computação.",
+        content:
+          "Vitrine de projetos desenvolvidos por estudantes de Ciência da Computação.",
       },
       { property: "og:title", content: "Projetos — CACC" },
-      { property: "og:description", content: "O que a comunidade de Computação está construindo." },
+      {
+        property: "og:description",
+        content: "O que a comunidade de Computação está construindo.",
+      },
     ],
   }),
   component: Projetos,

@@ -35,11 +35,15 @@ describe("DecodeText", () => {
     );
 
     expect(screen.getByRole("heading")).toHaveTextContent("Próximos eventos");
-    expect(screen.getByText("Próximos eventos")).not.toHaveAttribute("data-decode");
+    expect(screen.getByText("Próximos eventos")).not.toHaveAttribute(
+      "data-decode",
+    );
   });
 
   it("waits off screen, keeps the real text accessible while decoding, then settles on it", () => {
-    vi.useFakeTimers({ toFake: ["requestAnimationFrame", "cancelAnimationFrame", "performance"] });
+    vi.useFakeTimers({
+      toFake: ["requestAnimationFrame", "cancelAnimationFrame", "performance"],
+    });
     const setVisible = mockIntersectionObserver();
     const { container } = render(
       <h2>
@@ -48,11 +52,18 @@ describe("DecodeText", () => {
     );
 
     setVisible(false);
-    expect(container.querySelector("[data-decode]")).toHaveAttribute("data-decode", "waiting");
+    expect(container.querySelector("[data-decode]")).toHaveAttribute(
+      "data-decode",
+      "waiting",
+    );
 
     setVisible(true);
-    expect(screen.getByRole("heading", { name: "Feito por aqui" })).toBeInTheDocument();
-    expect(container.querySelectorAll(".decode-glyph")).toHaveLength("Feitoporaqui".length);
+    expect(
+      screen.getByRole("heading", { name: "Feito por aqui" }),
+    ).toBeInTheDocument();
+    expect(container.querySelectorAll(".decode-glyph")).toHaveLength(
+      "Feitoporaqui".length,
+    );
 
     act(() => vi.advanceTimersByTime(2000));
     expect(container.querySelector(".decode-glyph")).toBeNull();

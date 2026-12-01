@@ -88,6 +88,7 @@ Eventos e Projetos têm só a listagem: como em Oportunidades e no Acervo, os ca
 O instalador não substitui arquivos existentes sem necessidade. Ele **só modifica o `NAV` no Shell e insere componentes independentes na home**; todos os outros códigos existentes ficam intocados. Se a estrutura local divergir, a instalação é interrompida para revisão.
 
 <!-- CACC-MODELOS-INICIO -->
+
 ## Modelos de publicação para todas as áreas
 
 Agora existem modelos completos `modelo-completo.md.example` nas pastas de Eventos, Projetos, Lojinha, Manuais, Avisos, Acervo, Notícias, Oportunidades e Vida Acadêmica. Os conteúdos especiais de Gestão e configuração geral também têm modelos de referência. Esses arquivos **não aparecem no site** até serem copiados como `.md` e preenchidos.

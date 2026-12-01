@@ -17,7 +17,10 @@ export const Route = createFileRoute("/manuais/$slug")({
           { property: "og:title", content: loaderData.title },
           { property: "og:description", content: loaderData.description },
         ]
-      : [{ title: "Manual não encontrado — CACC" }, { name: "robots", content: "noindex" }],
+      : [
+          { title: "Manual não encontrado — CACC" },
+          { name: "robots", content: "noindex" },
+        ],
   }),
   component: ManualPage,
 });
@@ -48,7 +51,10 @@ function ManualPage() {
                   className="inline-flex items-center gap-1 text-sm hover:text-neon"
                 >
                   {r.label}
-                  <ArrowUpRight aria-hidden="true" className="size-4 shrink-0 text-neon" />
+                  <ArrowUpRight
+                    aria-hidden="true"
+                    className="size-4 shrink-0 text-neon"
+                  />
                 </a>
               </li>
             ))}

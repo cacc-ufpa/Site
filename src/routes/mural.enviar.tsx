@@ -27,7 +27,11 @@ function EnviarMural() {
   const waySwitch = (
     <div className="flex flex-wrap gap-2">
       {WAYS.map(({ value, label }) => (
-        <FilterChip key={value} active={way === value} onClick={() => setWay(value)}>
+        <FilterChip
+          key={value}
+          active={way === value}
+          onClick={() => setWay(value)}
+        >
           {label}
         </FilterChip>
       ))}

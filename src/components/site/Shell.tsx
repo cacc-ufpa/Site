@@ -1,6 +1,14 @@
 import { Link, useMatches } from "@tanstack/react-router";
 import { useEffect, useId, useState, type ReactNode } from "react";
-import { ArrowLeft, ArrowUpRight, CalendarDays, Menu, X, Code2, Tag } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  CalendarDays,
+  Menu,
+  X,
+  Code2,
+  Tag,
+} from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { DecodeText } from "@/components/site/DecodeText";
@@ -22,7 +30,9 @@ const NAV = [
 /** Scroll position past which the bar may slide away: below the page hero (marked `data-hero`), or one screen down on pages without one. */
 function hideBarAfter(): number {
   const hero = document.querySelector<HTMLElement>("[data-hero]");
-  return hero ? hero.getBoundingClientRect().bottom + window.scrollY : window.innerHeight;
+  return hero
+    ? hero.getBoundingClientRect().bottom + window.scrollY
+    : window.innerHeight;
 }
 
 /**
@@ -95,7 +105,10 @@ export function Header() {
           </button>
         </div>
         {open && (
-          <nav aria-label="Principal (celular)" className="border-t border-divider xl:hidden">
+          <nav
+            aria-label="Principal (celular)"
+            className="border-t border-divider xl:hidden"
+          >
             {NAV.map((i) => (
               <Link
                 key={i.to}
@@ -122,12 +135,19 @@ export function Footer() {
         <p className="display shrink-0 text-display-lg text-paper">CACC</p>
         <div>
           <p className="max-w-sm text-sm text-paper/70">
-            Portal do Centro Acadêmico de Ciência da Computação. Feito pela comunidade, para a
-            comunidade.
+            Portal do Centro Acadêmico de Ciência da Computação. Feito pela
+            comunidade, para a comunidade.
           </p>
-          <p className="mt-2 text-xs text-paper/50">Gestão Linus Torvalds {site.gestao_periodo}</p>
+          <p className="mt-2 text-xs text-paper/50">
+            Gestão Linus Torvalds {site.gestao_periodo}
+          </p>
         </div>
-        <a href="https://ufpa.br" target="_blank" rel="noreferrer" className="ml-auto shrink-0">
+        <a
+          href="https://ufpa.br"
+          target="_blank"
+          rel="noreferrer"
+          className="ml-auto shrink-0"
+        >
           <img
             src="/images/ufpa/brasao-ufpa-descritivo-branco.png"
             alt="Universidade Federal do Pará"
@@ -142,14 +162,24 @@ export function Footer() {
 }
 
 /* Typographic placeholder used when no image has been provided. Never fakes a real photo. */
-export function Placeholder({ label, className = "" }: { label: string; className?: string }) {
+export function Placeholder({
+  label,
+  className = "",
+}: {
+  label: string;
+  className?: string;
+}) {
   return (
     <div
       className={`placeholder-art grid-paper relative flex overflow-hidden border border-border bg-deep p-5 text-neon ${className}`}
       role="img"
       aria-label={`Sem imagem: ${label}`}
     >
-      <Code2 className="m-auto size-16 text-neon" strokeWidth={1} aria-hidden="true" />
+      <Code2
+        className="m-auto size-16 text-neon"
+        strokeWidth={1}
+        aria-hidden="true"
+      />
     </div>
   );
 }
@@ -164,7 +194,12 @@ export function Cover({
   className?: string;
 }) {
   return src ? (
-    <img src={src} alt={alt} className={`object-cover ${className}`} loading="lazy" />
+    <img
+      src={src}
+      alt={alt}
+      className={`object-cover ${className}`}
+      loading="lazy"
+    />
   ) : (
     <Placeholder label={alt} className={className} />
   );
@@ -179,7 +214,10 @@ const HIGHLIGHT_LABEL = "font-semibold normal-case text-neon";
 // Only the label is highlighted so the date stays gray; list rows light up the whole row on hover instead.
 const CARD_META_STYLE = {
   none: { row: "text-xs", label: "" },
-  hover: { row: "text-sm transition-colors group-hover:text-neon", label: HIGHLIGHT_LABEL },
+  hover: {
+    row: "text-sm transition-colors group-hover:text-neon",
+    label: HIGHLIGHT_LABEL,
+  },
   always: { row: "text-sm", label: HIGHLIGHT_LABEL },
 };
 
@@ -208,7 +246,10 @@ export function CardMeta({
         {label}
       </span>
       {date && (
-        <time dateTime={date} className="inline-flex shrink-0 items-center gap-1.5 tabular-nums">
+        <time
+          dateTime={date}
+          className="inline-flex shrink-0 items-center gap-1.5 tabular-nums"
+        >
           <CalendarDays aria-hidden="true" className="size-[1.15em] shrink-0" />
           {dateLabel && `${dateLabel} `}
           {dataPtBr(date)}
@@ -218,7 +259,11 @@ export function CardMeta({
   );
 }
 
-export function CardArrow({ placement = "corner" }: { placement?: "corner" | "below" }) {
+export function CardArrow({
+  placement = "corner",
+}: {
+  placement?: "corner" | "below";
+}) {
   const arrow = (
     <span
       aria-hidden="true"
@@ -234,7 +279,8 @@ export function CardArrow({ placement = "corner" }: { placement?: "corner" | "be
   );
 }
 
-type SectionPath = "/eventos" | "/projetos" | "/noticias" | "/oportunidades" | "/vida-academica";
+type SectionPath =
+  "/eventos" | "/projetos" | "/noticias" | "/oportunidades" | "/vida-academica";
 
 /** Display title over a rule, shared by page and section headings so both read as one system. */
 function TitleBar({
@@ -310,7 +356,9 @@ export function PageHead({
         <TitleBar as="h1" title={title}>
           {action}
         </TitleBar>
-        {children && <div className="mt-4 text-sm text-paper/70">{children}</div>}
+        {children && (
+          <div className="mt-4 text-sm text-paper/70">{children}</div>
+        )}
       </div>
     </section>
   );
@@ -371,9 +419,17 @@ export function FilterCheckbox({
 }
 
 /** Highlighted note: empty-state messages and short page notices share this one look. */
-export function Notice({ children, className = "" }: { children: ReactNode; className?: string }) {
+export function Notice({
+  children,
+  className = "",
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
   return (
-    <p className={`border-l-2 border-neon bg-card px-5 py-4 text-sm text-paper/70 ${className}`}>
+    <p
+      className={`border-l-2 border-neon bg-card px-5 py-4 text-sm text-paper/70 ${className}`}
+    >
       {children}
     </p>
   );

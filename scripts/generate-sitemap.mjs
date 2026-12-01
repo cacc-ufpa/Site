@@ -4,7 +4,10 @@ import path from "node:path";
 import { parse } from "yaml";
 
 // Confirme o domínio canônico; em outro domínio defina SITE_ORIGIN antes do build.
-const ORIGIN = (process.env.SITE_ORIGIN || "https://ufpacacc.com").replace(/\/+$/, "");
+const ORIGIN = (process.env.SITE_ORIGIN || "https://ufpacacc.com").replace(
+  /\/+$/,
+  "",
+);
 const fixed = [
   "/",
   "/eventos",
@@ -41,7 +44,8 @@ for (const [folder, prefix, isNew] of collections) {
     urls.add(`${prefix}/${encodeURIComponent(file.slice(0, -3))}`);
   }
 }
-const escapeXml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const escapeXml = (s) =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[
   ...urls,
 ]

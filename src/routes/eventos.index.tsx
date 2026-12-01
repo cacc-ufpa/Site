@@ -2,7 +2,12 @@ import { createFileRoute } from "@tanstack/react-router";
 import { CalendarDays } from "lucide-react";
 import { DecodeText } from "@/components/site/DecodeText";
 import { Notice, PageHead } from "@/components/site/Shell";
-import { EventCard, ExternalLink, FeaturedEvent, ListRowContent } from "@/components/site/Cards";
+import {
+  EventCard,
+  ExternalLink,
+  FeaturedEvent,
+  ListRowContent,
+} from "@/components/site/Cards";
 import { eventosPassados, proximosEventos } from "@/lib/content";
 import { dataPtBr } from "@/lib/portal-content";
 
@@ -16,7 +21,10 @@ export const Route = createFileRoute("/eventos/")({
           "Agenda de eventos, palestras e oficinas do CACC, e o arquivo de eventos passados.",
       },
       { property: "og:title", content: "Eventos — CACC" },
-      { property: "og:description", content: "Agenda visual de eventos da Computação." },
+      {
+        property: "og:description",
+        content: "Agenda visual de eventos da Computação.",
+      },
     ],
   }),
   component: Eventos,

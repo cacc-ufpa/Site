@@ -1,11 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
 import { ArrowUpRight } from "lucide-react";
 import { DecodeText } from "@/components/site/DecodeText";
 import { CardArrow, CardMeta, Cover, PageHead } from "@/components/site/Shell";
 import { Button } from "@/components/ui/button";
-import { produtoAVenda, produtos, whatsappLink, type Produto } from "@/lib/content";
+import {
+  produtoAVenda,
+  produtos,
+  whatsappLink,
+  type Produto,
+} from "@/lib/content";
 import { followPointer } from "@/components/site/spotlight";
 
 export const Route = createFileRoute("/lojinha")({
@@ -14,10 +24,14 @@ export const Route = createFileRoute("/lojinha")({
       { title: "Lojinha — CACC" },
       {
         name: "description",
-        content: "Camisetas, adesivos e produtos do CACC. Pedidos via WhatsApp.",
+        content:
+          "Camisetas, adesivos e produtos do CACC. Pedidos via WhatsApp.",
       },
       { property: "og:title", content: "Lojinha — CACC" },
-      { property: "og:description", content: "Produtos do Centro Acadêmico de Computação." },
+      {
+        property: "og:description",
+        content: "Produtos do Centro Acadêmico de Computação.",
+      },
     ],
   }),
   component: Lojinha,
@@ -33,9 +47,15 @@ function Lojinha() {
           const aVenda = produtoAVenda(p);
           const content = (
             <>
-              <Cover src={p.images[0] ?? ""} alt={p.title} className="aspect-square w-full" />
+              <Cover
+                src={p.images[0] ?? ""}
+                alt={p.title}
+                className="aspect-square w-full"
+              />
               <div className="card-surface flex grow flex-col p-5">
-                {p.availability && <CardMeta label={p.availability} highlight="always" />}
+                {p.availability && (
+                  <CardMeta label={p.availability} highlight="always" />
+                )}
                 <h2 className="mt-3 text-2xl font-bold leading-tight first:mt-0">
                   <DecodeText>{p.title}</DecodeText>
                 </h2>
@@ -44,7 +64,8 @@ function Lojinha() {
               </div>
             </>
           );
-          const className = "reveal card-spotlight flex flex-col overflow-hidden text-left";
+          const className =
+            "reveal card-spotlight flex flex-col overflow-hidden text-left";
           return aVenda ? (
             <button
               key={p.slug}
@@ -56,7 +77,11 @@ function Lojinha() {
               {content}
             </button>
           ) : (
-            <div key={p.slug} onPointerMove={followPointer} className={className}>
+            <div
+              key={p.slug}
+              onPointerMove={followPointer}
+              className={className}
+            >
               {content}
             </div>
           );
@@ -77,12 +102,18 @@ function Lojinha() {
                     />
                   ))
                 ) : (
-                  <Cover src="" alt={sel.title} className="aspect-square w-full" />
+                  <Cover
+                    src=""
+                    alt={sel.title}
+                    className="aspect-square w-full"
+                  />
                 )}
               </div>
               <div>
                 {sel.availability && <CardMeta label={sel.availability} />}
-                <DialogTitle className="display mt-3 text-display-md">{sel.title}</DialogTitle>
+                <DialogTitle className="display mt-3 text-display-md">
+                  {sel.title}
+                </DialogTitle>
                 <p className="mt-2 text-lg">{sel.price}</p>
                 <DialogDescription asChild>
                   <div
@@ -95,7 +126,10 @@ function Lojinha() {
                     <p className="text-xs uppercase text-violet">Tamanhos</p>
                     <div className="mt-2 flex gap-1">
                       {sel.sizes.map((s) => (
-                        <span key={s} className="border border-paper/30 px-3 py-1 text-sm">
+                        <span
+                          key={s}
+                          className="border border-paper/30 px-3 py-1 text-sm"
+                        >
                           {s}
                         </span>
                       ))}

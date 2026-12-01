@@ -24,7 +24,9 @@ describe("clockTime", () => {
 
 describe("httpUrl", () => {
   it("keeps absolute http(s) links", () => {
-    expect(httpUrl(" https://github.com/cacc ")).toBe("https://github.com/cacc");
+    expect(httpUrl(" https://github.com/cacc ")).toBe(
+      "https://github.com/cacc",
+    );
     expect(httpUrl("http://ufpa.br/")).toBe("http://ufpa.br/");
   });
 

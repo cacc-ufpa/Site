@@ -14,7 +14,10 @@ export const Route = createFileRoute("/vida-academica/$slug")({
           { title: `${loaderData.title} — Vida Acadêmica CACC` },
           { name: "description", content: loaderData.description },
         ]
-      : [{ title: "Página não encontrada — CACC" }, { name: "robots", content: "noindex" }],
+      : [
+          { title: "Página não encontrada — CACC" },
+          { name: "robots", content: "noindex" },
+        ],
   }),
   component: PaginaAcademica,
 });

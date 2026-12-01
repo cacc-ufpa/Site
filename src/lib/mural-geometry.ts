@@ -35,7 +35,8 @@ const LARGEST = {
   height: Math.sqrt(MAX_CONTRIBUTION_AREA),
 };
 
-const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
+const clamp = (v: number, min: number, max: number) =>
+  Math.min(max, Math.max(min, v));
 
 export function overlaps(a: Rect, b: Rect, gap = 0): boolean {
   return (
@@ -46,32 +47,52 @@ export function overlaps(a: Rect, b: Rect, gap = 0): boolean {
   );
 }
 
-export function canPlace(rect: Rect, placed: readonly Rect[], board: Size): boolean {
+export function canPlace(
+  rect: Rect,
+  placed: readonly Rect[],
+  board: Size,
+): boolean {
   const insideBoard =
     rect.x >= 0 &&
     rect.y >= 0 &&
     rect.x + rect.width <= board.width &&
     rect.y + rect.height <= board.height;
-  return insideBoard && !placed.some((other) => overlaps(rect, other, CONTRIBUTION_GAP));
+  return (
+    insideBoard &&
+    !placed.some((other) => overlaps(rect, other, CONTRIBUTION_GAP))
+  );
 }
 
 /** Width range for a contribution of this aspect ratio: the minimum side up to the area limit. */
 function widthLimits(aspect: number): { min: number; max: number } {
   const max = Math.sqrt(MAX_CONTRIBUTION_AREA * aspect);
   return {
-    min: Math.min(max, Math.max(MIN_CONTRIBUTION_SIDE, MIN_CONTRIBUTION_SIDE * aspect)),
+    min: Math.min(
+      max,
+      Math.max(MIN_CONTRIBUTION_SIDE, MIN_CONTRIBUTION_SIDE * aspect),
+    ),
     max,
   };
 }
 
 /** Size on the board for an image of the given pixel size: scaled down to the area limit, never up, so it stays sharp. */
 export function contributionSize(width: number, height: number): Size {
-  const scale = Math.min(1, Math.sqrt(MAX_CONTRIBUTION_AREA / (width * height)));
-  return { width: Math.round(width * scale), height: Math.round(height * scale) };
+  const scale = Math.min(
+    1,
+    Math.sqrt(MAX_CONTRIBUTION_AREA / (width * height)),
+  );
+  return {
+    width: Math.round(width * scale),
+    height: Math.round(height * scale),
+  };
 }
 
 /** Every free position, on a grid, for a contribution of this size. */
-export function freeSpots(size: Size, placed: readonly Rect[], board: Size): Rect[] {
+export function freeSpots(
+  size: Size,
+  placed: readonly Rect[],
+  board: Size,
+): Rect[] {
   const spots: Rect[] = [];
   for (let y = 0; y + size.height <= board.height; y += SPOT_STEP) {
     for (let x = 0; x + size.width <= board.width; x += SPOT_STEP) {
@@ -83,7 +104,8 @@ export function freeSpots(size: Size, placed: readonly Rect[], board: Size): Rec
 }
 
 export function nearestSpot(spots: readonly Rect[], to: Point): Rect | null {
-  const distance = (r: Rect) => Math.hypot(r.x + r.width / 2 - to.x, r.y + r.height / 2 - to.y);
+  const distance = (r: Rect) =>
+    Math.hypot(r.x + r.width / 2 - to.x, r.y + r.height / 2 - to.y);
   return spots.reduce<Rect | null>(
     (best, r) => (!best || distance(r) < distance(best) ? r : best),
     null,
@@ -96,14 +118,24 @@ export function nearestSpot(spots: readonly Rect[], to: Point): Rect | null {
  */
 export function boardFor(placed: readonly Rect[]): Size {
   const rightmost = Math.max(0, ...placed.map((r) => r.x + r.width));
-  let width = Math.max(MIN_BOARD_WIDTH, Math.ceil(rightmost / BOARD_GROWTH) * BOARD_GROWTH);
-  while (freeSpots(LARGEST, placed, { width, height: BOARD_HEIGHT }).length === 0)
+  let width = Math.max(
+    MIN_BOARD_WIDTH,
+    Math.ceil(rightmost / BOARD_GROWTH) * BOARD_GROWTH,
+  );
+  while (
+    freeSpots(LARGEST, placed, { width, height: BOARD_HEIGHT }).length === 0
+  )
     width += BOARD_GROWTH;
   return { width, height: BOARD_HEIGHT };
 }
 
 /** Moves a rectangle by (dx, dy) board units without letting it leave the board. */
-export function moveWithin(rect: Rect, dx: number, dy: number, board: Size): Rect {
+export function moveWithin(
+  rect: Rect,
+  dx: number,
+  dy: number,
+  board: Size,
+): Rect {
   return {
     ...rect,
     x: Math.round(clamp(rect.x + dx, 0, board.width - rect.width)),
@@ -117,7 +149,12 @@ export type Corner = "nw" | "ne" | "sw" | "se";
  * Resizes by dragging `corner` to `point`, keeping the aspect ratio and the opposite corner fixed, like a
  * proportional transform in an image editor. The size stays within the contribution limits and on the board.
  */
-export function resizeFromCorner(rect: Rect, corner: Corner, point: Point, board: Size): Rect {
+export function resizeFromCorner(
+  rect: Rect,
+  corner: Corner,
+  point: Point,
+  board: Size,
+): Rect {
   const west = corner.includes("w");
   const north = corner.includes("n");
   const anchor = {
@@ -125,7 +162,10 @@ export function resizeFromCorner(rect: Rect, corner: Corner, point: Point, board
     y: north ? rect.y + rect.height : rect.y,
   };
   const aspect = rect.width / rect.height;
-  const wanted = Math.max(Math.abs(point.x - anchor.x), Math.abs(point.y - anchor.y) * aspect);
+  const wanted = Math.max(
+    Math.abs(point.x - anchor.x),
+    Math.abs(point.y - anchor.y) * aspect,
+  );
   const limits = widthLimits(aspect);
   const roomX = west ? anchor.x : board.width - anchor.x;
   const roomY = north ? anchor.y : board.height - anchor.y;
@@ -155,7 +195,11 @@ export function placeApproved(
   // Rounded down, so rounding never pushes the area past the limit.
   const width = Math.floor(clamp(requested.width, limits.min, limits.max));
   const size = { width, height: Math.floor(width / aspect) };
-  const rect = { x: Math.round(requested.x), y: Math.round(requested.y), ...size };
+  const rect = {
+    x: Math.round(requested.x),
+    y: Math.round(requested.y),
+    ...size,
+  };
   let board = boardFor(placed);
   if (canPlace(rect, placed, board)) return { rect, moved: false };
   let spots = freeSpots(size, placed, board);
@@ -193,7 +237,11 @@ export function clampView(view: View, viewport: Size, board: Size): View {
 }
 
 /** Zoomed out as far as allowed, centered on `focus` (a board point), or at the board's start without one. */
-export function zoomedOutView(viewport: Size, board: Size, focus?: Point): View {
+export function zoomedOutView(
+  viewport: Size,
+  board: Size,
+  focus?: Point,
+): View {
   const scale = minScale(viewport, board);
   const x = focus ? viewport.width / 2 - focus.x * scale : 0;
   const y = focus ? viewport.height / 2 - focus.y * scale : 0;
@@ -201,7 +249,13 @@ export function zoomedOutView(viewport: Size, board: Size, focus?: Point): View 
 }
 
 /** Zooms by `factor` keeping the board point under `at` (viewport pixels) still, within the limits. */
-export function zoomAt(view: View, factor: number, at: Point, viewport: Size, board: Size): View {
+export function zoomAt(
+  view: View,
+  factor: number,
+  at: Point,
+  viewport: Size,
+  board: Size,
+): View {
   const min = minScale(viewport, board);
   const scale = clamp(view.scale * factor, min, min * MAX_ZOOM);
   const k = scale / view.scale;

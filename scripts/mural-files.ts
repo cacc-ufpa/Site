@@ -11,7 +11,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const CONTENT_DIR = path.join(ROOT, "content/mural");
 export const IMAGE_DIR = path.join(ROOT, "public/images/mural");
 
-export const contentPath = (slug: string) => path.join(CONTENT_DIR, `${slug}.md`);
+export const contentPath = (slug: string) =>
+  path.join(CONTENT_DIR, `${slug}.md`);
 export const imagePath = (slug: string) => path.join(IMAGE_DIR, `${slug}.png`);
 
 export interface ApprovedFile {
@@ -25,14 +26,18 @@ export async function readApproved(): Promise<ApprovedFile[]> {
   return Promise.all(
     files.map(async (file) => {
       const src = await readFile(path.join(CONTENT_DIR, file), "utf8");
-      const data = parseYaml(src.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? "") ?? {};
+      const data =
+        parseYaml(src.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? "") ?? {};
       return { slug: file.replace(/\.md$/, ""), data };
     }),
   );
 }
 
 /** Prints the summary and hands it, plus the step outputs, to the workflow. */
-export async function report(summary: string, outputs: Record<string, string>): Promise<void> {
+export async function report(
+  summary: string,
+  outputs: Record<string, string>,
+): Promise<void> {
   console.log(summary);
   if (process.env["GITHUB_STEP_SUMMARY"])
     await appendFile(process.env["GITHUB_STEP_SUMMARY"], `${summary}\n`);
@@ -46,8 +51,15 @@ export async function report(summary: string, outputs: Record<string, string>): 
 }
 
 /** Runs `main` when the file is executed directly (not imported), failing the workflow step with a readable message. */
-export function runAsScript(moduleUrl: string, main: () => Promise<void>): void {
-  if (!process.argv[1] || path.resolve(process.argv[1]) !== fileURLToPath(moduleUrl)) return;
+export function runAsScript(
+  moduleUrl: string,
+  main: () => Promise<void>,
+): void {
+  if (
+    !process.argv[1] ||
+    path.resolve(process.argv[1]) !== fileURLToPath(moduleUrl)
+  )
+    return;
   main().catch((error: unknown) => {
     console.error(error instanceof Error ? error.message : error);
     process.exit(1);

@@ -11,10 +11,14 @@ export const Route = createFileRoute("/gestao")({
       { title: "Gestão — CACC" },
       {
         name: "description",
-        content: "Conheça a gestão atual do Centro Acadêmico de Ciência da Computação.",
+        content:
+          "Conheça a gestão atual do Centro Acadêmico de Ciência da Computação.",
       },
       { property: "og:title", content: "Gestão — CACC" },
-      { property: "og:description", content: "Integrantes e coordenações do CACC." },
+      {
+        property: "og:description",
+        content: "Integrantes e coordenações do CACC.",
+      },
     ],
   }),
   component: Gestao,
@@ -29,8 +33,8 @@ function Gestao() {
       {gestao.demo && (
         <div className="mx-auto mt-(--section-y) max-w-7xl px-4 md:px-8">
           <p className="bg-neon px-4 py-3 text-center text-sm text-ink">
-            A gestão do CACC está passando por mudanças. Em breve as informações sobre a nova gestão
-            serão atualizadas.
+            A gestão do CACC está passando por mudanças. Em breve as informações
+            sobre a nova gestão serão atualizadas.
           </p>
         </div>
       )}

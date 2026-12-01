@@ -1,6 +1,10 @@
 import { Notice, SectionHeader } from "@/components/site/Shell";
 import { NewsCard, OpportunityCard } from "@/components/site/Cards";
-import { noticias, oportunidades, oportunidadeAberta } from "@/lib/portal-content";
+import {
+  noticias,
+  oportunidades,
+  oportunidadeAberta,
+} from "@/lib/portal-content";
 
 /** Seções adicionais, independentes da lógica dos eventos e projetos da home. */
 export function PortalHomeNews() {
@@ -17,7 +21,8 @@ export function PortalHomeNews() {
           </div>
         ) : (
           <Notice>
-            As notícias serão publicadas aqui assim que a primeira matéria for cadastrada.
+            As notícias serão publicadas aqui assim que a primeira matéria for
+            cadastrada.
           </Notice>
         )}
       </div>
@@ -27,7 +32,9 @@ export function PortalHomeNews() {
 
 export function PortalHomeOpportunities() {
   const abertas = oportunidades.filter((item) => oportunidadeAberta(item));
-  const destaques = abertas.length ? abertas.slice(0, 3) : oportunidades.slice(0, 3);
+  const destaques = abertas.length
+    ? abertas.slice(0, 3)
+    : oportunidades.slice(0, 3);
   return (
     <section className="bg-ink">
       <div className="mx-auto max-w-7xl px-4 py-(--section-y) md:px-8">
@@ -40,7 +47,8 @@ export function PortalHomeOpportunities() {
           </div>
         ) : (
           <Notice>
-            Nenhuma oportunidade com inscrições confirmadas no momento. Confira o mural completo.
+            Nenhuma oportunidade com inscrições confirmadas no momento. Confira
+            o mural completo.
           </Notice>
         )}
       </div>

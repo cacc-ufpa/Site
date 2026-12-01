@@ -14,8 +14,8 @@ status: "past"
 Venha prestigiar a Defesa de Dissertação de Mestrado de **Lindalvo Gonzaga de Alcantara Neto**!
 
 - Orientador: Antônio Jorge Gomes Abelem
-- Banca Examinadora: 
-    - André Figueira Riker
-    - Augusto José Venancio Neto
+- Banca Examinadora:
+  - André Figueira Riker
+  - Augusto José Venancio Neto
 
 Participe desse momento importante para a pesquisa e a trajetória acadêmica do nosso discente! Venha prestigiar e apoiar mais essa conquista!

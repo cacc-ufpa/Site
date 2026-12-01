@@ -6,4 +6,3 @@ description: "Plataforma de treinamento prático em cibersegurança, com laborat
 url: "https://www.hackthebox.com/hacker"
 image: "https://www.cyberseceurope.com/wp-content/uploads/2026/03/HTB-Logo-1.png"
 ---
-

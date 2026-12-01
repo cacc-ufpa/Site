@@ -2,7 +2,11 @@
  * Conteúdos novos do portal acadêmico, separados do carregador original.
  * O código e os documentos anteriores do CACC permanecem inalterados.
  */
-import type { ContentFile, Frontmatter, Heading } from "../../plugins/markdown-content";
+import type {
+  ContentFile,
+  Frontmatter,
+  Heading,
+} from "../../plugins/markdown-content";
 import { httpUrl } from "@/lib/content";
 
 const rawNoticias = import.meta.glob("/content/noticias/*.md", {
@@ -21,15 +25,22 @@ const rawVidaAcademica = import.meta.glob("/content/vida-academica/*.md", {
   eager: true,
 }) as Record<string, ContentFile>;
 
-const str = (value: unknown): string => (value == null ? "" : String(value).trim());
+const str = (value: unknown): string =>
+  value == null ? "" : String(value).trim();
 const strings = (value: unknown): string[] =>
-  Array.isArray(value) ? value.map(str).filter(Boolean) : str(value) ? [str(value)] : [];
+  Array.isArray(value)
+    ? value.map(str).filter(Boolean)
+    : str(value)
+      ? [str(value)]
+      : [];
 
 // Normalizes hand-typed dates such as "2027-11-1" so they sort and compare as ISO strings.
 export const isoDate = (value: unknown): string => {
   const date = str(value);
   const [, year, month, day] = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(date) ?? [];
-  return year && month && day ? `${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}` : date;
+  return year && month && day
+    ? `${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}`
+    : date;
 };
 
 function load<T>(
@@ -38,7 +49,8 @@ function load<T>(
 ): T[] {
   return Object.entries(files).flatMap(([filename, file]) => {
     const { data } = file;
-    if (!data.title || data.published === false || data.draft === true) return [];
+    if (!data.title || data.published === false || data.draft === true)
+      return [];
     const slug = filename.split("/").pop()!.replace(/\.md$/, "");
     return [parse(data, file, slug)];
   });
@@ -80,32 +92,43 @@ export type PaginaAcademica = {
   headings: Heading[];
 };
 
-export const noticias: Noticia[] = load(rawNoticias, (d, { html, headings }, slug) => ({
-  slug,
-  html,
-  headings,
-  title: str(d.title),
-  description: str(d.description),
-  date: isoDate(d.date),
-  updated: isoDate(d.updated),
-  category: str(d.category) || "Notícias",
-  author: str(d.author),
-  image: str(d.image),
-  source_url: httpUrl(d.source_url),
-})).sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
+export const noticias: Noticia[] = load(
+  rawNoticias,
+  (d, { html, headings }, slug) => ({
+    slug,
+    html,
+    headings,
+    title: str(d.title),
+    description: str(d.description),
+    date: isoDate(d.date),
+    updated: isoDate(d.updated),
+    category: str(d.category) || "Notícias",
+    author: str(d.author),
+    image: str(d.image),
+    source_url: httpUrl(d.source_url),
+  }),
+).sort(
+  (a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title),
+);
 
-export const oportunidades: Oportunidade[] = load(rawOportunidades, (d, _b, slug) => ({
-  slug,
-  title: str(d.title),
-  description: str(d.description),
-  category: str(d.category) || "Outras",
-  organization: str(d.organization),
-  date: isoDate(d.date),
-  deadline: isoDate(d.deadline),
-  status: str(d.status).toLowerCase(),
-  url: httpUrl(d.url),
-  tags: strings(d.tags),
-})).sort((a, b) => a.deadline.localeCompare(b.deadline) || b.date.localeCompare(a.date));
+export const oportunidades: Oportunidade[] = load(
+  rawOportunidades,
+  (d, _b, slug) => ({
+    slug,
+    title: str(d.title),
+    description: str(d.description),
+    category: str(d.category) || "Outras",
+    organization: str(d.organization),
+    date: isoDate(d.date),
+    deadline: isoDate(d.deadline),
+    status: str(d.status).toLowerCase(),
+    url: httpUrl(d.url),
+    tags: strings(d.tags),
+  }),
+).sort(
+  (a, b) =>
+    a.deadline.localeCompare(b.deadline) || b.date.localeCompare(a.date),
+);
 
 export const paginasAcademicas: PaginaAcademica[] = load(
   rawVidaAcademica,
@@ -127,7 +150,9 @@ export const paginasAcademicas: PaginaAcademica[] = load(
  */
 export function oportunidadeAberta(
   o: Oportunidade,
-  hoje = new Intl.DateTimeFormat("sv-SE", { timeZone: "America/Belem" }).format(new Date()),
+  hoje = new Intl.DateTimeFormat("sv-SE", { timeZone: "America/Belem" }).format(
+    new Date(),
+  ),
 ): boolean {
   if (["encerrada", "cancelada", "fechada"].includes(o.status)) return false;
   if (o.deadline) return o.deadline >= hoje;
@@ -138,7 +163,8 @@ export function statusOportunidade(o: Oportunidade): string {
   if (o.status === "consulta") return "Consultar fonte oficial";
   if (o.status === "cancelada") return "Cancelada";
   if (o.status === "encerrada" || o.status === "fechada") return "Encerrada";
-  if (o.deadline) return oportunidadeAberta(o) ? "Inscrições abertas" : "Prazo encerrado";
+  if (o.deadline)
+    return oportunidadeAberta(o) ? "Inscrições abertas" : "Prazo encerrado";
   if (o.status === "aberta") return "Inscrições abertas";
   if (o.status === "sem_prazo") return "Sem prazo definido";
   return "Situação a confirmar";

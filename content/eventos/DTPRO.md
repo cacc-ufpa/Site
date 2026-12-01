@@ -14,9 +14,9 @@ status: "upcoming"
 Venha prestigiar a Defesa de Qualificação de Mestrado de **Carlos Augusto Rolim da Motta**!
 
 - Orientador: Marcos Cesar da Rocha Seruffo
-- Banca Examinadora: 
-    - Reginaldo C. dos Santos Filho
-    - Diego Nunes Brandão
-    - Gabriel Brito Costa
+- Banca Examinadora:
+  - Reginaldo C. dos Santos Filho
+  - Diego Nunes Brandão
+  - Gabriel Brito Costa
 
 Uma pesquisa voltada ao desenvolvimento de soluções tecnológicas acessíveis e sustentáveis para o monitoramento microclimático. Participe e apoie o trabalho do nosso discente!

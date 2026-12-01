@@ -42,7 +42,9 @@ export function PortalArticle({
           <DecodeText>{title}</DecodeText>
         </h1>
         {description && (
-          <p className="mt-5 max-w-3xl text-lg leading-snug text-paper/85">{description}</p>
+          <p className="mt-5 max-w-3xl text-lg leading-snug text-paper/85">
+            {description}
+          </p>
         )}
         {extra && <div className="mt-5">{extra}</div>}
         {sourceUrl && (
@@ -63,7 +65,10 @@ export function PortalArticle({
               <Contents headings={headings} />
             </details>
           )}
-          <div className="prose-cacc min-w-0" dangerouslySetInnerHTML={{ __html: html }} />
+          <div
+            className="prose-cacc min-w-0"
+            dangerouslySetInnerHTML={{ __html: html }}
+          />
           {children}
         </div>
         {headings.length > 2 && (

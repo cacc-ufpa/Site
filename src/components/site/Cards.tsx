@@ -13,7 +13,12 @@ import type { ReactNode } from "react";
 import { DecodeText } from "@/components/site/DecodeText";
 import { materialIcon } from "@/components/site/material-icon";
 import { followPointer } from "@/components/site/spotlight";
-import { CardArrow, CardMeta, ContainedImage, Cover } from "@/components/site/Shell";
+import {
+  CardArrow,
+  CardMeta,
+  ContainedImage,
+  Cover,
+} from "@/components/site/Shell";
 import type { Evento, Manual, Projeto, Recurso } from "@/lib/content";
 import {
   dataPtBr,
@@ -23,7 +28,8 @@ import {
 } from "@/lib/portal-content";
 
 const CARD = "reveal flex flex-col overflow-hidden";
-const LIST_ARROW = "size-5 shrink-0 text-paper transition-colors group-hover:text-neon";
+const LIST_ARROW =
+  "size-5 shrink-0 text-paper transition-colors group-hover:text-neon";
 
 /**
  * Opens `href` in a new tab. Without `href` it renders a plain block: the card keeps the shared spotlight hover,
@@ -44,7 +50,10 @@ export function ExternalLink({
   const spotlightClass = spotlight ? "card-spotlight" : "";
   if (!href) {
     return (
-      <div onPointerMove={onPointerMove} className={`${spotlightClass} ${className}`}>
+      <div
+        onPointerMove={onPointerMove}
+        className={`${spotlightClass} ${className}`}
+      >
         {children}
       </div>
     );
@@ -67,7 +76,9 @@ function eventSummary(body: string): string {
   const paragraph = body
     .split(/\r?\n\s*\r?\n/)
     .map((part) => part.trim())
-    .find((part) => part && !/^(?:#{1,6}\s|>|[-*+]\s|\d+\.\s|```|!\[|<)/.test(part));
+    .find(
+      (part) => part && !/^(?:#{1,6}\s|>|[-*+]\s|\d+\.\s|```|!\[|<)/.test(part),
+    );
 
   return (paragraph ?? "")
     .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
@@ -114,7 +125,13 @@ export function EventInfo({
   );
 }
 
-export function FeaturedEvent({ event, className = "" }: { event: Evento; className?: string }) {
+export function FeaturedEvent({
+  event,
+  className = "",
+}: {
+  event: Evento;
+  className?: string;
+}) {
   return (
     <ExternalLink
       href={event.url}
@@ -128,7 +145,11 @@ export function FeaturedEvent({ event, className = "" }: { event: Evento; classN
           className="aspect-square min-h-[260px] w-full bg-card md:aspect-auto md:h-full md:min-h-[345px] lg:min-h-0"
         />
       ) : (
-        <Cover src="" alt={event.title} className="aspect-square w-full md:aspect-auto md:h-full" />
+        <Cover
+          src=""
+          alt={event.title}
+          className="aspect-square w-full md:aspect-auto md:h-full"
+        />
       )}
       <div className="card-surface relative flex min-w-0 flex-col p-5 text-paper md:min-h-[345px] lg:min-h-0 lg:p-6">
         <CardMeta label={event.category} highlight="always" />
@@ -136,7 +157,8 @@ export function FeaturedEvent({ event, className = "" }: { event: Evento; classN
           <DecodeText>{event.title}</DecodeText>
         </h3>
         <p className="mt-3 line-clamp-3 max-w-[40ch] pr-7 text-sm text-paper/70">
-          {eventSummary(event.body) || "Confira as informações completas deste evento."}
+          {eventSummary(event.body) ||
+            "Confira as informações completas deste evento."}
         </p>
         <div className="mt-5 pr-7">
           <EventInfo event={event} />
@@ -180,7 +202,12 @@ export function EventListItem({ event }: { event: Evento }) {
           <span className="text-lg font-semibold leading-snug transition-colors group-hover:text-neon">
             <DecodeText>{event.title}</DecodeText>
           </span>
-          {event.url && <ArrowUpRight aria-hidden="true" className={`mt-0.5 ${LIST_ARROW}`} />}
+          {event.url && (
+            <ArrowUpRight
+              aria-hidden="true"
+              className={`mt-0.5 ${LIST_ARROW}`}
+            />
+          )}
         </div>
       </ExternalLink>
     </li>
@@ -204,7 +231,11 @@ export function NewsCard({ noticia }: { noticia: Noticia }) {
         />
       )}
       <div className="card-surface flex grow flex-col p-5">
-        <CardMeta label={noticia.category} date={noticia.date} highlight="always" />
+        <CardMeta
+          label={noticia.category}
+          date={noticia.date}
+          highlight="always"
+        />
         <h3 className="mt-3 text-2xl font-bold leading-tight">
           <DecodeText>{noticia.title}</DecodeText>
         </h3>
@@ -217,18 +248,35 @@ export function NewsCard({ noticia }: { noticia: Noticia }) {
 
 export function OpportunityCard({ item }: { item: Oportunidade }) {
   return (
-    <ExternalLink href={item.url} spotlight className={`${CARD} card-surface p-5`}>
-      <CardMeta label={item.category} date={item.deadline} dateLabel="Prazo" highlight="always" />
+    <ExternalLink
+      href={item.url}
+      spotlight
+      className={`${CARD} card-surface p-5`}
+    >
+      <CardMeta
+        label={item.category}
+        date={item.deadline}
+        dateLabel="Prazo"
+        highlight="always"
+      />
       <h3 className="mt-3 text-2xl font-bold leading-tight">
         <DecodeText>{item.title}</DecodeText>
       </h3>
-      <p className="mt-3 text-sm text-paper/70">{item.description || item.organization}</p>
+      <p className="mt-3 text-sm text-paper/70">
+        {item.description || item.organization}
+      </p>
       {item.url && <CardArrow placement="below" />}
     </ExternalLink>
   );
 }
 
-export function ProjectCard({ project, alt = false }: { project: Projeto; alt?: boolean }) {
+export function ProjectCard({
+  project,
+  alt = false,
+}: {
+  project: Projeto;
+  alt?: boolean;
+}) {
   return (
     <ExternalLink
       href={project.url}
@@ -236,7 +284,11 @@ export function ProjectCard({ project, alt = false }: { project: Projeto; alt?: 
       className={`reveal project-card flex min-h-60 flex-col overflow-hidden ${alt ? "project-card-alt" : ""}`}
     >
       {project.image && (
-        <ContainedImage src={project.image} alt={project.title} className="aspect-[16/8] w-full" />
+        <ContainedImage
+          src={project.image}
+          alt={project.title}
+          className="aspect-[16/8] w-full"
+        />
       )}
       <div className="flex grow flex-col p-5">
         <CardMeta label={project.author} icon={UserRound} highlight="always" />
@@ -258,19 +310,29 @@ export function FeaturedProjectCard({ project }: { project: Projeto }) {
       className="reveal project-card project-card-featured grid items-center gap-6 overflow-hidden p-5 md:grid-cols-[auto_1fr] md:gap-8"
     >
       {project.image ? (
-        <ContainedImage src={project.image} alt={project.title} className="aspect-square w-40" />
+        <ContainedImage
+          src={project.image}
+          alt={project.title}
+          className="aspect-square w-40"
+        />
       ) : (
         <Cover src="" alt={project.title} className="aspect-square w-40" />
       )}
       <div className="flex h-full flex-col">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
           <CardMeta label="Projeto do mês" icon={Trophy} highlight="always" />
-          <CardMeta label={project.author} icon={UserRound} highlight="always" />
+          <CardMeta
+            label={project.author}
+            icon={UserRound}
+            highlight="always"
+          />
         </div>
         <h2 className="display mt-3 text-display-md">
           <DecodeText>{project.title}</DecodeText>
         </h2>
-        <p className="mt-2 max-w-xl text-sm text-paper/70">{project.description}</p>
+        <p className="mt-2 max-w-xl text-sm text-paper/70">
+          {project.description}
+        </p>
         {project.url && <CardArrow placement="below" />}
       </div>
     </ExternalLink>
@@ -307,7 +369,11 @@ export function MaterialCard({ recurso }: { recurso: Recurso }) {
         />
       )}
       <div className="card-surface flex grow flex-col p-5">
-        <CardMeta label={recurso.type} icon={materialIcon(recurso.type)} highlight="always" />
+        <CardMeta
+          label={recurso.type}
+          icon={materialIcon(recurso.type)}
+          highlight="always"
+        />
         <h3 className="mt-3 text-xl font-bold leading-tight">
           <DecodeText>{recurso.title}</DecodeText>
         </h3>
@@ -330,7 +396,9 @@ export function ManualListItem({ manual }: { manual: Manual }) {
           <span className="block text-lg font-semibold leading-snug transition-colors group-hover:text-neon">
             <DecodeText>{manual.title}</DecodeText>
           </span>
-          <span className="mt-1 block text-sm text-paper/70">{manual.description}</span>
+          <span className="mt-1 block text-sm text-paper/70">
+            {manual.description}
+          </span>
         </span>
         <ArrowUpRight aria-hidden="true" className={`mt-0.5 ${LIST_ARROW}`} />
       </Link>

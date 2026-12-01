@@ -39,19 +39,30 @@ export interface ConversionOptions {
   ink: Ink;
 }
 
-export const DEFAULT_LEVEL: Record<ConversionMode, number> = { drawing: 30, outline: 50 };
+export const DEFAULT_LEVEL: Record<ConversionMode, number> = {
+  drawing: 30,
+  outline: 50,
+};
 
 /** Longest side, in pixels, an upload is scaled down to before conversion. */
 export const MAX_SIDE = 1024;
 export const MAX_UPLOAD_BYTES = 8 * 1024 * 1024;
 /** SVG is left out on purpose: it can carry scripts. */
-export const ACCEPTED_UPLOAD_TYPES = ["image/png", "image/jpeg", "image/webp"] as const;
+export const ACCEPTED_UPLOAD_TYPES = [
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+] as const;
 
 /** Error message to show the student, or null when the file can be converted. */
-export function validateUpload(file: { type: string; size: number }): string | null {
+export function validateUpload(file: {
+  type: string;
+  size: number;
+}): string | null {
   if (!(ACCEPTED_UPLOAD_TYPES as readonly string[]).includes(file.type))
     return "Envie uma imagem PNG, JPG ou WebP.";
-  if (file.size > MAX_UPLOAD_BYTES) return "A imagem passa de 8 MB. Exporte uma versão menor.";
+  if (file.size > MAX_UPLOAD_BYTES)
+    return "A imagem passa de 8 MB. Exporte uma versão menor.";
   return null;
 }
 
@@ -72,7 +83,8 @@ const SRGB_TO_LINEAR = Float32Array.from({ length: 256 }, (_, i) => {
   return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
 });
 
-const labF = (t: number) => (t > 216 / 24389 ? Math.cbrt(t) : ((24389 / 27) * t + 16) / 116);
+const labF = (t: number) =>
+  t > 216 / 24389 ? Math.cbrt(t) : ((24389 / 27) * t + 16) / 116;
 
 /** CIELAB (D65), so color distances follow what the eye sees rather than raw RGB. */
 export function rgbToLab(r: number, g: number, b: number): Lab {
@@ -107,7 +119,9 @@ const LIGHTNESS_WEIGHT = 0.3;
 const BLACK_MARKER = MARKERS.findIndex((m) => m.name === "Preto");
 const HUED_MARKERS = MARKERS.flatMap((m, index) => {
   const { L, a, b } = toOklab(...m.rgb);
-  return Math.hypot(a, b) < MIN_HUE_CHROMA ? [] : [{ index, L, hue: Math.atan2(b, a) }];
+  return Math.hypot(a, b) < MIN_HUE_CHROMA
+    ? []
+    : [{ index, L, hue: Math.atan2(b, a) }];
 });
 
 /**
@@ -123,7 +137,10 @@ export function nearestMarker(r: number, g: number, b: number): number {
   let bestDistance = Infinity;
   for (const marker of HUED_MARKERS) {
     const hueGap = 2 * Math.abs(Math.sin((hue - marker.hue) / 2));
-    const distance = Math.hypot(hueGap, LIGHTNESS_WEIGHT * (color.L - marker.L));
+    const distance = Math.hypot(
+      hueGap,
+      LIGHTNESS_WEIGHT * (color.L - marker.L),
+    );
     if (distance < bestDistance) {
       bestDistance = distance;
       best = marker.index;
@@ -185,11 +202,14 @@ function estimateBackground(
 ): Lab | null {
   const border: number[] = [];
   for (let x = 0; x < width; x++) border.push(x, (height - 1) * width + x);
-  for (let y = 1; y < height - 1; y++) border.push(y * width, y * width + width - 1);
+  for (let y = 1; y < height - 1; y++)
+    border.push(y * width, y * width + width - 1);
   const opaque = border.filter((i) => alpha[i]! >= 128);
   if (opaque.length < border.length / 2) return null;
   const median = (channel: number) => {
-    const values = opaque.map((i) => lab[i * 3 + channel]!).sort((p, q) => p - q);
+    const values = opaque
+      .map((i) => lab[i * 3 + channel]!)
+      .sort((p, q) => p - q);
     return values[values.length >> 1]!;
   };
   return [median(0), median(1), median(2)];
@@ -207,7 +227,9 @@ export function convertToWhiteboard(
   { mode, level, ink }: ConversionOptions,
 ): Uint8ClampedArray<ArrayBuffer> {
   const coverage =
-    mode === "drawing" ? drawingCoverage(image, level) : outlineCoverage(image, level);
+    mode === "drawing"
+      ? drawingCoverage(image, level)
+      : outlineCoverage(image, level);
   const out = new Uint8ClampedArray(image.width * image.height * 4);
   for (let i = 0; i < coverage.length; i++) {
     if (coverage[i] === 0) continue;
@@ -278,7 +300,10 @@ function drawingCoverage(
 }
 
 /** Sobel edges on a slightly blurred lightness channel; the blur keeps photo noise and JPEG artifacts from becoming lines. */
-function outlineCoverage({ lab, width, height }: PreparedImage, level: number): Float32Array {
+function outlineCoverage(
+  { lab, width, height }: PreparedImage,
+  level: number,
+): Float32Array {
   const blurred = new Float32Array(width * height);
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
@@ -300,17 +325,35 @@ function outlineCoverage({ lab, width, height }: PreparedImage, level: number): 
   const threshold = 8 + (100 - level) * 0.9;
   for (let y = 1; y < height - 1; y++) {
     for (let x = 1; x < width - 1; x++) {
-      const at = (dx: number, dy: number) => blurred[(y + dy) * width + x + dx]!;
-      const gx = at(1, -1) + 2 * at(1, 0) + at(1, 1) - at(-1, -1) - 2 * at(-1, 0) - at(-1, 1);
-      const gy = at(-1, 1) + 2 * at(0, 1) + at(1, 1) - at(-1, -1) - 2 * at(0, -1) - at(1, -1);
-      coverage[y * width + x] = clamp01((Math.hypot(gx, gy) - threshold) / OUTLINE_FEATHER);
+      const at = (dx: number, dy: number) =>
+        blurred[(y + dy) * width + x + dx]!;
+      const gx =
+        at(1, -1) +
+        2 * at(1, 0) +
+        at(1, 1) -
+        at(-1, -1) -
+        2 * at(-1, 0) -
+        at(-1, 1);
+      const gy =
+        at(-1, 1) +
+        2 * at(0, 1) +
+        at(1, 1) -
+        at(-1, -1) -
+        2 * at(0, -1) -
+        at(1, -1);
+      coverage[y * width + x] = clamp01(
+        (Math.hypot(gx, gy) - threshold) / OUTLINE_FEATHER,
+      );
     }
   }
   return coverage;
 }
 
 /** An edge pixel sits between two regions; the darker side is the stroke whose color the line should take. */
-function darkestNeighbor({ lab, width, height }: PreparedImage, index: number): number {
+function darkestNeighbor(
+  { lab, width, height }: PreparedImage,
+  index: number,
+): number {
   const x = index % width;
   const y = Math.floor(index / width);
   let darkest = index;
@@ -345,5 +388,7 @@ export function trimBounds({
       maxY = Math.max(maxY, y);
     }
   }
-  return maxX < 0 ? null : { x: minX, y: minY, width: maxX - minX + 1, height: maxY - minY + 1 };
+  return maxX < 0
+    ? null
+    : { x: minX, y: minY, width: maxX - minX + 1, height: maxY - minY + 1 };
 }

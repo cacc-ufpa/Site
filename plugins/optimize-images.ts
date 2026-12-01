@@ -14,8 +14,13 @@ const encoders: Record<string, (image: Sharp) => Sharp> = {
 };
 
 async function listFiles(dir: string): Promise<string[]> {
-  const entries = await readdir(dir, { withFileTypes: true, recursive: true }).catch(() => []);
-  return entries.filter((e) => e.isFile()).map((e) => path.join(e.parentPath, e.name));
+  const entries = await readdir(dir, {
+    withFileTypes: true,
+    recursive: true,
+  }).catch(() => []);
+  return entries
+    .filter((e) => e.isFile())
+    .map((e) => path.join(e.parentPath, e.name));
 }
 
 /**
@@ -36,17 +41,23 @@ export function optimizeImages(dir = "images"): Plugin {
     buildApp: {
       order: "post",
       async handler() {
-        const clientOutDir = config.environments["client"]?.build.outDir ?? config.build.outDir;
+        const clientOutDir =
+          config.environments["client"]?.build.outDir ?? config.build.outDir;
         let before = 0;
         let after = 0;
-        for (const file of await listFiles(path.resolve(config.root, clientOutDir, dir))) {
+        for (const file of await listFiles(
+          path.resolve(config.root, clientOutDir, dir),
+        )) {
           const encode = encoders[path.extname(file).toLowerCase()];
           if (!encode) continue;
           const original = await readFile(file);
           // rotate() bakes in the EXIF orientation, which re-encoding would otherwise drop with the rest of the metadata.
-          const image = sharp(original)
-            .rotate()
-            .resize({ width: MAX_SIDE, height: MAX_SIDE, fit: "inside", withoutEnlargement: true });
+          const image = sharp(original).rotate().resize({
+            width: MAX_SIDE,
+            height: MAX_SIDE,
+            fit: "inside",
+            withoutEnlargement: true,
+          });
           const optimized = await encode(image).toBuffer();
           before += original.length;
           if (optimized.length < original.length) {
@@ -58,7 +69,9 @@ export function optimizeImages(dir = "images"): Plugin {
         }
         if (before > 0) {
           const mb = (bytes: number) => (bytes / 1024 / 1024).toFixed(1);
-          config.logger.info(`Images in /${dir}: ${mb(before)} MB → ${mb(after)} MB`);
+          config.logger.info(
+            `Images in /${dir}: ${mb(before)} MB → ${mb(after)} MB`,
+          );
         }
       },
     },

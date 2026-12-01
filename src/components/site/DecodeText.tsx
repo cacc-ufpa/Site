@@ -15,11 +15,14 @@ const MAX_STAGGER_MS = 20;
  */
 type Phase = "pending" | "waiting" | "decoding" | "done";
 
-const randomGlyph = () => GLYPHS.charAt(Math.floor(Math.random() * GLYPHS.length));
+const randomGlyph = () =>
+  GLYPHS.charAt(Math.floor(Math.random() * GLYPHS.length));
 
 /** One entry per character: the glyph shown in its place, or "" once it shows the real character. */
 function scramble(chars: string[], settled: number): string[] {
-  return chars.map((char, i) => (i < settled || /\s/.test(char) ? "" : randomGlyph()));
+  return chars.map((char, i) =>
+    i < settled || /\s/.test(char) ? "" : randomGlyph(),
+  );
 }
 
 function canAnimate(): boolean {

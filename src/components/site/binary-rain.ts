@@ -27,7 +27,8 @@ export class BinaryRain {
     this.digits = new Uint8Array(cols * rows);
     this.heads = new Float32Array(cols);
     this.speeds = new Float32Array(cols);
-    for (let i = 0; i < this.digits.length; i++) this.digits[i] = random() < 0.5 ? 0 : 1;
+    for (let i = 0; i < this.digits.length; i++)
+      this.digits[i] = random() < 0.5 ? 0 : 1;
     for (let col = 0; col < cols; col++) {
       // Spread over twice the height so drops start at different points instead of all entering at the top.
       this.heads[col] = random() * rows * 2 - rows;
@@ -39,7 +40,8 @@ export class BinaryRain {
     const { brightness, digits, heads, speeds, cols, rows, random } = this;
     for (let i = 0; i < brightness.length; i++) {
       brightness[i]! *= TRAIL_DECAY;
-      if (brightness[i]! > 0.05 && random() < FLIP_CHANCE) digits[i] = 1 - digits[i]!;
+      if (brightness[i]! > 0.05 && random() < FLIP_CHANCE)
+        digits[i] = 1 - digits[i]!;
     }
     for (let col = 0; col < cols; col++) {
       const from = Math.floor(heads[col]!) + 1;
