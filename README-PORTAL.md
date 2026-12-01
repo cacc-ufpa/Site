@@ -1,6 +1,6 @@
 # Portal Acadêmico do CACC — extensão incremental
 
-Esta migração adiciona **Vida Acadêmica**, **Oportunidades** e **Notícias** ao site existente, mantendo os documentos e a aparência do redesign anterior. Guias e Acervo permanecem nas rotas antigas `/manuais` e `/acervo`, mas passam a ser acessados pela página `/vida-academica`.
+Esta migração adiciona **Vida Acadêmica**, **Oportunidades** e **Notícias** ao site existente, mantendo os documentos e a aparência do redesign anterior. Manuais e Acervo são seções da página `/vida-academica`; cada manual mantém sua página em `/manuais/$slug`.
 
 ## Onde publicar
 
@@ -8,7 +8,6 @@ Cada publicação é um arquivo `.md` em uma das coleções:
 
 - `content/noticias/` — notícias e comunicados completos (aparecem também na página inicial)
 - `content/oportunidades/` — vagas, editais, bolsas, estágios, hackathons e seleções (oportunidades com inscrição confirmada aparecem na home)
-- `content/disciplinas/` — ementas, bibliografia, pré-requisitos e PPCs; navegação em `/vida-academica/disciplinas`
 - `content/vida-academica/` — páginas de procedimentos e orientações acadêmicas
 
 Os modelos `modelo.md.example` **não aparecem no site**. Duplique o modelo desejado, renomeie com um slug descritivo (ex.: `bolsa-iniciacao-cientifica.md`), atualize o frontmatter e defina `published: true` depois de revisar.
@@ -41,30 +40,12 @@ organization: "Instituição responsável"
 date: "2026-11-03"
 deadline: "2026-12-10" # YYYY-MM-DD; omita se não houver
 status: "aberta" # aberta | encerrada | cancelada | sem_prazo
-source_url: "https://..."
+url: "https://..." # página oficial aberta pelo cartão; vazio = cartão sem link
 published: true
 ---
 ```
 
 O site nunca presume que uma oportunidade sem prazo esteja aberta: ela só entra em “abertas” quando `status` é `aberta` ou `sem_prazo`, ou quando existe um prazo futuro conhecido. `status: encerrada` ou `cancelada` prevalece mesmo que o prazo ainda não tenha expirado.
-
-### Disciplinas
-
-```yaml
----
-title: "Nome oficial"
-code: "Código oficial"
-ppc: ["2024"]  # Pode aceitar mais de uma matriz, se os dados forem equivalentes
-semester: "1"
-workload: "60h"
-prerequisites: []
-description: "Resumo"
-source_url: "https://..."
-published: true
----
-```
-
-Não publique códigos, cargas horárias ou pré-requisitos antes de conferir com o PPC correspondente. Se uma disciplina é diferente entre PPCs, prefira arquivos separados.
 
 ### Páginas de Vida Acadêmica
 
@@ -88,15 +69,12 @@ O corpo usa **o mesmo renderizador `renderMarkdown()` de `src/lib/content.ts`**:
 ## Rotas novas
 
 - `/vida-academica`
-- `/vida-academica/disciplinas`
-- `/vida-academica/disciplinas/$slug`
 - `/vida-academica/$slug`
-- `/oportunidades`
-- `/oportunidades/$slug`
+- `/oportunidades` (os cartões abrem `url` externa; não há página por oportunidade)
 - `/noticias`
 - `/noticias/$slug`
 
-As rotas existentes de Eventos, Projetos, Gestão, Lojinha, Acervo e Manuais **não são removidas**.
+Eventos e Projetos têm só a listagem: como em Oportunidades e no Acervo, os cartões abrem a `url` externa de cada item.
 
 ## Instalação
 
@@ -112,7 +90,7 @@ O instalador não substitui arquivos existentes sem necessidade. Ele **só modif
 <!-- CACC-MODELOS-INICIO -->
 ## Modelos de publicação para todas as áreas
 
-Agora existem modelos completos `modelo-completo.md.example` nas pastas de Eventos, Projetos, Lojinha, Manuais, Avisos, Acervo, Notícias, Oportunidades, Disciplinas e Vida Acadêmica. Os conteúdos especiais de Gestão e configuração geral também têm modelos de referência. Esses arquivos **não aparecem no site** até serem copiados como `.md` e preenchidos.
+Agora existem modelos completos `modelo-completo.md.example` nas pastas de Eventos, Projetos, Lojinha, Manuais, Avisos, Acervo, Notícias, Oportunidades e Vida Acadêmica. Os conteúdos especiais de Gestão e configuração geral também têm modelos de referência. Esses arquivos **não aparecem no site** até serem copiados como `.md` e preenchidos.
 
 Para a lista de campos, fluxos de publicação, classificação `past/upcoming`, funcionamento das oportunidades abertas, categorias, links e imagens, consulte [`docs/GUIA-DE-CONTEUDO.md`](docs/GUIA-DE-CONTEUDO.md) e o índice em [`content/README.md`](content/README.md). A página inicial reúne conteúdos de outras áreas; seu layout não é editado por um `.md` específico.
 <!-- CACC-MODELOS-FIM -->

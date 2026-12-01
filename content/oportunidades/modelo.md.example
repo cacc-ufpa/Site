@@ -6,23 +6,11 @@ organization: "Instituição responsável"
 date: "2026-11-03"
 deadline: "2026-12-10"
 status: "aberta"
-source_url: "https://www.computacao.ufpa.br/"
+url: "https://www.computacao.ufpa.br/" # Página oficial da oportunidade (https://...); vazio deixa o cartão sem link. Não invente editais.
 tags:
   - "Computação"
   - "Seleção"
 published: false
 ---
 
-> Modelo de preenchimento. Remova esta mensagem antes de publicar.
-
-## Sobre a oportunidade
-
-Descrição oficial resumida.
-
-## Requisitos
-
-- Verificar requisitos no edital oficial.
-
-## Como se inscrever
-
-Consulte a página oficial indicada no campo `source_url`.
+> Modelo de preenchimento. O corpo deste arquivo não é exibido: o cartão leva ao link em `url`.

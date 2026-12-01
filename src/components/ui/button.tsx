@@ -22,8 +22,17 @@ const buttonVariants = cva(
         sm: "h-8 rounded-md px-3 text-xs",
         lg: "h-10 rounded-md px-8",
         icon: "h-9 w-9",
+        cta: "h-11 rounded-none px-5 text-xs font-bold uppercase shadow-none transition-[color,background-color,border-color,translate,box-shadow] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_var(--paper)] hover:[&_svg]:animate-arrow-through",
       },
     },
+    compoundVariants: [
+      {
+        variant: "outline",
+        size: "cta",
+        class:
+          "border-paper/60 bg-transparent font-normal hover:border-paper hover:bg-paper hover:text-ink hover:shadow-[4px_4px_0_var(--neon)]",
+      },
+    ],
     defaultVariants: {
       variant: "default",
       size: "default",

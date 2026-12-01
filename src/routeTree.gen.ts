@@ -10,32 +10,20 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AcervoRouteImport } from './routes/acervo'
 import { Route as GestaoRouteImport } from './routes/gestao'
 import { Route as LojinhaRouteImport } from './routes/lojinha'
 import { Route as EventosIndexRouteImport } from './routes/eventos.index'
-import { Route as EventosSlugRouteImport } from './routes/eventos.$slug'
-import { Route as ManuaisIndexRouteImport } from './routes/manuais.index'
 import { Route as ManuaisSlugRouteImport } from './routes/manuais.$slug'
 import { Route as NoticiasIndexRouteImport } from './routes/noticias.index'
 import { Route as NoticiasSlugRouteImport } from './routes/noticias.$slug'
 import { Route as OportunidadesIndexRouteImport } from './routes/oportunidades.index'
-import { Route as OportunidadesSlugRouteImport } from './routes/oportunidades.$slug'
 import { Route as ProjetosIndexRouteImport } from './routes/projetos.index'
-import { Route as ProjetosSlugRouteImport } from './routes/projetos.$slug'
 import { Route as VidaAcademicaIndexRouteImport } from './routes/vida-academica.index'
 import { Route as VidaAcademicaSlugRouteImport } from './routes/vida-academica.$slug'
-import { Route as VidaAcademicaDisciplinasIndexRouteImport } from './routes/vida-academica.disciplinas.index'
-import { Route as VidaAcademicaDisciplinasSlugRouteImport } from './routes/vida-academica.disciplinas.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AcervoRoute = AcervoRouteImport.update({
-  id: '/acervo',
-  path: '/acervo',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GestaoRoute = GestaoRouteImport.update({
@@ -51,16 +39,6 @@ const LojinhaRoute = LojinhaRouteImport.update({
 const EventosIndexRoute = EventosIndexRouteImport.update({
   id: '/eventos/',
   path: '/eventos/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EventosSlugRoute = EventosSlugRouteImport.update({
-  id: '/eventos/$slug',
-  path: '/eventos/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ManuaisIndexRoute = ManuaisIndexRouteImport.update({
-  id: '/manuais/',
-  path: '/manuais/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ManuaisSlugRoute = ManuaisSlugRouteImport.update({
@@ -83,19 +61,9 @@ const OportunidadesIndexRoute = OportunidadesIndexRouteImport.update({
   path: '/oportunidades/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const OportunidadesSlugRoute = OportunidadesSlugRouteImport.update({
-  id: '/oportunidades/$slug',
-  path: '/oportunidades/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ProjetosIndexRoute = ProjetosIndexRouteImport.update({
   id: '/projetos/',
   path: '/projetos/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProjetosSlugRoute = ProjetosSlugRouteImport.update({
-  id: '/projetos/$slug',
-  path: '/projetos/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const VidaAcademicaIndexRoute = VidaAcademicaIndexRouteImport.update({
@@ -108,162 +76,101 @@ const VidaAcademicaSlugRoute = VidaAcademicaSlugRouteImport.update({
   path: '/vida-academica/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const VidaAcademicaDisciplinasIndexRoute =
-  VidaAcademicaDisciplinasIndexRouteImport.update({
-    id: '/vida-academica/disciplinas/',
-    path: '/vida-academica/disciplinas/',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const VidaAcademicaDisciplinasSlugRoute =
-  VidaAcademicaDisciplinasSlugRouteImport.update({
-    id: '/vida-academica/disciplinas/$slug',
-    path: '/vida-academica/disciplinas/$slug',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/acervo': typeof AcervoRoute
   '/gestao': typeof GestaoRoute
   '/lojinha': typeof LojinhaRoute
-  '/eventos/$slug': typeof EventosSlugRoute
   '/manuais/$slug': typeof ManuaisSlugRoute
   '/noticias/$slug': typeof NoticiasSlugRoute
-  '/oportunidades/$slug': typeof OportunidadesSlugRoute
-  '/projetos/$slug': typeof ProjetosSlugRoute
   '/vida-academica/$slug': typeof VidaAcademicaSlugRoute
   '/eventos/': typeof EventosIndexRoute
-  '/manuais/': typeof ManuaisIndexRoute
   '/noticias/': typeof NoticiasIndexRoute
   '/oportunidades/': typeof OportunidadesIndexRoute
   '/projetos/': typeof ProjetosIndexRoute
   '/vida-academica/': typeof VidaAcademicaIndexRoute
-  '/vida-academica/disciplinas/$slug': typeof VidaAcademicaDisciplinasSlugRoute
-  '/vida-academica/disciplinas/': typeof VidaAcademicaDisciplinasIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/acervo': typeof AcervoRoute
   '/gestao': typeof GestaoRoute
   '/lojinha': typeof LojinhaRoute
-  '/eventos/$slug': typeof EventosSlugRoute
   '/manuais/$slug': typeof ManuaisSlugRoute
   '/noticias/$slug': typeof NoticiasSlugRoute
-  '/oportunidades/$slug': typeof OportunidadesSlugRoute
-  '/projetos/$slug': typeof ProjetosSlugRoute
   '/vida-academica/$slug': typeof VidaAcademicaSlugRoute
   '/eventos': typeof EventosIndexRoute
-  '/manuais': typeof ManuaisIndexRoute
   '/noticias': typeof NoticiasIndexRoute
   '/oportunidades': typeof OportunidadesIndexRoute
   '/projetos': typeof ProjetosIndexRoute
   '/vida-academica': typeof VidaAcademicaIndexRoute
-  '/vida-academica/disciplinas/$slug': typeof VidaAcademicaDisciplinasSlugRoute
-  '/vida-academica/disciplinas': typeof VidaAcademicaDisciplinasIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/acervo': typeof AcervoRoute
   '/gestao': typeof GestaoRoute
   '/lojinha': typeof LojinhaRoute
-  '/eventos/$slug': typeof EventosSlugRoute
   '/manuais/$slug': typeof ManuaisSlugRoute
   '/noticias/$slug': typeof NoticiasSlugRoute
-  '/oportunidades/$slug': typeof OportunidadesSlugRoute
-  '/projetos/$slug': typeof ProjetosSlugRoute
   '/vida-academica/$slug': typeof VidaAcademicaSlugRoute
   '/eventos/': typeof EventosIndexRoute
-  '/manuais/': typeof ManuaisIndexRoute
   '/noticias/': typeof NoticiasIndexRoute
   '/oportunidades/': typeof OportunidadesIndexRoute
   '/projetos/': typeof ProjetosIndexRoute
   '/vida-academica/': typeof VidaAcademicaIndexRoute
-  '/vida-academica/disciplinas/$slug': typeof VidaAcademicaDisciplinasSlugRoute
-  '/vida-academica/disciplinas/': typeof VidaAcademicaDisciplinasIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/acervo'
     | '/gestao'
     | '/lojinha'
-    | '/eventos/$slug'
     | '/manuais/$slug'
     | '/noticias/$slug'
-    | '/oportunidades/$slug'
-    | '/projetos/$slug'
     | '/vida-academica/$slug'
     | '/eventos/'
-    | '/manuais/'
     | '/noticias/'
     | '/oportunidades/'
     | '/projetos/'
     | '/vida-academica/'
-    | '/vida-academica/disciplinas/$slug'
-    | '/vida-academica/disciplinas/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/acervo'
     | '/gestao'
     | '/lojinha'
-    | '/eventos/$slug'
     | '/manuais/$slug'
     | '/noticias/$slug'
-    | '/oportunidades/$slug'
-    | '/projetos/$slug'
     | '/vida-academica/$slug'
     | '/eventos'
-    | '/manuais'
     | '/noticias'
     | '/oportunidades'
     | '/projetos'
     | '/vida-academica'
-    | '/vida-academica/disciplinas/$slug'
-    | '/vida-academica/disciplinas'
   id:
     | '__root__'
     | '/'
-    | '/acervo'
     | '/gestao'
     | '/lojinha'
-    | '/eventos/$slug'
     | '/manuais/$slug'
     | '/noticias/$slug'
-    | '/oportunidades/$slug'
-    | '/projetos/$slug'
     | '/vida-academica/$slug'
     | '/eventos/'
-    | '/manuais/'
     | '/noticias/'
     | '/oportunidades/'
     | '/projetos/'
     | '/vida-academica/'
-    | '/vida-academica/disciplinas/$slug'
-    | '/vida-academica/disciplinas/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AcervoRoute: typeof AcervoRoute
   GestaoRoute: typeof GestaoRoute
   LojinhaRoute: typeof LojinhaRoute
-  EventosSlugRoute: typeof EventosSlugRoute
   ManuaisSlugRoute: typeof ManuaisSlugRoute
   NoticiasSlugRoute: typeof NoticiasSlugRoute
-  OportunidadesSlugRoute: typeof OportunidadesSlugRoute
-  ProjetosSlugRoute: typeof ProjetosSlugRoute
   VidaAcademicaSlugRoute: typeof VidaAcademicaSlugRoute
   EventosIndexRoute: typeof EventosIndexRoute
-  ManuaisIndexRoute: typeof ManuaisIndexRoute
   NoticiasIndexRoute: typeof NoticiasIndexRoute
   OportunidadesIndexRoute: typeof OportunidadesIndexRoute
   ProjetosIndexRoute: typeof ProjetosIndexRoute
   VidaAcademicaIndexRoute: typeof VidaAcademicaIndexRoute
-  VidaAcademicaDisciplinasSlugRoute: typeof VidaAcademicaDisciplinasSlugRoute
-  VidaAcademicaDisciplinasIndexRoute: typeof VidaAcademicaDisciplinasIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -273,13 +180,6 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/acervo': {
-      id: '/acervo'
-      path: '/acervo'
-      fullPath: '/acervo'
-      preLoaderRoute: typeof AcervoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/gestao': {
@@ -301,20 +201,6 @@ declare module '@tanstack/react-router' {
       path: '/eventos'
       fullPath: '/eventos/'
       preLoaderRoute: typeof EventosIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/eventos/$slug': {
-      id: '/eventos/$slug'
-      path: '/eventos/$slug'
-      fullPath: '/eventos/$slug'
-      preLoaderRoute: typeof EventosSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/manuais/': {
-      id: '/manuais/'
-      path: '/manuais'
-      fullPath: '/manuais/'
-      preLoaderRoute: typeof ManuaisIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/manuais/$slug': {
@@ -345,25 +231,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OportunidadesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/oportunidades/$slug': {
-      id: '/oportunidades/$slug'
-      path: '/oportunidades/$slug'
-      fullPath: '/oportunidades/$slug'
-      preLoaderRoute: typeof OportunidadesSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/projetos/': {
       id: '/projetos/'
       path: '/projetos'
       fullPath: '/projetos/'
       preLoaderRoute: typeof ProjetosIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/projetos/$slug': {
-      id: '/projetos/$slug'
-      path: '/projetos/$slug'
-      fullPath: '/projetos/$slug'
-      preLoaderRoute: typeof ProjetosSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/vida-academica/': {
@@ -380,42 +252,21 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VidaAcademicaSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/vida-academica/disciplinas/': {
-      id: '/vida-academica/disciplinas/'
-      path: '/vida-academica/disciplinas'
-      fullPath: '/vida-academica/disciplinas/'
-      preLoaderRoute: typeof VidaAcademicaDisciplinasIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/vida-academica/disciplinas/$slug': {
-      id: '/vida-academica/disciplinas/$slug'
-      path: '/vida-academica/disciplinas/$slug'
-      fullPath: '/vida-academica/disciplinas/$slug'
-      preLoaderRoute: typeof VidaAcademicaDisciplinasSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AcervoRoute: AcervoRoute,
   GestaoRoute: GestaoRoute,
   LojinhaRoute: LojinhaRoute,
-  EventosSlugRoute: EventosSlugRoute,
   ManuaisSlugRoute: ManuaisSlugRoute,
   NoticiasSlugRoute: NoticiasSlugRoute,
-  OportunidadesSlugRoute: OportunidadesSlugRoute,
-  ProjetosSlugRoute: ProjetosSlugRoute,
   VidaAcademicaSlugRoute: VidaAcademicaSlugRoute,
   EventosIndexRoute: EventosIndexRoute,
-  ManuaisIndexRoute: ManuaisIndexRoute,
   NoticiasIndexRoute: NoticiasIndexRoute,
   OportunidadesIndexRoute: OportunidadesIndexRoute,
   ProjetosIndexRoute: ProjetosIndexRoute,
   VidaAcademicaIndexRoute: VidaAcademicaIndexRoute,
-  VidaAcademicaDisciplinasSlugRoute: VidaAcademicaDisciplinasSlugRoute,
-  VidaAcademicaDisciplinasIndexRoute: VidaAcademicaDisciplinasIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

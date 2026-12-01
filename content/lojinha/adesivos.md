@@ -1,6 +1,6 @@
 ---
 title: "Kit de adesivos"
-price: "R$ 0,00"
+price: "Em breve"
 images: []
 sizes: []
 availability: ""

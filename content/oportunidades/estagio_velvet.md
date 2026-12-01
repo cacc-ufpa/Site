@@ -6,7 +6,7 @@ organization: "Instituição responsável"
 date: "AAAA-MM-DD" # Data da publicação deste item.
 deadline: "" # YYYY-MM-DD; vazio se não houver prazo confirmado.
 status: "aberta" # aberta | encerrada | cancelada | fechada | sem_prazo; vazio = confirmar.
-source_url: "" # https://... fonte oficial; não invente editais.
+url: "https://www.velvet.dev.br/vagas?vaga=estagio#candidatura" # Página externa da oportunidade (https://...); vazio deixa o cartão sem link.
 tags: ["Computação"] # Lista de palavras-chave.
 published: true
 ---

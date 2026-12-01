@@ -6,7 +6,7 @@ location: "Faci Wyden"
 category: "Evento"
 organizer: "CACC"
 image: "/images/eventos/aws.jpg"
-registration_url: ""
+url: ""
 status: "past"
 ---
 

@@ -6,7 +6,7 @@ organization: "PROEG / UFPA"
 date: "2026-11-09"
 deadline: ""
 status: "consulta"
-source_url: "https://proeg.ufpa.br/"
+url: "https://proeg.ufpa.br/"
 tags: ["Fonte oficial", "Acompanhar editais"]
 published: true
 ---

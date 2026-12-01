@@ -1,143 +1,399 @@
-import { Link } from "@tanstack/react-router";
-import { useState } from "react";
-import { Menu, X, Code2, Globe2 } from "lucide-react";
+import { Link, useMatches } from "@tanstack/react-router";
+import { useEffect, useId, useState, type ReactNode } from "react";
+import { ArrowLeft, ArrowUpRight, CalendarDays, Menu, X, Code2, Tag } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+import { Checkbox } from "@/components/ui/checkbox";
+import { DecodeText } from "@/components/site/DecodeText";
+import { LifeBackground } from "@/components/site/LifeBackground";
 import { site } from "@/lib/content";
+import { dataPtBr } from "@/lib/portal-content";
 
 const NAV = [
-  { to: "/", label: "Início", n: "00" },
-  { to: "/eventos", label: "Eventos", n: "01" },
-  { to: "/gestao", label: "Gestão", n: "02" },
-  { to: "/projetos", label: "Projetos", n: "03" },
-  { to: "/lojinha", label: "Lojinha", n: "04" },
-  { to: "/vida-academica", label: "Vida Acadêmica", n: "05" },
-  { to: "/oportunidades", label: "Oportunidades", n: "06" },
-  { to: "/noticias", label: "Notícias", n: "07" },
+  { to: "/", label: "Início" },
+  { to: "/eventos", label: "Eventos" },
+  { to: "/gestao", label: "Gestão" },
+  { to: "/projetos", label: "Projetos" },
+  { to: "/lojinha", label: "Lojinha" },
+  { to: "/vida-academica", label: "Vida Acadêmica" },
+  { to: "/oportunidades", label: "Oportunidades" },
+  { to: "/noticias", label: "Notícias" },
 ] as const;
 
+/** Scroll position past which the bar may slide away: below the page hero (marked `data-hero`), or one screen down on pages without one. */
+function hideBarAfter(): number {
+  const hero = document.querySelector<HTMLElement>("[data-hero]");
+  return hero ? hero.getBoundingClientRect().bottom + window.scrollY : window.innerHeight;
+}
+
+/**
+ * Path of the page currently on screen. Link's own active state follows the navigation target, which changes as soon
+ * as a link is clicked, before the view transition captures the old page; rendered matches change inside it.
+ */
+function useRenderedPath(): string {
+  return useMatches({ select: (matches) => matches.at(-1)?.pathname ?? "" });
+}
+
+const isNavActive = (to: string, path: string) =>
+  to === "/" ? path === "/" : path === to || path.startsWith(`${to}/`);
+
 export function Header() {
+  const renderedPath = useRenderedPath();
   const [open, setOpen] = useState(false);
+  const [floating, setFloating] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  useEffect(() => {
+    let lastY = window.scrollY;
+    const update = () => {
+      const y = window.scrollY;
+      setFloating(y > 8);
+      // Ignore tiny deltas so trackpad jitter doesn't flicker the bar.
+      if (Math.abs(y - lastY) < 6) return;
+      setHidden(y > lastY && y >= hideBarAfter());
+      lastY = y;
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background">
-      <div className="mx-auto flex max-w-7xl items-stretch justify-between px-4 md:px-8">
-        <Link to="/" className="flex items-center gap-3 py-3" aria-label="CACC — Início">
-          <span className="font-mono bg-neon px-2 py-0.5 text-2xl font-bold leading-tight text-ink">CACC</span>
-          <span className="hidden font-mono text-[0.6rem] uppercase leading-tight sm:block">
-            Centro Acadêmico de
-            <br />
-            Ciência da Computação
-          </span>
-        </Link>
-        <span className="mr-auto ml-5 hidden items-center gap-2 border-l border-border pl-5 font-mono font-bold sm:flex"><Globe2 className="size-5" />UFPA</span>
-        <nav aria-label="Principal" className="hidden xl:flex">
-          {NAV.map((i) => (
-            <Link
-              key={i.to}
-              to={i.to}
-              className="group flex items-center gap-1 border-b-2 border-transparent px-3 text-xs hover:text-neon"
-              activeProps={{ className: "border-neon text-paper" }}
-            >
-              <span className="font-mono text-[0.6rem] opacity-60">{i.n}</span>
-              {i.label}
-            </Link>
-          ))}
-        </nav>
-        <button
-          type="button"
-          className="flex h-9 w-9 items-center justify-center xl:hidden"
-          onClick={() => setOpen(!open)}
-          aria-expanded={open}
-          aria-label={open ? "Fechar menu" : "Abrir menu"}
-        >
-          {open ? <X /> : <Menu />}
-        </button>
+    <header
+      className="site-header"
+      data-floating={floating || undefined}
+      data-hidden={(hidden && !open) || undefined}
+      data-menu-open={open || undefined}
+    >
+      <div className="site-header-bar">
+        <div className="flex h-(--header-h) items-stretch justify-end px-2 xl:justify-center">
+          <nav aria-label="Principal" className="hidden xl:flex">
+            {NAV.map((i) => (
+              <Link
+                key={i.to}
+                to={i.to}
+                className="flex items-center px-3 text-sm font-medium not-data-[status=active]:hover:text-neon"
+                activeOptions={{ exact: i.to === "/" }}
+              >
+                <span className="relative">
+                  {i.label}
+                  {isNavActive(i.to, renderedPath) && (
+                    <span
+                      aria-hidden="true"
+                      className="nav-underline absolute inset-x-0 -bottom-0.5 h-px bg-neon"
+                    />
+                  )}
+                </span>
+              </Link>
+            ))}
+          </nav>
+          <button
+            type="button"
+            className="flex h-9 w-9 items-center justify-center self-center xl:hidden"
+            onClick={() => setOpen(!open)}
+            aria-expanded={open}
+            aria-label={open ? "Fechar menu" : "Abrir menu"}
+          >
+            {open ? <X /> : <Menu />}
+          </button>
+        </div>
+        {open && (
+          <nav aria-label="Principal (celular)" className="border-t border-divider xl:hidden">
+            {NAV.map((i) => (
+              <Link
+                key={i.to}
+                to={i.to}
+                onClick={() => setOpen(false)}
+                className="block border-b border-divider px-4 py-3 text-paper data-[status=active]:underline data-[status=active]:decoration-neon data-[status=active]:decoration-1 data-[status=active]:underline-offset-4"
+                activeOptions={{ exact: i.to === "/" }}
+              >
+                <span className="display text-display-sm">{i.label}</span>
+              </Link>
+            ))}
+          </nav>
+        )}
       </div>
-      {open && (
-        <nav aria-label="Principal (celular)" className="border-t border-border bg-ink xl:hidden">
-          {NAV.map((i) => (
-            <Link
-              key={i.to}
-              to={i.to}
-              onClick={() => setOpen(false)}
-              className="flex items-baseline gap-3 border-b border-paper/10 px-4 py-3 text-paper"
-              activeProps={{ className: "text-neon" }}
-              activeOptions={{ exact: i.to === "/" }}
-            >
-              <span className="font-mono text-xs opacity-60">{i.n}</span>
-              <span className="display text-3xl">{i.label}</span>
-            </Link>
-          ))}
-        </nav>
-      )}
     </header>
   );
 }
 
 export function Footer() {
   return (
-    <footer className="bg-background text-foreground">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-[2fr_1fr_1fr] md:px-8">
+    <footer className="relative isolate overflow-hidden border-t border-divider bg-background text-foreground">
+      <LifeBackground />
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-6 px-4 py-8 md:px-8">
+        <p className="display shrink-0 text-display-lg text-paper">CACC</p>
         <div>
-          <p className="display text-6xl text-neon md:text-7xl">CACC</p>
-          <p className="mt-4 max-w-sm text-sm text-paper/70">
-            Portal do Centro Acadêmico de Ciência da Computação. Feito pela comunidade, para a comunidade.
+          <p className="max-w-sm text-sm text-paper/70">
+            Portal do Centro Acadêmico de Ciência da Computação. Feito pela comunidade, para a
+            comunidade.
           </p>
+          <p className="mt-2 text-xs text-paper/50">Gestão Linus Torvalds {site.gestao_periodo}</p>
         </div>
-        <nav aria-label="Rodapé" className="grid grid-cols-2 gap-2 text-sm md:col-span-2">
-          {NAV.map((i) => (
-            <Link key={i.to} to={i.to} className="hover:text-neon">
-              <span className="mr-2 font-mono text-xs text-paper/50">{i.n}</span>
-              {i.label}
-            </Link>
-          ))}
-        </nav>
-      </div>
-      <div className="border-t border-paper/10 px-4 py-4 text-center font-mono text-xs text-paper/50">
-        gestão {site.gestao_periodo} · Linus Torvalds
+        <a href="https://ufpa.br" target="_blank" rel="noreferrer" className="ml-auto shrink-0">
+          <img
+            src="/images/ufpa/brasao-ufpa-descritivo-branco.png"
+            alt="Universidade Federal do Pará"
+            width={621}
+            height={330}
+            className="h-24 w-auto"
+          />
+        </a>
       </div>
     </footer>
   );
 }
 
 /* Typographic placeholder used when no image has been provided. Never fakes a real photo. */
-export function Placeholder({ label, tone = "deep", className = "" }: { label: string; tone?: "deep" | "violet" | "coral" | "ink" | "neon"; className?: string }) {
-  const tones = {
-    deep: "bg-deep text-neon",
-    violet: "bg-deep text-violet",
-    coral: "bg-deep text-neon",
-    ink: "bg-ink text-neon",
-    neon: "bg-deep text-neon",
-  };
+export function Placeholder({ label, className = "" }: { label: string; className?: string }) {
   return (
-    <div className={`placeholder-art grid-paper relative flex flex-col justify-between overflow-hidden border border-border p-5 ${tones[tone]} ${className}`} role="img" aria-label={`Sem imagem: ${label}`}>
-      <span className="tag bg-ink/80 text-paper self-start">imagem pendente</span>
-      <Code2 className="my-4 size-16 self-center text-neon" strokeWidth={1} aria-hidden="true" />
-      <span className="font-title line-clamp-3 text-xl font-bold text-paper">{label}</span>
+    <div
+      className={`placeholder-art grid-paper relative flex overflow-hidden border border-border bg-deep p-5 text-neon ${className}`}
+      role="img"
+      aria-label={`Sem imagem: ${label}`}
+    >
+      <Code2 className="m-auto size-16 text-neon" strokeWidth={1} aria-hidden="true" />
     </div>
   );
 }
 
-export function Cover({ src, alt, tone = "deep", className = "" }: { src: string; alt: string; tone?: "deep" | "violet" | "coral" | "ink" | "neon" | undefined; className?: string }) {
-  return src ? <img src={src} alt={alt} className={`object-cover ${className}`} loading="lazy" /> : <Placeholder label={alt} tone={tone} className={className} />;
+export function Cover({
+  src,
+  alt,
+  className = "",
+}: {
+  src: string;
+  alt: string;
+  className?: string;
+}) {
+  return src ? (
+    <img src={src} alt={alt} className={`object-cover ${className}`} loading="lazy" />
+  ) : (
+    <Placeholder label={alt} className={className} />
+  );
 }
 
-export function PageHead({ n, title, kicker, tone = "paper", children }: { n: string; title: string; kicker: string; tone?: "paper" | "ink" | "neon" | "violet" | "deep"; children?: React.ReactNode }) {
-  const tones = {
-    paper: "bg-background text-foreground",
-    ink: "bg-background text-foreground",
-    neon: "bg-background text-foreground",
-    violet: "bg-background text-foreground",
-    deep: "bg-background text-foreground",
-  };
+/** Small uppercase link that leads to another page ("Ver mais", back links). */
+const NAV_LINK =
+  "inline-flex items-center gap-2 text-xs uppercase text-violet underline-offset-4 hover:text-neon hover:underline";
+
+const HIGHLIGHT_LABEL = "font-semibold normal-case text-neon";
+
+// Only the label is highlighted so the date stays gray; list rows light up the whole row on hover instead.
+const CARD_META_STYLE = {
+  none: { row: "text-xs", label: "" },
+  hover: { row: "text-sm transition-colors group-hover:text-neon", label: HIGHLIGHT_LABEL },
+  always: { row: "text-sm", label: HIGHLIGHT_LABEL },
+};
+
+export function CardMeta({
+  label,
+  icon: Icon = Tag,
+  date,
+  dateLabel,
+  highlight = "none",
+}: {
+  label: string;
+  icon?: LucideIcon;
+  date?: string | undefined;
+  dateLabel?: string;
+  highlight?: keyof typeof CARD_META_STYLE;
+}) {
   return (
-    <section className={`border-b border-border ${tones[tone]}`}>
-      <div className="mx-auto grid max-w-7xl gap-6 px-4 pb-10 pt-12 md:grid-cols-[auto_1fr] md:px-8 md:pt-20">
-        <span className="font-mono text-xl text-violet md:text-2xl">{n}</span>
-        <div>
-          <p className="tag mb-4 text-neon">{kicker}</p>
-          <h1 className="display text-6xl md:text-8xl">{title}</h1>
-          {children && <div className="mt-6 max-w-2xl text-sm text-muted-foreground">{children}</div>}
-        </div>
+    <div
+      className={`flex items-center justify-between gap-3 uppercase text-violet ${CARD_META_STYLE[highlight].row}`}
+    >
+      <span
+        className={`inline-flex min-w-0 items-center gap-1.5 ${CARD_META_STYLE[highlight].label}`}
+      >
+        {/* Sized in em so icons follow the row, which is larger on cards than on detail pages. */}
+        <Icon aria-hidden="true" className="size-[1.15em] shrink-0" />
+        {label}
+      </span>
+      {date && (
+        <time dateTime={date} className="inline-flex shrink-0 items-center gap-1.5 tabular-nums">
+          <CalendarDays aria-hidden="true" className="size-[1.15em] shrink-0" />
+          {dateLabel && `${dateLabel} `}
+          {dataPtBr(date)}
+        </time>
+      )}
+    </div>
+  );
+}
+
+export function CardArrow({ placement = "corner" }: { placement?: "corner" | "below" }) {
+  const arrow = (
+    <span
+      aria-hidden="true"
+      className={`grid size-7 place-items-center text-paper ${placement === "corner" ? "absolute right-4 bottom-4" : ""}`}
+    >
+      <ArrowUpRight className="size-5" />
+    </span>
+  );
+  return placement === "corner" ? (
+    arrow
+  ) : (
+    <div className="mt-auto flex justify-end pt-4">{arrow}</div>
+  );
+}
+
+type SectionPath = "/eventos" | "/projetos" | "/noticias" | "/oportunidades" | "/vida-academica";
+
+/** Display title over a rule, shared by page and section headings so both read as one system. */
+function TitleBar({
+  as: Heading,
+  title,
+  className = "",
+  children,
+}: {
+  as: "h1" | "h2";
+  title: string;
+  className?: string;
+  children?: ReactNode;
+}) {
+  return (
+    <div
+      className={`flex flex-wrap items-end justify-between gap-4 border-b border-divider pb-4 ${className}`}
+    >
+      <Heading className="display text-display-md">
+        <DecodeText>{title}</DecodeText>
+      </Heading>
+      {children}
+    </div>
+  );
+}
+
+export function SectionHeader({ title, to }: { title: string; to?: SectionPath }) {
+  return (
+    <TitleBar as="h2" title={title} className="reveal mb-(--section-y)">
+      {to && (
+        <Link to={to} className={`${NAV_LINK} shrink-0`}>
+          Ver mais<span className="sr-only">: {title}</span>
+          <ArrowUpRight aria-hidden="true" className="size-4" />
+        </Link>
+      )}
+    </TitleBar>
+  );
+}
+
+export type BackPath = "/noticias" | "/vida-academica";
+
+export function BackLink({ to, label }: { to: BackPath; label: string }) {
+  return (
+    <Link to={to} className={NAV_LINK}>
+      <ArrowLeft aria-hidden="true" className="size-4" />
+      {label}
+    </Link>
+  );
+}
+
+export function PageHead({
+  title,
+  action,
+  children,
+}: {
+  title: string;
+  /** Rendered on the title row, aligned right. */
+  action?: ReactNode;
+  children?: ReactNode;
+}) {
+  return (
+    <section className="bg-background text-foreground">
+      <div className="mx-auto max-w-7xl px-4 pt-12 md:px-8 md:pt-20">
+        <TitleBar as="h1" title={title}>
+          {action}
+        </TitleBar>
+        {children && <div className="mt-4 text-sm text-paper/70">{children}</div>}
       </div>
     </section>
+  );
+}
+
+/** Shared look of filter controls: outlined at rest, filled with the accent when on. */
+const filterChipClass = (active: boolean) =>
+  `shrink-0 border px-3 py-2 text-xs uppercase ${active ? "border-neon bg-neon text-ink" : "border-paper/30 hover:border-neon"}`;
+
+export function FilterChip({
+  active,
+  onClick,
+  children,
+}: {
+  active: boolean;
+  onClick: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={active}
+      className={filterChipClass(active)}
+    >
+      {children}
+    </button>
+  );
+}
+
+/** On/off filter styled as a filter chip, with a square check box in front of the label. */
+export function FilterCheckbox({
+  checked,
+  onCheckedChange,
+  className = "",
+  children,
+}: {
+  checked: boolean;
+  onCheckedChange: (checked: boolean) => void;
+  className?: string;
+  children: ReactNode;
+}) {
+  const id = useId();
+  return (
+    <label
+      htmlFor={id}
+      className={`inline-flex cursor-pointer items-center gap-2 ${filterChipClass(checked)} ${className}`}
+    >
+      <Checkbox
+        id={id}
+        checked={checked}
+        onCheckedChange={(value) => onCheckedChange(value === true)}
+        className="size-3.5 rounded-none border-paper/60 shadow-none data-[state=checked]:border-ink data-[state=checked]:bg-ink data-[state=checked]:text-neon [&_svg]:size-3"
+      />
+      {children}
+    </label>
+  );
+}
+
+/** Highlighted note: empty-state messages and short page notices share this one look. */
+export function Notice({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return (
+    <p className={`border-l-2 border-neon bg-card px-5 py-4 text-sm text-paper/70 ${className}`}>
+      {children}
+    </p>
+  );
+}
+
+/* Shows the whole image (no cropping) and fills the leftover space with a blurred copy of it. */
+export function ContainedImage({
+  src,
+  alt,
+  className = "",
+}: {
+  src: string;
+  alt: string;
+  className?: string;
+}) {
+  return (
+    <div className={`relative overflow-hidden ${className}`}>
+      <img
+        src={src}
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 h-full w-full scale-110 object-cover opacity-20 blur-xl"
+        loading="lazy"
+      />
+      <img
+        src={src}
+        alt={alt}
+        className="absolute inset-0 h-full w-full object-contain"
+        loading="lazy"
+      />
+    </div>
   );
 }

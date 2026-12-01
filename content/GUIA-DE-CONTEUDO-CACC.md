@@ -6,7 +6,7 @@ Este manual documenta o **comportamento implementado no código** `src/lib/conte
 
 - O site usa React + TanStack Router + Tailwind; as páginas mantêm a estética escura do CACC.
 - O Vite encontra arquivos `content/**/*.md` durante a compilação; o conteúdo não é atualizado em tempo real. Após o commit/deploy, as páginas refletem os novos arquivos.
-- O nome do arquivo vira o *slug*: `content/eventos/oficina-git.md` → `/eventos/oficina-git`. Evite espaços, acentos e maiúsculas no nome.
+- Nas coleções com página interna, o nome do arquivo vira o *slug*: `content/manuais/conectar-wifi.md` → `/manuais/conectar-wifi`. Evite espaços, acentos e maiúsculas no nome.
 - `---` delimita o **frontmatter YAML** (metadados). O texto abaixo é **Markdown**. Campos YAML sempre devem estar escritos com a grafia indicada.
 - Imagens em `public/images/eventos/capa.jpg` são referenciadas por `/images/eventos/capa.jpg`; não use `public/` no caminho HTML.
 - Modelos `.md.example` **não** entram no site; só renomeie para `.md` no momento de publicar. Esses arquivos de exemplo não devem ser copiados diretamente para a pasta publicada sem revisão.
@@ -18,7 +18,7 @@ Este manual documenta o **comportamento implementado no código** `src/lib/conte
 2. Copie para `titulo-descritivo.md` na **mesma pasta**; deixe o arquivo `.example` intacto.
 3. Edite os campos do frontmatter. No YAML, listas usam `- item` e valores com caracteres especiais podem exigir aspas.
 4. Preencha o corpo com Markdown, sem credenciais, dados pessoais sensíveis, conteúdos sem autorização ou fatos não conferidos.
-5. Nas quatro coleções novas, deixe `published: false` e `draft: true` até a revisão. Na hora de publicar: `published: true`, `draft: false`.
+5. Nas três coleções novas (`noticias`, `oportunidades`, `vida-academica`), deixe `published: false` e `draft: true` até a revisão. Na hora de publicar: `published: true`, `draft: false`.
 6. Rode `npm run build`, confira a página localmente e faça o commit na branch de trabalho; depois envie um PR.
 
 ## 2. Mapa das páginas
@@ -26,15 +26,13 @@ Este manual documenta o **comportamento implementado no código** `src/lib/conte
 | Interface | Origem dos dados | Observações |
 | --- | --- | --- |
 | **Início** `/` | `avisos`, `eventos`, `noticias`, `oportunidades`, `projetos`, `manuais` e `acervo` | O hero é componente TSX; os dados variáveis vêm das coleções. |
-| **Eventos** `/eventos` e `/eventos/:slug` | `content/eventos/*.md` | Separação entre próximos e passados. |
+| **Eventos** `/eventos` | `content/eventos/*.md` | Separação entre próximos e passados. Cartões abrem `url` externa; não há página interna. |
 | **Gestão** `/gestao` | `content/gestao/integrantes.md` | Um arquivo de configuração. |
-| **Projetos** `/projetos` e `/projetos/:slug` | `content/projetos/*.md` | Projeto do mês e lista. |
+| **Projetos** `/projetos` | `content/projetos/*.md` | Projeto do mês e lista. Cartões abrem `url` externa; não há página interna. |
 | **Lojinha** `/lojinha` | `content/lojinha/*.md` + `content/site.md` | Catálogo com modal e pedidos por WhatsApp. |
-| **Vida Acadêmica** `/vida-academica` e `/vida-academica/:slug` | `content/vida-academica/*.md` | O hub também tem atalhos fixos para Guias, Disciplinas e Acervo. |
-| **Disciplinas** `/vida-academica/disciplinas` e detalhe | `content/disciplinas/*.md` | Filtros por PPC e semestre, além de busca. |
-| **Guias/Manuais** `/manuais` e `/manuais/:slug` | `content/manuais/*.md` | Página de leitura com sumário automático. |
-| **Acervo** `/acervo` | `content/acervo/*.md` | Cartões que abrem URLs externas; não há artigo interno. |
-| **Oportunidades** `/oportunidades` e detalhe | `content/oportunidades/*.md` | Categoria, situação e filtro de inscrições abertas. |
+| **Vida Acadêmica** `/vida-academica` e `/vida-academica/:slug` | `content/vida-academica/*.md`, `content/manuais/*.md`, `content/acervo/*.md` | Seções Informações acadêmicas, Manuais e Acervo, nesta ordem. |
+| **Manual** `/manuais/:slug` | `content/manuais/*.md` | Página de leitura com sumário automático; listada na seção Manuais de Vida Acadêmica. |
+| **Oportunidades** `/oportunidades` | `content/oportunidades/*.md` | Categoria, situação e filtro de inscrições abertas. Cartões abrem `url` externa; não há página interna. |
 | **Notícias** `/noticias` e detalhe | `content/noticias/*.md` | Categoria, data e as 3 mais recentes na home. |
 | **Avisos** (faixa da home) | `content/avisos/*.md` | Somente o aviso mais recente aparece em destaque. |
 | **Configuração do site** | `content/site.md` | Links globais e WhatsApp padrão. |
@@ -47,27 +45,27 @@ Template: `content/eventos/modelo-completo.md.example`.
 | --- | --- | --- |
 | `title` | texto | Título do evento. |
 | `date` | texto `YYYY-MM-DD` | Data e ordenação; necessária para classificar automaticamente. |
-| `time`, `location` | texto | Horário e local. |
+| `time`, `location` | texto | Horário e local. O horário é exibido sempre como HH:MM, mesmo se digitado como "9h", "09:00h" ou "08h às 18h". |
 | `category` | texto | Etiqueta: oficina, palestra, defesa etc. |
 | `organizer` | texto | Organizador. |
 | `image` | caminho ou URL | Capa; vazio usa o tratamento gráfico existente. |
-| `registration_url` | URL | Link de inscrição, se aplicável. |
+| `url` | URL `https://...` | Página externa aberta ao clicar no cartão (inscrição, site oficial). Vazio ou sem `http(s)://`: o cartão não é clicável. |
 | `status` | `past`, `upcoming` ou omitido | Controla listagem passada/futura. |
 
 **Regra exata:** `past: true` é calculado quando `status === "past"` **ou** quando `status !== "upcoming"` e a `date` é anterior à data atual. Portanto, `status: upcoming` **força** o evento a continuar nos próximos mesmo se a data já passou; `status: past` **força** a lista de passados. A data é comparada em formato `YYYY-MM-DD` usando o dia UTC do JavaScript: eventos próximos da meia-noite podem ter diferença de fuso. Não há status de cancelamento implementado: não use `cancelled` esperando uma categoria própria. Para cancelar, atualize o texto e oriente os estudantes.
 
-**Início:** o primeiro item de `proximosEventos` vira o cartão principal; os seguintes aparecem na lista à direita. O resumo do card vem do primeiro parágrafo útil do Markdown. Escreva um parágrafo inicial curto, antes de `##`.
+**Início:** o primeiro item de `proximosEventos` vira o cartão principal; os seguintes aparecem na lista à direita. O resumo do cartão principal vem do primeiro parágrafo útil do Markdown; é a única parte do corpo exibida. Escreva um parágrafo inicial curto, antes de `##`.
 
 ## 4. Projetos — `content/projetos/`
 
 Template: `content/projetos/modelo-completo.md.example`.
 
 - `title`: título; `author`: estudantes/equipe; `description`: texto dos cards.
-- `image`: foto/capa; `technologies`: lista YAML de tecnologias.
-- `repository_url`: link do código; `demo_url`: link da demonstração.
+- `image`: foto/capa.
+- `url`: repositório ou demonstração aberta ao clicar no cartão. Vazio: cartão não clicável.
 - `featured: true` coloca o projeto à frente na ordenação; não garante sozinho o título **Projeto do Mês**.
 - `month_project: true` faz o projeto aparecer como **Projeto do Mês**. Use em **um único arquivo**. O site pega o primeiro que encontrar depois da ordenação, se houver mais de um.
-- O corpo Markdown aparece na página individual; a home mostra os primeiros projetos da lista ordenada.
+- O corpo Markdown não é exibido. A home mostra os primeiros projetos da lista ordenada.
 - `content/site.md` tem `vote_url`, usado no botão de votação do projeto do mês.
 
 ## 5. Gestão — `content/gestao/integrantes.md`
@@ -85,18 +83,19 @@ Modelo: `content/gestao/modelo-integrantes.md.example`.
 Modelo: `content/lojinha/modelo-completo.md.example`.
 
 - `title`, `price`: nome e preço em texto (ex.: `"R$ 35,00"`). Não há conversão numérica ou cálculo de frete.
+- Um preço sem número (ex.: `"Em breve"`) indica produto ainda não à venda: o cartão aparece sem seta e não abre detalhes nem pedido.
 - `images`: lista dos arquivos de foto; `images[0]` vira capa do cartão.
 - `sizes`: lista de tamanhos; para adesivos use `[]`.
 - `availability`: texto livre que só aparece se preenchido (por exemplo, `"Pré-venda"`). **Não representa controle automático de estoque**.
 - `whatsapp`: número específico do produto; quando vazio, é usado o `whatsapp` de `content/site.md`.
 - O corpo Markdown é exibido na janela de detalhes. O botão **Pedir no WhatsApp** abre uma conversa; não há checkout.
 
-## 7. Guias e Calouros — `content/manuais/`
+## 7. Manuais — `content/manuais/`
 
 Modelo: `content/manuais/modelo-completo.md.example`.
 
 - `title`, `description`: nome e resumo.
-- `category`: categoria usada para agrupar os guias (ex.: `Primeiros passos`, `Sistemas acadêmicos`, `Procedimentos`).
+- `category`: categoria do manual (ex.: `Primeiros passos`, `Sistemas acadêmicos`, `Procedimentos`).
 - `updated`: última conferência em `YYYY-MM-DD`.
 - `related`: lista de pares `label`/`url` mostrada após o artigo. Ex.: 
 
@@ -107,13 +106,13 @@ Modelo: `content/manuais/modelo-completo.md.example`.
   ```
 
 - O corpo do Markdown usa o renderizador `src/lib/content.ts`. Quando houver **mais de dois títulos `##`** (três ou mais), o site mostra um **sumário lateral no desktop e expansível no celular**.
-- Estes guias continuam acessíveis por `/manuais` mesmo quando anunciados como "Guias e Calouros" em Vida Acadêmica. Não remova as URLs antigas.
+- Todos os manuais aparecem na seção **Manuais** de `/vida-academica`; cada um abre sua página em `/manuais/:slug`. Não há página que liste só os manuais.
 
 ## 8. Acervo — `content/acervo/`
 
 Modelo: `content/acervo/modelo-completo.md.example`.
 
-- `title` (nome do material), `type` (Livro, Curso, Vídeo, Artigo, Ferramenta, Repositório), `category`, `description`, `url`, `image`.
+- `title` (nome do material), `type` (Livro, Curso, Vídeo, Artigo, Ferramenta, Repositório, Prática, Trilha), `category`, `description`, `url`, `image`.
 - Categorias válidas para os filtros atuais (use **exatamente** a grafia):
   1. Introdução à Computação
   2. Algoritmos e Estruturas de Dados
@@ -123,15 +122,16 @@ Modelo: `content/acervo/modelo-completo.md.example`.
   6. Cibersegurança
   7. Sistemas Operacionais
   8. Matemática e Computação
+- Os materiais aparecem na seção **Acervo** de `/vida-academica`, logo após os manuais, com filtro por categoria. Não há página própria do Acervo.
 - Os cards são links para `url`. O corpo Markdown **não é utilizado**, portanto descreva brevemente em `description`.
-- Sem imagem o site monta uma capa visual usando título, tipo e categoria.
+- Sem imagem, o cartão mostra só o tipo, o título e a descrição.
 
 ## 9. Avisos — `content/avisos/`
 
 Modelo: `content/avisos/modelo-completo.md.example`.
 
 - `title`: título da faixa; `date`: dia de publicação `YYYY-MM-DD`.
-- `important: false` → faixa **verde**; `important: true` → faixa **roxa**, conforme o tema atual.
+- `important: false` → faixa **lilás**; `important: true` → faixa **cinza**, conforme o tema atual.
 - O conteúdo Markdown é a mensagem da faixa. O site seleciona **o primeiro aviso depois de ordenar por data decrescente**; não há expiração automática.
 - Para um aviso que deixou de ser relevante, remova/arquive o `.md` ou publique outro mais recente. Para uma matéria longa, use `noticias/`.
 
@@ -150,7 +150,8 @@ Modelo: `content/noticias/modelo-completo.md.example`.
 
 Modelo: `content/oportunidades/modelo-completo.md.example`.
 
-- `title`, `description`, `category`, `organization`, `date`, `deadline`, `status`, `source_url`, `tags`, corpo Markdown.
+- `title`, `description`, `category`, `organization`, `date`, `deadline`, `status`, `url`, `tags`. O corpo Markdown não é exibido.
+- `url`: página oficial aberta ao clicar no cartão; aceita só `http://` ou `https://`. Vazio: cartão não clicável.
 - O mural possui filtro por categoria e opção **Apenas inscrições abertas**. A home exibe até três oportunidades classificadas como abertas.
 - `deadline`: `YYYY-MM-DD`, se confirmado. **Sem prazo e sem status não significa aberta**.
 - `status`: `aberta`, `encerrada`, `cancelada`, `fechada`, `sem_prazo` ou vazio (situação a confirmar).
@@ -161,28 +162,17 @@ Modelo: `content/oportunidades/modelo-completo.md.example`.
 - `published: false` ou `draft: true` ocultam a oportunidade. Confirme sempre o edital original.
 - A data atual usada pelo cálculo de prazo é da zona `America/Belem`; edite a fonte se a vaga for de outro fuso e o prazo encerrar por horário.
 
-## 12. Disciplinas — `content/disciplinas/`
-
-Modelo: `content/disciplinas/modelo-completo.md.example`.
-
-- `title`, `code`, `ppc`, `semester`, `workload`, `prerequisites`, `description`, `source_url` e corpo Markdown.
-- `ppc` aceita lista, por exemplo `["2010", "2024"]`; informe múltiplos PPCs **somente quando os dados forem realmente equivalentes**.
-- `semester` é texto, como `"1"`, e o catálogo o ordena numericamente; `prerequisites` é lista YAML.
-- Busca por nome, código e descrição; filtros por PPC e semestre são derivados dos arquivos publicados.
-- A ementa, bibliografia e orientações ficam no corpo Markdown. Separe **dados oficiais** de **dicas dos alunos**; registre o link do PPC em `source_url`.
-- `published: false` ou `draft: true` ocultam a disciplina até sua revisão.
-
-## 13. Vida Acadêmica — `content/vida-academica/`
+## 12. Vida Acadêmica — `content/vida-academica/`
 
 Modelo: `content/vida-academica/modelo-completo.md.example`.
 
 - `title`, `description`, `category`, `updated`, `source_url` e corpo Markdown.
 - Use para procedimentos, calendários, PPCs, TCC, estágio e normas que merecem página própria.
 - Não substitui **Manuais**: preferencialmente, use `manuais/` quando o conteúdo for um passo a passo operacional e `vida-academica/` quando for um tema acadêmico amplo, regulamento ou referência.
-- O hub `/vida-academica` possui blocos fixos para Guias, Disciplinas e Acervo. Os artigos desta pasta aparecem na seção de informações acadêmicas.
+- Os artigos desta pasta aparecem na seção **Informações acadêmicas** de `/vida-academica`, antes de Manuais e Acervo.
 - `published: false` ou `draft: true` ocultam o item.
 
-## 14. Configuração geral — `content/site.md`
+## 13. Configuração geral — `content/site.md`
 
 Modelo de referência: `content/modelo-site.md.example`. **Modifique o arquivo existente.**
 
@@ -191,7 +181,7 @@ Modelo de referência: `content/modelo-site.md.example`. **Modifique o arquivo e
 - `instagram`, `email`, `gestao_periodo`: dados globais disponíveis para os componentes atuais. Nem todos são necessariamente exibidos em todas as páginas.
 - A home (Hero e composição gráfica) é controlada em `src/routes/index.tsx`, com complementos em `src/components/site/PortalHome.tsx`. **Não existe um Markdown genérico que altera o layout da página inicial**.
 
-## 15. Regras de Markdown e design
+## 14. Regras de Markdown e design
 
 ```md
 ## Seção que aparece no sumário
@@ -211,7 +201,7 @@ Para blocos de código, use três crases e o nome da linguagem (por exemplo `ts`
 
 **Cuidado com segurança:** o site injeta o HTML gerado de Markdown em algumas páginas. Não aceite HTML arbitrário de pessoas não confiáveis; revise PRs e links, sobretudo imagens e URLs externas.
 
-## 16. Checklist antes do commit
+## 15. Checklist antes do commit
 
 - [ ] Usei um arquivo com nome simples (`meu-titulo.md`) na pasta correta.
 - [ ] Copiei o modelo e substituí TODOS os textos fictícios, fontes e caminhos.
@@ -226,17 +216,25 @@ Para blocos de código, use três crases e o nome da linguagem (por exemplo `ts`
 - [ ] Rodei `npm run build` e testei mobile e desktop.
 - [ ] `git diff --check` passou e nenhum conteúdo anterior foi removido sem intenção.
 
-## 17. Onde mudar a interface, se necessário
+## 16. Onde mudar a interface, se necessário
 
 | Objetivo | Código principal |
 | --- | --- |
 | Cores, fontes e elementos globais | `src/styles.css` |
 | Cabeçalho, rodapé e menu | `src/components/site/Shell.tsx` |
 | Hero e eventos na home | `src/routes/index.tsx` |
-| Notícias, oportunidades e atalhos na home | `src/components/site/PortalHome.tsx` |
+| Notícias e oportunidades na home | `src/components/site/PortalHome.tsx` |
 | Tipos, leitura e comportamento das coleções antigas | `src/lib/content.ts` |
 | Tipos, leitura e filtros das coleções novas | `src/lib/portal-content.ts` |
-| Páginas individuais antigas | `src/routes/eventos.$slug.tsx`, `src/routes/projetos.$slug.tsx`, `src/routes/manuais.$slug.tsx` |
+| Cartões e linhas de lista compartilhados por todas as páginas | `src/components/site/Cards.tsx` |
+| Página de Vida Acadêmica (informações, manuais e acervo) | `src/routes/vida-academica.index.tsx` |
+| Página individual de manual | `src/routes/manuais.$slug.tsx` |
 | Artigos das coleções novas | `src/components/site/PortalArticle.tsx` |
 
 Não edite código apenas para publicar conteúdo regular: os templates Markdown são suficientes na maioria dos casos.
+
+## Decisões
+
+- **Não há coleção de Disciplinas.** Ela foi removida com sua página porque não havia disciplinas publicadas, só modelos. Os endereços antigos redirecionam para `/vida-academica` (as regras de redirecionamento ficam em `vite.config.ts`).
+- **Eventos, projetos e oportunidades levam a sites externos.** As informações completas já vivem na página do organizador (inscrição, repositório, edital); duplicá-las aqui exigia manter dois textos em sincronia. Por isso essas coleções não têm página interna e usam um único campo `url`, o mesmo do Acervo. Sem `url`, o cartão continua exibindo as informações, mas não é clicável. Os endereços das antigas páginas internas redirecionam para a listagem da coleção.
+- **Manuais e Acervo são seções de Vida Acadêmica, não páginas próprias**, para que o conteúdo acadêmico fique reunido em uma só página; só cada manual mantém sua página de leitura. `/manuais` e `/acervo` redirecionam para `/vida-academica`.
