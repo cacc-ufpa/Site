@@ -32,7 +32,8 @@ function ManualPage() {
       title={m.title}
       description={m.description}
       date={m.updated}
-      body={m.body}
+      html={m.html}
+      headings={m.headings}
     >
       {m.related.length > 0 && (
         <aside className="mt-10 max-w-[68ch] card-surface p-5">

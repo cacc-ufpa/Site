@@ -52,7 +52,7 @@ Cada pasta de conteúdo possui um `modelo-completo.md.example` com **todos os ca
 
 **Rascunhos:** `published: false` e `draft: true` ocultam itens somente nas três coleções novas (`noticias`, `oportunidades`, `vida-academica`). Nos conteúdos originais, até `published: false` seria ignorado. Mantenha modelos e rascunhos antigos em `.md.example`.
 
-**Imagens:** arquivos em `public/images/...` são referenciados por `/images/...`. **Datas:** `YYYY-MM-DD` entre aspas. **Links externos:** use `https://...` e revise as fontes. **Markdown:** `##` seções, listas, tabelas, links e blocos de código continuam funcionando nos artigos.
+**Imagens:** arquivos em `public/images/...` são referenciados por `/images/...`. O build reduz cada imagem para no máximo 1600 px e a comprime; o arquivo original continua no repositório. **Datas:** `YYYY-MM-DD` entre aspas. **Links externos:** use `https://...` e revise as fontes. **Markdown:** `##` seções, listas, tabelas, links e blocos de código continuam funcionando nos artigos.
 
 O manual detalhado, com explicações e limitações reais do código, está em [`docs/GUIA-DE-CONTEUDO.md`](../docs/GUIA-DE-CONTEUDO.md).
 <!-- CACC-MODELOS-FIM -->

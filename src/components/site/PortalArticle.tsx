@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { DecodeText } from "@/components/site/DecodeText";
 import { BackLink, CardMeta, type BackPath } from "@/components/site/Shell";
 import { Button } from "@/components/ui/button";
-import { renderMarkdown } from "@/lib/content";
+import type { Heading } from "../../../plugins/markdown-content";
 
 /** Mesmo renderizador Markdown e classes prose-cacc para notícias, oportunidades, manuais e páginas acadêmicas. */
 export function PortalArticle({
@@ -14,7 +14,8 @@ export function PortalArticle({
   description,
   date,
   sourceUrl,
-  body,
+  html,
+  headings,
   extra,
   children,
 }: {
@@ -25,11 +26,11 @@ export function PortalArticle({
   description?: string;
   date?: string;
   sourceUrl?: string;
-  body: string;
+  html: string;
+  headings: Heading[];
   extra?: ReactNode;
   children?: ReactNode;
 }) {
-  const { html, headings } = renderMarkdown(body);
   return (
     <article className="mx-auto max-w-7xl px-4 py-(--section-y) md:px-8">
       <BackLink to={backTo} label={backLabel} />

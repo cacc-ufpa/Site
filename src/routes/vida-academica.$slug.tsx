@@ -30,7 +30,8 @@ function PaginaAcademica() {
       description={item.description}
       date={item.updated}
       sourceUrl={item.source_url}
-      body={item.body}
+      html={item.html}
+      headings={item.headings}
     />
   );
 }
