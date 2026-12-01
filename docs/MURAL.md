@@ -9,6 +9,15 @@ A shared whiteboard on the home page (`/#mural`) where students leave a drawing 
 3. **Send it**: "Confirmar" asks for name, entry year and consent, and posts the PNG plus its position to Netlify Forms (form `mural`). Nothing reaches the repository yet.
 4. **Moderate it** (see below). Once approved, it is a commit and appears after the next deploy.
 
+## Whiteboard conversion
+
+Uploads run through `src/lib/whiteboard.ts` in the browser, in one of two modes:
+
+- **Desenho** keeps the artwork. The background is the median color of the image border. Background-like pixels connected to the border are removed according to the level slider. Pixels enclosed by strokes are only removed when they nearly match the paper (inside an "o", for example), so light fills inside an outline stay.
+- **Contorno** traces edges, for photos and ready-made images.
+
+Each kept pixel takes a marker color. Grays go to black. Any other color picks the marker with the closest hue, with lightness only separating similar hues (brown from orange). Muted and pastel tones therefore keep their color instead of turning black.
+
 ## Data model
 
 Each approved contribution is two files:
@@ -69,5 +78,6 @@ CI (`.github/workflows/ci.yml`) runs the tests on every push, including one that
 - **Moderation happens before anything reaches GitHub.** The repository is public, so a pull request per submission would expose unmoderated images. Submissions wait privately in Netlify Forms; approval is a GitHub Action, which keeps "has write access" as the moderator rule and leaves an audit trail.
 - **Collisions are resolved at approval.** Two pending submissions can ask for the same area. Instead of reserving spots (which needs shared server state), the first approved keeps its place and the next moves to the nearest free spot. New contributions start on a random free spot, so collisions stay rare.
 - **One board that grows sideways.** The CACC wants a single board for everyone (about 30 students per year). It grows horizontally, not downward, because on a phone a vertical drag scrolls the page.
+- **Markers are matched by hue in OKLab.** Matching by full color distance turned muted purples black. CIELAB hue bends blues toward purple and left the CACC mascot halfway between the blue and purple markers. Background distance stays in CIELAB, where the level slider was tuned.
 - **Drawings and uploads are both PNG.** Storing strokes as vectors would add a second format with no gain on the board.
 - **Netlify Forms instead of a backend.** The site has no database or login; Netlify Forms gives private storage, spam filtering and email notices for free. Identity is self-declared (name and entry year), checked by moderation.

@@ -85,22 +85,50 @@ export function rgbToLab(r: number, g: number, b: number): Lab {
   return [116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)];
 }
 
-const MARKERS_LAB = MARKERS.map((m) => rgbToLab(...m.rgb));
+const toOklab = (r: number, g: number, b: number) => {
+  const R = SRGB_TO_LINEAR[Math.round(r)]!;
+  const G = SRGB_TO_LINEAR[Math.round(g)]!;
+  const B = SRGB_TO_LINEAR[Math.round(b)]!;
+  const l = Math.cbrt(0.4122214708 * R + 0.5363325363 * G + 0.0514459929 * B);
+  const m = Math.cbrt(0.2119034982 * R + 0.6806995451 * G + 0.1073969566 * B);
+  const s = Math.cbrt(0.0883024619 * R + 0.2817188376 * G + 0.6299787005 * B);
+  return {
+    L: 0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s,
+    a: 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s,
+    b: 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s,
+  };
+};
+
+/** OKLab chroma below which a pixel reads as gray (pencil, anti-aliased black, paper shadow) and takes the black marker. */
+const MIN_HUE_CHROMA = 0.04;
+/** Lightness only separates markers of similar hue (brown from orange), so it must not outweigh the hue. */
+const LIGHTNESS_WEIGHT = 0.3;
+
+const BLACK_MARKER = MARKERS.findIndex((m) => m.name === "Preto");
+const HUED_MARKERS = MARKERS.flatMap((m, index) => {
+  const { L, a, b } = toOklab(...m.rgb);
+  return Math.hypot(a, b) < MIN_HUE_CHROMA ? [] : [{ index, L, hue: Math.atan2(b, a) }];
+});
 
 /**
- * Lightness counts half: anti-aliased and shaded pixels are lighter versions of their stroke, and should snap to the
- * stroke's hue (a gray edge of a black line stays black instead of turning brown).
+ * Colored pixels pick their marker by hue, whatever their chroma or lightness, so muted and pastel tones keep their color
+ * instead of collapsing into black. OKLab rather than CIELAB because CIELAB's hue bends blues toward purple, which put
+ * the CACC mascot's purples halfway between the blue and purple markers.
  */
-function nearestMarker(L: number, a: number, b: number): number {
-  let best = 0;
+export function nearestMarker(r: number, g: number, b: number): number {
+  const color = toOklab(r, g, b);
+  if (Math.hypot(color.a, color.b) < MIN_HUE_CHROMA) return BLACK_MARKER;
+  const hue = Math.atan2(color.b, color.a);
+  let best = BLACK_MARKER;
   let bestDistance = Infinity;
-  MARKERS_LAB.forEach(([mL, ma, mb], i) => {
-    const distance = (0.5 * (L - mL)) ** 2 + (a - ma) ** 2 + (b - mb) ** 2;
+  for (const marker of HUED_MARKERS) {
+    const hueGap = 2 * Math.abs(Math.sin((hue - marker.hue) / 2));
+    const distance = Math.hypot(hueGap, LIGHTNESS_WEIGHT * (color.L - marker.L));
     if (distance < bestDistance) {
       bestDistance = distance;
-      best = i;
+      best = marker.index;
     }
-  });
+  }
   return best;
 }
 
@@ -111,6 +139,8 @@ export interface PreparedImage {
   /** L, a, b per pixel, composited over white. */
   lab: Float32Array;
   alpha: Uint8Array;
+  /** Index into {@link MARKERS} closest to each pixel. */
+  marker: Uint8Array;
   /** Dominant border color, or null when the border is already transparent (a cut-out PNG). */
   background: Lab | null;
 }
@@ -119,21 +149,31 @@ export function prepareImage({ data, width, height }: Pixels): PreparedImage {
   const count = width * height;
   const lab = new Float32Array(count * 3);
   const alpha = new Uint8Array(count);
+  const marker = new Uint8Array(count);
   for (let i = 0; i < count; i++) {
     const a = data[i * 4 + 3]!;
     const k = a / 255;
     const over = 255 * (1 - k);
-    const [L, la, lb] = rgbToLab(
+    const rgb = [
       data[i * 4]! * k + over,
       data[i * 4 + 1]! * k + over,
       data[i * 4 + 2]! * k + over,
-    );
+    ] as const;
+    const [L, la, lb] = rgbToLab(...rgb);
     lab[i * 3] = L;
     lab[i * 3 + 1] = la;
     lab[i * 3 + 2] = lb;
     alpha[i] = a;
+    marker[i] = nearestMarker(...rgb);
   }
-  return { width, height, lab, alpha, background: estimateBackground(lab, alpha, width, height) };
+  return {
+    width,
+    height,
+    lab,
+    alpha,
+    marker,
+    background: estimateBackground(lab, alpha, width, height),
+  };
 }
 
 /** Median of the opaque border pixels: paper of a scan, or the flat canvas color of digital art. */
@@ -172,36 +212,68 @@ export function convertToWhiteboard(
   for (let i = 0; i < coverage.length; i++) {
     if (coverage[i] === 0) continue;
     const source = mode === "outline" ? darkestNeighbor(image, i) : i;
-    const marker =
-      ink === "palette"
-        ? nearestMarker(
-            image.lab[source * 3]!,
-            image.lab[source * 3 + 1]!,
-            image.lab[source * 3 + 2]!,
-          )
-        : ink;
+    const marker = ink === "palette" ? image.marker[source]! : ink;
     const [r, g, b] = MARKERS[marker]!.rgb;
     out.set([r, g, b, Math.round(coverage[i]! * 255)], i * 4);
   }
   return out;
 }
 
-function drawingCoverage({ lab, alpha, background }: PreparedImage, level: number): Float32Array {
-  const coverage = new Float32Array(alpha.length);
-  const threshold = level * 0.6;
-  for (let i = 0; i < alpha.length; i++) {
-    const opacity = alpha[i]! / 255;
-    if (!background || level === 0) {
-      coverage[i] = opacity;
-      continue;
-    }
-    const distance = Math.hypot(
+/**
+ * Background-like pixels enclosed by strokes are only removed this close to the background: paper showing through a
+ * closed stroke (inside an "o", a face) goes, a light fill stays. Fixed rather than tied to the level so pastel fills
+ * survive however aggressive the removal is.
+ */
+const PAPER_TOLERANCE = 12;
+
+/** Only background reachable from the image border follows the level, so light fills inside a closed outline stay. */
+function drawingCoverage(
+  { lab, alpha, background, width, height }: PreparedImage,
+  level: number,
+): Float32Array {
+  const count = alpha.length;
+  const coverage = Float32Array.from(alpha, (a) => a / 255);
+  if (!background || level === 0) return coverage;
+  const distance = new Float32Array(count);
+  for (let i = 0; i < count; i++) {
+    distance[i] = Math.hypot(
       lab[i * 3]! - background[0],
       lab[i * 3 + 1]! - background[1],
       lab[i * 3 + 2]! - background[2],
     );
-    coverage[i] = clamp01((distance - threshold) / FEATHER) * opacity;
   }
+  const threshold = level * 0.6;
+  const enclosedThreshold = Math.min(threshold, PAPER_TOLERANCE);
+  const isBackgroundLike = (i: number) => distance[i]! < threshold + FEATHER;
+  const removal = (i: number, from: number) =>
+    clamp01((distance[i]! - from) / FEATHER) * coverage[i]!;
+
+  const reached = new Uint8Array(count);
+  const stack = new Int32Array(count);
+  let top = 0;
+  const visit = (i: number) => {
+    if (reached[i] || !isBackgroundLike(i)) return;
+    reached[i] = 1;
+    stack[top++] = i;
+  };
+  for (let x = 0; x < width; x++) {
+    visit(x);
+    visit((height - 1) * width + x);
+  }
+  for (let y = 1; y < height - 1; y++) {
+    visit(y * width);
+    visit(y * width + width - 1);
+  }
+  while (top > 0) {
+    const i = stack[--top]!;
+    const x = i % width;
+    if (x > 0) visit(i - 1);
+    if (x < width - 1) visit(i + 1);
+    if (i >= width) visit(i - width);
+    if (i < count - width) visit(i + width);
+  }
+  for (let i = 0; i < count; i++)
+    coverage[i] = removal(i, reached[i] ? threshold : enclosedThreshold);
   return coverage;
 }
 

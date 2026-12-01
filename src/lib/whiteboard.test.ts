@@ -3,6 +3,7 @@ import {
   MARKERS,
   convertToWhiteboard,
   fitWithin,
+  nearestMarker,
   prepareImage,
   trimBounds,
   validateUpload,
@@ -25,6 +26,22 @@ function squareOn(size: number, inner: number, background: Rgba, ink: Rgba): Pix
     }
   }
   return { data, width: size, height: size };
+}
+
+/** Square image of `background` with a centered ring of `ink`, `ring` pixels thick, around a `fill` core. */
+function ringOn(size: number, ring: number, background: Rgba, ink: Rgba, fill: Rgba): Pixels {
+  const image = squareOn(size, size / 2, background, ink);
+  const inner = squareOn(size, size / 2 - 2 * ring, background, fill);
+  const start = size / 4 + ring;
+  for (let y = start; y < size - start; y++) {
+    for (let x = start; x < size - start; x++) {
+      image.data.set(
+        inner.data.slice((y * size + x) * 4, (y * size + x) * 4 + 4),
+        (y * size + x) * 4,
+      );
+    }
+  }
+  return image;
 }
 
 const pixelAt = (out: Uint8ClampedArray, size: number, x: number, y: number) =>
@@ -97,6 +114,27 @@ describe("convertToWhiteboard in drawing mode", () => {
     expect(pixelAt(out, 10, 5, 5)).toEqual([...rgbOf("Azul"), 255]);
   });
 
+  it("keeps a pastel fill enclosed by a stroke even at a high level", () => {
+    const lilac: Rgba = [200, 185, 235, 255];
+    const out = convertToWhiteboard(prepareImage(ringOn(20, 2, WHITE, BLACK, lilac)), {
+      mode: "drawing",
+      level: 80,
+      ink: "palette",
+    });
+    expect(pixelAt(out, 20, 0, 0)[3]).toBe(0);
+    expect(pixelAt(out, 20, 10, 10)).toEqual([...rgbOf("Roxo"), 255]);
+  });
+
+  it("drops paper showing through a closed stroke", () => {
+    const out = convertToWhiteboard(prepareImage(ringOn(20, 2, WHITE, BLACK, WHITE)), {
+      mode: "drawing",
+      level: 30,
+      ink: "palette",
+    });
+    expect(pixelAt(out, 20, 10, 10)[3]).toBe(0);
+    expect(pixelAt(out, 20, 6, 10)[3]).toBe(255);
+  });
+
   it("keeps the background when the level is zero", () => {
     const out = convertToWhiteboard(prepareImage(squareOn(10, 4, WHITE, BLACK)), {
       mode: "drawing",
@@ -114,6 +152,28 @@ describe("convertToWhiteboard in drawing mode", () => {
     });
     expect(pixelAt(out, 10, 0, 0)[3]).toBe(0);
     expect(pixelAt(out, 10, 5, 5)[3]).toBe(255);
+  });
+});
+
+describe("nearestMarker", () => {
+  const nameOf = (rgb: [number, number, number]) => MARKERS[nearestMarker(...rgb)]!.name;
+
+  it("keeps muted and dark purples purple instead of black", () => {
+    expect(nameOf([96, 86, 139])).toBe("Roxo");
+    expect(nameOf([120, 106, 159])).toBe("Roxo");
+    expect(nameOf([172, 149, 201])).toBe("Roxo");
+  });
+
+  it("sends grays and near-black strokes to the black marker", () => {
+    expect(nameOf([0, 0, 0])).toBe("Preto");
+    expect(nameOf([140, 140, 140])).toBe("Preto");
+    expect(nameOf([40, 35, 30])).toBe("Preto");
+  });
+
+  it("tells a navy pen from purple, and brown from orange", () => {
+    expect(nameOf([20, 30, 110])).toBe("Azul");
+    expect(nameOf([120, 75, 35])).toBe("Marrom");
+    expect(nameOf([245, 150, 50])).toBe("Laranja");
   });
 });
 
