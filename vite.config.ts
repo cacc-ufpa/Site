@@ -1,6 +1,6 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
-import { markdownContent } from "./plugins/markdown-content";
-import { optimizeImages } from "./plugins/optimize-images";
+import { markdownContent } from "./plugins/markdown-content.ts";
+import { optimizeImages } from "./plugins/optimize-images.ts";
 
 const movedTo = (to: string) => ({ redirect: { to, status: 301 } });
 

@@ -1,7 +1,7 @@
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import path from "node:path";
-import { markdownContent } from "./plugins/markdown-content";
+import { markdownContent } from "./plugins/markdown-content.ts";
 
 export default defineConfig({
   plugins: [react(), markdownContent()],
