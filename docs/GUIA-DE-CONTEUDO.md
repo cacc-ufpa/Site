@@ -83,6 +83,7 @@ Modelo: `content/gestao/modelo-integrantes.md.example`.
 Modelo: `content/lojinha/modelo-completo.md.example`.
 
 - `title`, `price`: nome e preço em texto (ex.: `"R$ 35,00"`). Não há conversão numérica ou cálculo de frete.
+- Um preço sem número (ex.: `"Em breve"`) indica produto ainda não à venda: o cartão aparece sem seta e não abre detalhes nem pedido.
 - `images`: lista dos arquivos de foto; `images[0]` vira capa do cartão.
 - `sizes`: lista de tamanhos; para adesivos use `[]`.
 - `availability`: texto livre que só aparece se preenchido (por exemplo, `"Pré-venda"`). **Não representa controle automático de estoque**.

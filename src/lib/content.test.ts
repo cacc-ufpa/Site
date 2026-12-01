@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { clockTime, httpUrl } from "@/lib/content";
+import { clockTime, httpUrl, produtoAVenda } from "@/lib/content";
 
 describe("clockTime", () => {
   it("rewrites hand-typed times as HH:MM", () => {
@@ -33,5 +33,16 @@ describe("httpUrl", () => {
     expect(httpUrl(undefined)).toBe("");
     expect(httpUrl("github.com/cacc")).toBe("");
     expect(httpUrl("javascript:alert(1)")).toBe("");
+  });
+});
+
+describe("produtoAVenda", () => {
+  it("treats a price with an amount as on sale", () => {
+    expect(produtoAVenda({ price: "R$ 35,00" })).toBe(true);
+  });
+
+  it("treats a price without an amount as not on sale yet", () => {
+    expect(produtoAVenda({ price: "Em breve" })).toBe(false);
+    expect(produtoAVenda({ price: "" })).toBe(false);
   });
 });

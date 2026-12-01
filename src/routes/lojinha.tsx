@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Cover, PageHead } from "@/components/site/Shell";
-import { produtos, renderMarkdown, whatsappLink, type Produto } from "@/lib/content";
+import { produtoAVenda, produtos, renderMarkdown, whatsappLink, type Produto } from "@/lib/content";
 
 export const Route = createFileRoute("/lojinha")({
   head: () => ({
@@ -27,20 +27,29 @@ function Lojinha() {
         Produtos do CA. Sem carrinho: escolha, chame no WhatsApp e combine a retirada.
       </PageHead>
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-14 sm:grid-cols-2 md:px-8 lg:grid-cols-3">
-        {produtos.map((p, i) => (
-          <button key={p.slug} onClick={() => setSel(p)} className="group text-left">
-            <Cover
-              src={p.images[0] ?? ""}
-              alt={p.title}
-              tone={i % 2 ? "deep" : "ink"}
-              className="aspect-square w-full"
-            />
-            <div className="mt-3 flex items-baseline justify-between gap-4 border-b border-border pb-2">
-              <h2 className="font-title text-2xl font-bold group-hover:text-violet">{p.title}</h2>
-              <span className="font-mono text-sm">{p.price}</span>
-            </div>
-          </button>
-        ))}
+        {produtos.map((p, i) => {
+          const content = (
+            <>
+              <Cover
+                src={p.images[0] ?? ""}
+                alt={p.title}
+                tone={i % 2 ? "deep" : "ink"}
+                className="aspect-square w-full"
+              />
+              <div className="mt-3 flex items-baseline justify-between gap-4 border-b border-border pb-2">
+                <h2 className="font-title text-2xl font-bold group-hover:text-violet">{p.title}</h2>
+                <span className="font-mono text-sm">{p.price}</span>
+              </div>
+            </>
+          );
+          return produtoAVenda(p) ? (
+            <button key={p.slug} onClick={() => setSel(p)} className="group text-left">
+              {content}
+            </button>
+          ) : (
+            <div key={p.slug}>{content}</div>
+          );
+        })}
       </div>
       <Dialog open={!!sel} onOpenChange={(o) => !o && setSel(null)}>
         {sel && (

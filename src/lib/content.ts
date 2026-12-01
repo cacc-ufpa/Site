@@ -261,6 +261,9 @@ export const site = {
   gestao_periodo: str(siteData.gestao_periodo),
 };
 
+/** Only a price with an amount can be ordered; text such as "Em breve" marks a product that isn't on sale yet. */
+export const produtoAVenda = (p: Pick<Produto, "price">) => /\d/.test(p.price);
+
 export const whatsappLink = (p: Produto) => {
   const n = (p.whatsapp || site.whatsapp).replace(/\D/g, "");
   return `https://wa.me/${n}?text=${encodeURIComponent(`Olá! Tenho interesse em: ${p.title}`)}`;

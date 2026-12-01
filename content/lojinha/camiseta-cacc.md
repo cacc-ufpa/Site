@@ -1,6 +1,6 @@
 ---
 title: "Camiseta CACC"
-price: "R$ 0,00"
+price: "Em breve"
 images: []
 sizes: ["P", "M", "G", "GG"]
 availability: ""
