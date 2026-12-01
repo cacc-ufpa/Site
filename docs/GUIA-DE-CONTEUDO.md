@@ -19,7 +19,7 @@ Este manual documenta o **comportamento implementado no código** `src/lib/conte
 3. Edite os campos do frontmatter. No YAML, listas usam `- item` e valores com caracteres especiais podem exigir aspas.
 4. Preencha o corpo com Markdown, sem credenciais, dados pessoais sensíveis, conteúdos sem autorização ou fatos não conferidos.
 5. Nas três coleções novas (`noticias`, `oportunidades`, `vida-academica`), deixe `published: false` e `draft: true` até a revisão. Na hora de publicar: `published: true`, `draft: false`.
-6. Rode `npm run build`, confira a página localmente e faça o commit na branch de trabalho; depois envie um PR.
+6. Rode `npm run format` (o CI recusa arquivos fora do padrão do Prettier, inclusive `.md`) e `npm run build`, confira a página localmente e faça o commit na branch de trabalho; depois envie um PR.
 
 ## 2. Mapa das páginas
 
@@ -212,7 +212,7 @@ Para blocos de código, use três crases e o nome da linguagem (por exemplo `ts`
 - [ ] Evento: conferi `status: past/upcoming` ou optei por omitir para classificação automática.
 - [ ] Oportunidade: conferi status e `deadline` na fonte oficial.
 - [ ] Gestão, Projeto do Mês e `site.md`: atualizei somente o singleton correto.
-- [ ] Rodei `npm run build` e testei mobile e desktop.
+- [ ] Rodei `npm run format` e `npm run build` e testei mobile e desktop.
 - [ ] `git diff --check` passou e nenhum conteúdo anterior foi removido sem intenção.
 
 ## 16. Onde mudar a interface, se necessário
