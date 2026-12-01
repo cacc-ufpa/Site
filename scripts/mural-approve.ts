@@ -79,6 +79,7 @@ const slugify = (s: string) =>
     .replace(/(^-|-$)/g, "");
 
 async function approvedRects(): Promise<Rect[]> {
+  if (!existsSync(CONTENT_DIR)) return [];
   const files = (await readdir(CONTENT_DIR)).filter((f) => f.endsWith(".md"));
   return Promise.all(
     files.map(async (file) => {
@@ -129,6 +130,7 @@ export async function approve(submission: NetlifySubmission, image: Buffer): Pro
   const { rect, moved } = placeApproved(requested, info, await approvedRects());
 
   await mkdir(IMAGE_DIR, { recursive: true });
+  await mkdir(CONTENT_DIR, { recursive: true });
   await writeFile(path.join(IMAGE_DIR, `${slug}.png`), png);
   // JSON strings are valid YAML double-quoted scalars, which keeps names with quotes or colons safe.
   const frontmatter = [

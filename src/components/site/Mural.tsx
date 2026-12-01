@@ -365,7 +365,9 @@ export function Mural() {
         <p aria-live="polite" className="text-xs text-paper/70">
           {inspected
             ? `${inspected.name}, ${inspected.turma}`
-            : `${contributions.length} ${contributions.length === 1 ? "contribuição" : "contribuições"}`}
+            : contributions.length === 0
+              ? "Nenhuma contribuição ainda"
+              : `${contributions.length} ${contributions.length === 1 ? "contribuição" : "contribuições"}`}
         </p>
         <div className="flex gap-1">
           {[

@@ -36,8 +36,6 @@ height: 200
 date: 2026-11-30
 ```
 
-The `exemplo-*` files are placeholders drawn as SVG; delete them when real contributions arrive.
-
 ## Board rules
 
 All geometry lives in `src/lib/mural-geometry.ts`, shared by the site, the tests and the approval script.
