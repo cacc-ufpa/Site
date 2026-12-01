@@ -14,7 +14,7 @@ A shared whiteboard on the home page (`/#mural`) where students leave a drawing 
 Uploads run through `src/lib/whiteboard.ts` in the browser, in one of two modes:
 
 - **Desenho** keeps the artwork. The background is the median color of the image border. Background-like pixels connected to the border are removed according to the level slider. Pixels enclosed by strokes are only removed when they nearly match the paper (inside an "o", for example), so light fills inside an outline stay.
-- **Contorno** traces edges, for photos and ready-made images.
+- **Imagem pronta** traces edges, for photos and ready-made images.
 
 Each kept pixel takes a marker color. Grays go to black. Any other color picks the marker with the closest hue, with lightness only separating similar hues (brown from orange). Muted and pastel tones therefore keep their color instead of turning black.
 
