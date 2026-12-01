@@ -229,6 +229,11 @@
 .hero-heading-intro { font-size: 53px; font-style: normal; margin-bottom: 4px; }
 .project-card { background: var(--project-gradient); }
 .project-card-alt { background: var(--project-gradient-alt); }
+/* Kept faint because it sits behind the footer text. The grid wraps top to bottom, so those edges fade out to hide cells jumping across. */
+.life-background {
+  opacity: 0.22;
+  mask-image: linear-gradient(transparent, black 20%, black 80%, transparent);
+}
 .placeholder-art { background-image: var(--project-gradient); container-type: inline-size; }
 @container (max-width: 155px) {
   .placeholder-art > .tag { font-size: 8px; padding: 2px; }

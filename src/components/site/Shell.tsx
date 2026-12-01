@@ -1,6 +1,7 @@
 import { Link, useMatches } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Menu, X, Code2 } from "lucide-react";
+import { LifeBackground } from "@/components/site/LifeBackground";
 import { site } from "@/lib/content";
 
 const NAV = [
@@ -111,25 +112,26 @@ export function Header() {
 
 export function Footer() {
   return (
-    <footer className="bg-background text-foreground">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-[2fr_1fr_1fr] md:px-8">
+    <footer className="relative isolate overflow-hidden border-t border-divider bg-background text-foreground">
+      <LifeBackground />
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-6 px-4 py-8 md:px-8">
+        <p className="display shrink-0 text-display-lg text-paper">CACC</p>
         <div>
-          <p className="display text-6xl text-neon md:text-7xl">CACC</p>
-          <p className="mt-4 max-w-sm text-sm text-paper/70">
+          <p className="max-w-sm text-sm text-paper/70">
             Portal do Centro Acadêmico de Ciência da Computação. Feito pela comunidade, para a
             comunidade.
           </p>
+          <p className="mt-2 text-xs text-paper/50">Gestão Linus Torvalds {site.gestao_periodo}</p>
         </div>
-        <nav aria-label="Rodapé" className="grid grid-cols-2 gap-2 text-sm md:col-span-2">
-          {NAV.map((i) => (
-            <Link key={i.to} to={i.to} className="hover:text-neon">
-              {i.label}
-            </Link>
-          ))}
-        </nav>
-      </div>
-      <div className="border-t border-paper/10 px-4 py-4 text-center font-mono text-xs text-paper/50">
-        gestão {site.gestao_periodo} · Linus Torvalds
+        <a href="https://ufpa.br" target="_blank" rel="noreferrer" className="ml-auto shrink-0">
+          <img
+            src="/images/ufpa/brasao-ufpa-descritivo-branco.png"
+            alt="Universidade Federal do Pará"
+            width={621}
+            height={330}
+            className="h-24 w-auto"
+          />
+        </a>
       </div>
     </footer>
   );

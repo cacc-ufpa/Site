@@ -142,7 +142,9 @@ function RootComponent() {
         Pular para o conteúdo
       </a>
       <Header />
-      <main id="main">
+      {/* At least one screen tall (minus the sticky header), so the footer only shows after scrolling, even on short
+          pages. lvh, not svh: on mobile the footer must stay below the fold even when the browser bar collapses. */}
+      <main id="main" className="min-h-[calc(100lvh-var(--header-h))]">
         <Outlet />
       </main>
       <Footer />
