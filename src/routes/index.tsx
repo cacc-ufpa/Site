@@ -85,19 +85,12 @@ function Home() {
               que construímos e reúne o que todo o mundo precisa saber para sobreviver ao curso.
             </p>
             <div className="mt-6 flex flex-wrap gap-4">
-              <Button
-                asChild
-                className="h-11 rounded-none px-5 font-mono text-xs font-bold uppercase shadow-none"
-              >
+              <Button asChild size="cta">
                 <Link to="/gestao">
                   Conhecer o CACC <ArrowUpRight />
                 </Link>
               </Button>
-              <Button
-                asChild
-                variant="outline"
-                className="h-11 rounded-none border-paper/60 px-5 font-mono text-xs uppercase shadow-none"
-              >
+              <Button asChild variant="outline" size="cta">
                 <Link to="/eventos">
                   Próximos eventos <ArrowUpRight />
                 </Link>
