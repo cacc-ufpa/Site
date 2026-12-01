@@ -8,6 +8,8 @@ const nitro = {
   // Pages that no longer exist keep answering, so shared links and search results land on their new home.
   // Nitro applies these in the server function and also writes them to Netlify's _redirects.
   routeRules: {
+    "/acervo": movedTo("/vida-academica"),
+    "/manuais": movedTo("/vida-academica"),
     "/vida-academica/disciplinas": movedTo("/vida-academica"),
     "/vida-academica/disciplinas/:slug": movedTo("/vida-academica"),
     "/eventos/:slug": movedTo("/eventos"),

@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, BookOpen, LibraryBig } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import {
   dataPtBr,
   noticias,
@@ -92,54 +92,6 @@ export function PortalHomeOpportunities() {
         ) : (
           <Empty text="Nenhuma oportunidade com inscrições confirmadas no momento. Confira o mural completo." />
         )}
-      </div>
-    </section>
-  );
-}
-
-export function PortalAcademicShortcuts() {
-  const shortcuts = [
-    {
-      to: "/manuais" as const,
-      icon: BookOpen,
-      title: "Guias e Calouros",
-      description: "Procedimentos e primeiros passos.",
-    },
-    {
-      to: "/acervo" as const,
-      icon: LibraryBig,
-      title: "Acervo",
-      description: "Livros, cursos e materiais para estudar.",
-    },
-  ];
-  return (
-    <section className="border-t border-paper/20 bg-background">
-      <div className="mx-auto max-w-7xl px-4 py-14 md:px-8">
-        <SectionHeader
-          n="05"
-          title="Vida Acadêmica"
-          to="/vida-academica"
-          label="Explorar central"
-        />
-        <div className="grid gap-4 md:grid-cols-3">
-          {shortcuts.map((item) => {
-            const Icon = item.icon;
-            return (
-              <Link
-                key={item.to}
-                to={item.to}
-                className="group flex min-h-48 flex-col border border-paper/30 bg-card p-5 hover:border-neon"
-              >
-                <Icon className="size-8 text-neon" strokeWidth={1.5} />
-                <h3 className="font-title mt-5 text-2xl font-bold group-hover:text-neon">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm text-paper/70">{item.description}</p>
-                <ArrowUpRight className="mt-auto ml-auto size-5 text-violet" />
-              </Link>
-            );
-          })}
-        </div>
       </div>
     </section>
   );

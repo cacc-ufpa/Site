@@ -10,11 +10,9 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AcervoRouteImport } from './routes/acervo'
 import { Route as GestaoRouteImport } from './routes/gestao'
 import { Route as LojinhaRouteImport } from './routes/lojinha'
 import { Route as EventosIndexRouteImport } from './routes/eventos.index'
-import { Route as ManuaisIndexRouteImport } from './routes/manuais.index'
 import { Route as ManuaisSlugRouteImport } from './routes/manuais.$slug'
 import { Route as NoticiasIndexRouteImport } from './routes/noticias.index'
 import { Route as NoticiasSlugRouteImport } from './routes/noticias.$slug'
@@ -26,11 +24,6 @@ import { Route as VidaAcademicaSlugRouteImport } from './routes/vida-academica.$
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AcervoRoute = AcervoRouteImport.update({
-  id: '/acervo',
-  path: '/acervo',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GestaoRoute = GestaoRouteImport.update({
@@ -46,11 +39,6 @@ const LojinhaRoute = LojinhaRouteImport.update({
 const EventosIndexRoute = EventosIndexRouteImport.update({
   id: '/eventos/',
   path: '/eventos/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ManuaisIndexRoute = ManuaisIndexRouteImport.update({
-  id: '/manuais/',
-  path: '/manuais/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ManuaisSlugRoute = ManuaisSlugRouteImport.update({
@@ -91,14 +79,12 @@ const VidaAcademicaSlugRoute = VidaAcademicaSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/acervo': typeof AcervoRoute
   '/gestao': typeof GestaoRoute
   '/lojinha': typeof LojinhaRoute
   '/manuais/$slug': typeof ManuaisSlugRoute
   '/noticias/$slug': typeof NoticiasSlugRoute
   '/vida-academica/$slug': typeof VidaAcademicaSlugRoute
   '/eventos/': typeof EventosIndexRoute
-  '/manuais/': typeof ManuaisIndexRoute
   '/noticias/': typeof NoticiasIndexRoute
   '/oportunidades/': typeof OportunidadesIndexRoute
   '/projetos/': typeof ProjetosIndexRoute
@@ -106,14 +92,12 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/acervo': typeof AcervoRoute
   '/gestao': typeof GestaoRoute
   '/lojinha': typeof LojinhaRoute
   '/manuais/$slug': typeof ManuaisSlugRoute
   '/noticias/$slug': typeof NoticiasSlugRoute
   '/vida-academica/$slug': typeof VidaAcademicaSlugRoute
   '/eventos': typeof EventosIndexRoute
-  '/manuais': typeof ManuaisIndexRoute
   '/noticias': typeof NoticiasIndexRoute
   '/oportunidades': typeof OportunidadesIndexRoute
   '/projetos': typeof ProjetosIndexRoute
@@ -122,14 +106,12 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/acervo': typeof AcervoRoute
   '/gestao': typeof GestaoRoute
   '/lojinha': typeof LojinhaRoute
   '/manuais/$slug': typeof ManuaisSlugRoute
   '/noticias/$slug': typeof NoticiasSlugRoute
   '/vida-academica/$slug': typeof VidaAcademicaSlugRoute
   '/eventos/': typeof EventosIndexRoute
-  '/manuais/': typeof ManuaisIndexRoute
   '/noticias/': typeof NoticiasIndexRoute
   '/oportunidades/': typeof OportunidadesIndexRoute
   '/projetos/': typeof ProjetosIndexRoute
@@ -139,14 +121,12 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/acervo'
     | '/gestao'
     | '/lojinha'
     | '/manuais/$slug'
     | '/noticias/$slug'
     | '/vida-academica/$slug'
     | '/eventos/'
-    | '/manuais/'
     | '/noticias/'
     | '/oportunidades/'
     | '/projetos/'
@@ -154,14 +134,12 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/acervo'
     | '/gestao'
     | '/lojinha'
     | '/manuais/$slug'
     | '/noticias/$slug'
     | '/vida-academica/$slug'
     | '/eventos'
-    | '/manuais'
     | '/noticias'
     | '/oportunidades'
     | '/projetos'
@@ -169,14 +147,12 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
-    | '/acervo'
     | '/gestao'
     | '/lojinha'
     | '/manuais/$slug'
     | '/noticias/$slug'
     | '/vida-academica/$slug'
     | '/eventos/'
-    | '/manuais/'
     | '/noticias/'
     | '/oportunidades/'
     | '/projetos/'
@@ -185,14 +161,12 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AcervoRoute: typeof AcervoRoute
   GestaoRoute: typeof GestaoRoute
   LojinhaRoute: typeof LojinhaRoute
   ManuaisSlugRoute: typeof ManuaisSlugRoute
   NoticiasSlugRoute: typeof NoticiasSlugRoute
   VidaAcademicaSlugRoute: typeof VidaAcademicaSlugRoute
   EventosIndexRoute: typeof EventosIndexRoute
-  ManuaisIndexRoute: typeof ManuaisIndexRoute
   NoticiasIndexRoute: typeof NoticiasIndexRoute
   OportunidadesIndexRoute: typeof OportunidadesIndexRoute
   ProjetosIndexRoute: typeof ProjetosIndexRoute
@@ -206,13 +180,6 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/acervo': {
-      id: '/acervo'
-      path: '/acervo'
-      fullPath: '/acervo'
-      preLoaderRoute: typeof AcervoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/gestao': {
@@ -234,13 +201,6 @@ declare module '@tanstack/react-router' {
       path: '/eventos'
       fullPath: '/eventos/'
       preLoaderRoute: typeof EventosIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/manuais/': {
-      id: '/manuais/'
-      path: '/manuais'
-      fullPath: '/manuais/'
-      preLoaderRoute: typeof ManuaisIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/manuais/$slug': {
@@ -297,14 +257,12 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AcervoRoute: AcervoRoute,
   GestaoRoute: GestaoRoute,
   LojinhaRoute: LojinhaRoute,
   ManuaisSlugRoute: ManuaisSlugRoute,
   NoticiasSlugRoute: NoticiasSlugRoute,
   VidaAcademicaSlugRoute: VidaAcademicaSlugRoute,
   EventosIndexRoute: EventosIndexRoute,
-  ManuaisIndexRoute: ManuaisIndexRoute,
   NoticiasIndexRoute: NoticiasIndexRoute,
   OportunidadesIndexRoute: OportunidadesIndexRoute,
   ProjetosIndexRoute: ProjetosIndexRoute,

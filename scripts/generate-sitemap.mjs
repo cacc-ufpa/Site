@@ -12,8 +12,6 @@ const fixed = [
   "/projetos",
   "/lojinha",
   "/vida-academica",
-  "/acervo",
-  "/manuais",
   "/oportunidades",
   "/noticias",
 ];

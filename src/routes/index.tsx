@@ -6,11 +6,7 @@ import ReactMarkdown from "react-markdown";
 import { Cover } from "@/components/site/Shell";
 import { acervo, avisos, fmtDate, manuais, projetos, proximosEventos } from "@/lib/content";
 
-import {
-  PortalHomeNews,
-  PortalHomeOpportunities,
-  PortalAcademicShortcuts,
-} from "@/components/site/PortalHome";
+import { PortalHomeNews, PortalHomeOpportunities } from "@/components/site/PortalHome";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -19,7 +15,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Portal do Centro Acadêmico de Ciência da Computação da UFPA, em Belém. Eventos, vida acadêmica, oportunidades, notícias e guias para estudantes.",
+          "Portal do Centro Acadêmico de Ciência da Computação da UFPA, em Belém. Eventos, vida acadêmica, oportunidades, notícias e manuais para estudantes.",
       },
       { property: "og:title", content: "CACC — Ciência da Computação UFPA" },
       {
@@ -310,8 +306,6 @@ function Home() {
         </div>
       </section>
 
-      <PortalAcademicShortcuts />
-
       {/* Materiais */}
       <section className="bg-ink text-paper">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 md:grid-cols-[1fr_2fr] md:px-8">
@@ -319,11 +313,8 @@ function Home() {
             <p className="font-mono text-xs text-neon">06 / ACERVO</p>
             <h2 className="display mt-2 text-6xl">Últimos materiais</h2>
             <div className="mt-6 flex gap-4 text-sm">
-              <Link to="/acervo" className="link-under">
-                Acervo
-              </Link>
-              <Link to="/manuais" className="link-under">
-                Manuais
+              <Link to="/vida-academica" className="link-under">
+                Vida Acadêmica
               </Link>
             </div>
           </div>

@@ -1,6 +1,6 @@
 # Portal Acadêmico do CACC — extensão incremental
 
-Esta migração adiciona **Vida Acadêmica**, **Oportunidades** e **Notícias** ao site existente, mantendo os documentos e a aparência do redesign anterior. Guias e Acervo permanecem nas rotas antigas `/manuais` e `/acervo`, mas passam a ser acessados pela página `/vida-academica`.
+Esta migração adiciona **Vida Acadêmica**, **Oportunidades** e **Notícias** ao site existente, mantendo os documentos e a aparência do redesign anterior. Manuais e Acervo são seções da página `/vida-academica`; cada manual mantém sua página em `/manuais/$slug`.
 
 ## Onde publicar
 

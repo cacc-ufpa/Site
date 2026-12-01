@@ -25,8 +25,8 @@ function ManualPage() {
   const { html, headings } = renderMarkdown(m.body);
   return (
     <article className="mx-auto max-w-6xl px-4 py-10 md:px-8">
-      <Link to="/manuais" className="font-mono text-xs uppercase link-under">
-        ← Manuais
+      <Link to="/vida-academica" className="font-mono text-xs uppercase link-under">
+        ← Vida Acadêmica
       </Link>
       <header className="mt-6 border-b border-border pb-6">
         <p className="tag bg-deep text-paper">{m.category}</p>

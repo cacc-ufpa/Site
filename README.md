@@ -17,9 +17,7 @@ O site é um portal **estático** com React, TanStack Router e Tailwind. Notíci
 | **Gestão** (`/gestao`) | `content/gestao/integrantes.md` | Foto coletiva, diretoria, cargos, biografias, links, destaque e modo de demonstração. |
 | **Projetos** (`/projetos`) | `content/projetos/*.md` | Autoria, descrição, imagem, link externo (`url`), `featured` e `month_project`. |
 | **Lojinha** (`/lojinha`) | `content/lojinha/*.md` | Preço, fotos, tamanhos, disponibilidade, descrição e contato WhatsApp. |
-| **Vida Acadêmica** (`/vida-academica`) | `content/vida-academica/*.md` | Procedimentos, PPCs, estágio, TCC, calendários e links institucionais. |
-| **Guias e Calouros** (`/manuais`) | `content/manuais/*.md` | Guias passo a passo com categoria, atualização e links relacionados. |
-| **Acervo** (`/acervo`) | `content/acervo/*.md` | Catálogo de links para livros, cursos, ferramentas etc., por categoria. |
+| **Vida Acadêmica** (`/vida-academica`) | `content/vida-academica/*.md`, `content/manuais/*.md`, `content/acervo/*.md` | Informações acadêmicas (procedimentos, PPCs, estágio, TCC), manuais passo a passo (cada um com página em `/manuais/:slug`) e acervo de materiais por categoria. |
 | **Oportunidades** (`/oportunidades`) | `content/oportunidades/*.md` | Vagas, bolsas, hackathons, editais, prazo, status e fonte. |
 | **Notícias** (`/noticias`) | `content/noticias/*.md` | Publicações com data, categoria, autor, capa, fontes e conteúdo. |
 | **Avisos** (faixa da home) | `content/avisos/*.md` | Mensagem breve; `important: false` verde / `true` roxo. |

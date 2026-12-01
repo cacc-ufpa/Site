@@ -30,9 +30,8 @@ Este manual documenta o **comportamento implementado no código** `src/lib/conte
 | **Gestão** `/gestao` | `content/gestao/integrantes.md` | Um arquivo de configuração. |
 | **Projetos** `/projetos` | `content/projetos/*.md` | Projeto do mês e lista. Cartões abrem `url` externa; não há página interna. |
 | **Lojinha** `/lojinha` | `content/lojinha/*.md` + `content/site.md` | Catálogo com modal e pedidos por WhatsApp. |
-| **Vida Acadêmica** `/vida-academica` e `/vida-academica/:slug` | `content/vida-academica/*.md` | O hub também tem atalhos fixos para Guias e Acervo. |
-| **Guias/Manuais** `/manuais` e `/manuais/:slug` | `content/manuais/*.md` | Página de leitura com sumário automático. |
-| **Acervo** `/acervo` | `content/acervo/*.md` | Cartões que abrem URLs externas; não há artigo interno. |
+| **Vida Acadêmica** `/vida-academica` e `/vida-academica/:slug` | `content/vida-academica/*.md`, `content/manuais/*.md`, `content/acervo/*.md` | Seções Informações acadêmicas, Manuais e Acervo, nesta ordem. |
+| **Manual** `/manuais/:slug` | `content/manuais/*.md` | Página de leitura com sumário automático; listada na seção Manuais de Vida Acadêmica. |
 | **Oportunidades** `/oportunidades` | `content/oportunidades/*.md` | Categoria, situação e filtro de inscrições abertas. Cartões abrem `url` externa; não há página interna. |
 | **Notícias** `/noticias` e detalhe | `content/noticias/*.md` | Categoria, data e as 3 mais recentes na home. |
 | **Avisos** (faixa da home) | `content/avisos/*.md` | Somente o aviso mais recente aparece em destaque. |
@@ -90,12 +89,12 @@ Modelo: `content/lojinha/modelo-completo.md.example`.
 - `whatsapp`: número específico do produto; quando vazio, é usado o `whatsapp` de `content/site.md`.
 - O corpo Markdown é exibido na janela de detalhes. O botão **Pedir no WhatsApp** abre uma conversa; não há checkout.
 
-## 7. Guias e Calouros — `content/manuais/`
+## 7. Manuais — `content/manuais/`
 
 Modelo: `content/manuais/modelo-completo.md.example`.
 
 - `title`, `description`: nome e resumo.
-- `category`: categoria usada para agrupar os guias (ex.: `Primeiros passos`, `Sistemas acadêmicos`, `Procedimentos`).
+- `category`: categoria do manual (ex.: `Primeiros passos`, `Sistemas acadêmicos`, `Procedimentos`).
 - `updated`: última conferência em `YYYY-MM-DD`.
 - `related`: lista de pares `label`/`url` mostrada após o artigo. Ex.: 
 
@@ -106,7 +105,7 @@ Modelo: `content/manuais/modelo-completo.md.example`.
   ```
 
 - O corpo do Markdown usa o renderizador `src/lib/content.ts`. Quando houver **mais de dois títulos `##`** (três ou mais), o site mostra um **sumário lateral no desktop e expansível no celular**.
-- Estes guias continuam acessíveis por `/manuais` mesmo quando anunciados como "Guias e Calouros" em Vida Acadêmica. Não remova as URLs antigas.
+- Todos os manuais aparecem na seção **Manuais** de `/vida-academica`; cada um abre sua página em `/manuais/:slug`. Não há página que liste só os manuais.
 
 ## 8. Acervo — `content/acervo/`
 
@@ -122,6 +121,7 @@ Modelo: `content/acervo/modelo-completo.md.example`.
   6. Cibersegurança
   7. Sistemas Operacionais
   8. Matemática e Computação
+- Os materiais aparecem na seção **Acervo** de `/vida-academica`, logo após os manuais, com filtro por categoria. Não há página própria do Acervo.
 - Os cards são links para `url`. O corpo Markdown **não é utilizado**, portanto descreva brevemente em `description`.
 - Sem imagem o site monta uma capa visual usando título, tipo e categoria.
 
@@ -168,7 +168,7 @@ Modelo: `content/vida-academica/modelo-completo.md.example`.
 - `title`, `description`, `category`, `updated`, `source_url` e corpo Markdown.
 - Use para procedimentos, calendários, PPCs, TCC, estágio e normas que merecem página própria.
 - Não substitui **Manuais**: preferencialmente, use `manuais/` quando o conteúdo for um passo a passo operacional e `vida-academica/` quando for um tema acadêmico amplo, regulamento ou referência.
-- O hub `/vida-academica` possui blocos fixos para Guias e Acervo. Os artigos desta pasta aparecem na seção de informações acadêmicas.
+- Os artigos desta pasta aparecem na seção **Informações acadêmicas** de `/vida-academica`, antes de Manuais e Acervo.
 - `published: false` ou `draft: true` ocultam o item.
 
 ## 13. Configuração geral — `content/site.md`
@@ -225,6 +225,7 @@ Para blocos de código, use três crases e o nome da linguagem (por exemplo `ts`
 | Notícias, oportunidades e atalhos na home | `src/components/site/PortalHome.tsx` |
 | Tipos, leitura e comportamento das coleções antigas | `src/lib/content.ts` |
 | Tipos, leitura e filtros das coleções novas | `src/lib/portal-content.ts` |
+| Página de Vida Acadêmica (informações, manuais e acervo) | `src/routes/vida-academica.index.tsx` |
 | Página individual de manual | `src/routes/manuais.$slug.tsx` |
 | Artigos das coleções novas | `src/components/site/PortalArticle.tsx` |
 
@@ -234,3 +235,4 @@ Não edite código apenas para publicar conteúdo regular: os templates Markdown
 
 - **Não há coleção de Disciplinas.** Ela foi removida com sua página porque não havia disciplinas publicadas, só modelos. Os endereços antigos redirecionam para `/vida-academica` (as regras de redirecionamento ficam em `vite.config.ts`).
 - **Eventos, projetos e oportunidades levam a sites externos.** As informações completas já vivem na página do organizador (inscrição, repositório, edital); duplicá-las aqui exigia manter dois textos em sincronia. Por isso essas coleções não têm página interna e usam um único campo `url`, o mesmo do Acervo. Sem `url`, o cartão continua exibindo as informações, mas não é clicável. Os endereços das antigas páginas internas redirecionam para a listagem da coleção.
+- **Manuais e Acervo são seções de Vida Acadêmica, não páginas próprias**, para que o conteúdo acadêmico fique reunido em uma só página; só cada manual mantém sua página de leitura. `/manuais` e `/acervo` redirecionam para `/vida-academica`.
