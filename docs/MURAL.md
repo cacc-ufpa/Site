@@ -1,0 +1,73 @@
+# Mural
+
+A shared whiteboard on the home page (`/#mural`) where students leave a drawing or signature. Contributions are only added, never edited by others, and every one is moderated before it shows up.
+
+## Contribution flow
+
+1. **Make it** at `/mural/enviar`: draw on the page (`DrawingPad`) or upload an image (`WhiteboardConverter`), which is converted to the whiteboard style (background removed, colors snapped to the marker palette). Both produce a PNG cropped to its visible pixels.
+2. **Place it** on the home board: it arrives selected on a random free spot; the author drags it and resizes it from the corners.
+3. **Send it**: "Confirmar" asks for name, entry year and consent, and posts the PNG plus its position to Netlify Forms (form `mural`). Nothing reaches the repository yet.
+4. **Moderate it** (see below). Once approved, it is a commit and appears after the next deploy.
+
+## Data model
+
+Each approved contribution is two files:
+
+- `public/images/mural/<slug>.png`, the image.
+- `content/mural/<slug>.md`, frontmatter only:
+
+```yaml
+name: "Ana Silva"
+turma: "2023" # year the author entered the course
+image: "/images/mural/<slug>.png"
+x: 1600 # position and size in board units
+y: 900
+width: 200
+height: 200
+date: 2026-11-30
+```
+
+The `exemplo-*` files are placeholders drawn as SVG; delete them when real contributions arrive.
+
+## Board rules
+
+All geometry lives in `src/lib/mural-geometry.ts`, shared by the site, the tests and the approval script.
+
+- The board is 1200 units tall and at least 2400 wide. When a 320×320 contribution no longer fits anywhere, it grows sideways in steps of 600 (`boardFor`).
+- A contribution takes at most 320×320 units of area, has sides of at least 40 and keeps 12 units of space from its neighbors.
+- The view opens zoomed out as far as allowed (the board covers the frame, with no empty area around it) and zooms in up to 6×. There is no mouse-wheel zoom; the wheel scrolls the page.
+
+## Moderation
+
+Moderators are the people with write access to the GitHub repository.
+
+1. Netlify emails a notice for each new submission. Open **Netlify → Forms → mural** to see the image, the name and the entry year.
+2. **Approve**: copy the submission ID, then in GitHub go to **Actions → Aprovar contribuição do mural → Run workflow** and paste it. The workflow (`scripts/mural-approve.ts`):
+   - re-encodes the image (drops anything besides pixels, caps it at 1024 px);
+   - corrects the size to the image's proportions and the limits;
+   - if another approved contribution already took that area, moves it to the nearest free spot and says so in the run summary;
+   - commits the two files to `main`, which triggers the deploy.
+3. **Reject**: delete the submission in Netlify. Nothing was ever public.
+4. **Remove later** (author's request, LGPD): delete the two files in a commit.
+
+Approvals run one at a time (`concurrency` in the workflow), so two can't take the same spot.
+
+### Setup
+
+- Netlify: form detection enabled. It finds the form declared in `public/__forms.html`; its fields must match `src/lib/mural-submission.ts`.
+- GitHub repository secret `NETLIFY_AUTH_TOKEN`: a Netlify personal access token that can read the site's form submissions.
+- GitHub repository variable `NETLIFY_SITE_ID`: the site ID from Netlify (Site configuration → Site details).
+
+In local development there is no Netlify Forms, so sending is simulated and the page says so.
+
+## Checks
+
+CI (`.github/workflows/ci.yml`) runs the tests on every push, including one that fails if any two contributions in `content/mural` overlap or leave the board.
+
+## Decisions
+
+- **Moderation happens before anything reaches GitHub.** The repository is public, so a pull request per submission would expose unmoderated images. Submissions wait privately in Netlify Forms; approval is a GitHub Action, which keeps "has write access" as the moderator rule and leaves an audit trail.
+- **Collisions are resolved at approval.** Two pending submissions can ask for the same area. Instead of reserving spots (which needs shared server state), the first approved keeps its place and the next moves to the nearest free spot. New contributions start on a random free spot, so collisions stay rare.
+- **One board that grows sideways.** The CACC wants a single board for everyone (about 30 students per year). It grows horizontally, not downward, because on a phone a vertical drag scrolls the page.
+- **Drawings and uploads are both PNG.** Storing strokes as vectors would add a second format with no gain on the board.
+- **Netlify Forms instead of a backend.** The site has no database or login; Netlify Forms gives private storage, spam filtering and email notices for free. Identity is self-declared (name and entry year), checked by moderation.

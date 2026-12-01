@@ -45,6 +45,7 @@ Cada pasta de conteúdo possui um `modelo-completo.md.example` com **todos os ca
 | `noticias/` | `title`, `description`, `date`, `updated`, `category`, `author`, `image`, `source_url`, `published`, `draft`. |
 | `oportunidades/` | `title`, `description`, `category`, `organization`, `date`, `deadline`, `status`, `url`, `tags`, `published`, `draft`. Cartão abre `url` externa, corpo Markdown não é usado. |
 | `vida-academica/` | `title`, `description`, `category`, `updated`, `source_url`, `published`, `draft`. |
+| `mural/` | `name`, `turma`, `image`, `x`, `y`, `width`, `height`, `date`. Gerado pelo workflow de aprovação; não edite à mão (veja `docs/MURAL.md`). |
 | `site.md` | Arquivo único: `whatsapp`, `vote_url`, `instagram`, `email`, `gestao_periodo`. Use `content/modelo-site.md.example` como referência. |
 
 **Não crie segundos arquivos `.md` em `gestao/` ou outro `site.md`**: esses conteúdos são de configuração única. Modifique os arquivos existentes.

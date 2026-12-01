@@ -12,7 +12,7 @@ O site é um portal **estático** com React, TanStack Router e Tailwind. Notíci
 
 | Área exibida | Pasta/arquivo de edição | O que o arquivo permite definir |
 | --- | --- | --- |
-| **Início** (`/`) | Reúne várias coleções | Hero fixo em TSX; faixa do aviso mais recente; 3 notícias recentes; próximos eventos; oportunidades abertas; projetos em destaque; últimos manuais e materiais do acervo. |
+| **Início** (`/`) | Reúne várias coleções | Hero fixo em TSX; faixa do aviso mais recente; mural de desenhos e assinaturas; 3 notícias recentes; próximos eventos; oportunidades abertas; projetos em destaque; últimos manuais e materiais do acervo. |
 | **Eventos** (`/eventos`) | `content/eventos/*.md` | Data, horário, local, organizador, categoria, imagem, inscrições e `status: upcoming`/`past`. |
 | **Gestão** (`/gestao`) | `content/gestao/integrantes.md` | Foto coletiva, diretoria, cargos, biografias, links, destaque e modo de demonstração. |
 | **Projetos** (`/projetos`) | `content/projetos/*.md` | Autoria, descrição, imagem, link externo (`url`), `featured` e `month_project`. |
@@ -21,6 +21,7 @@ O site é um portal **estático** com React, TanStack Router e Tailwind. Notíci
 | **Oportunidades** (`/oportunidades`) | `content/oportunidades/*.md` | Vagas, bolsas, hackathons, editais, prazo, status e fonte. |
 | **Notícias** (`/noticias`) | `content/noticias/*.md` | Publicações com data, categoria, autor, capa, fontes e conteúdo. |
 | **Avisos** (faixa da home) | `content/avisos/*.md` | Mensagem breve; `important: false` lilás / `true` cinza. |
+| **Mural** (`/#mural`, envio em `/mural/enviar`) | `content/mural/*.md` e `public/images/mural/` | Contribuições aprovadas (nome, ano de entrada, posição e tamanho). Criadas pelo workflow de aprovação, não à mão; veja `docs/MURAL.md`. |
 | **Configuração geral** | `content/site.md` | WhatsApp padrão da lojinha, link de votação, redes, e-mail e período da gestão. |
 
 **Comece pelos modelos** em cada pasta: `modelo-completo.md.example`. Eles não são publicados. Para criar uma notícia, por exemplo, copie `content/noticias/modelo-completo.md.example` para `content/noticias/titulo-da-noticia.md`, preencha os dados e marque `published: true` e `draft: false` quando estiver revisada.

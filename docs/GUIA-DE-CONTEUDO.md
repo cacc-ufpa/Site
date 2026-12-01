@@ -25,7 +25,7 @@ Este manual documenta o **comportamento implementado no código** `src/lib/conte
 
 | Interface | Origem dos dados | Observações |
 | --- | --- | --- |
-| **Início** `/` | `avisos`, `eventos`, `noticias`, `oportunidades`, `projetos`, `manuais` e `acervo` | O hero é componente TSX; os dados variáveis vêm das coleções. |
+| **Início** `/` | `avisos`, `mural`, `eventos`, `noticias`, `oportunidades`, `projetos`, `manuais` e `acervo` | O hero é componente TSX; os dados variáveis vêm das coleções. As contribuições do mural não são editadas à mão: veja `docs/MURAL.md`. |
 | **Eventos** `/eventos` | `content/eventos/*.md` | Separação entre próximos e passados. Cartões abrem `url` externa; não há página interna. |
 | **Gestão** `/gestao` | `content/gestao/integrantes.md` | Um arquivo de configuração. |
 | **Projetos** `/projetos` | `content/projetos/*.md` | Projeto do mês e lista. Cartões abrem `url` externa; não há página interna. |
@@ -152,7 +152,7 @@ Modelo: `content/oportunidades/modelo-completo.md.example`.
 
 - `title`, `description`, `category`, `organization`, `date`, `deadline`, `status`, `url`, `tags`. O corpo Markdown não é exibido.
 - `url`: página oficial aberta ao clicar no cartão; aceita só `http://` ou `https://`. Vazio: cartão não clicável.
-- O mural possui filtro por categoria e opção **Apenas inscrições abertas**. A home exibe até três oportunidades classificadas como abertas.
+- A página de oportunidades possui filtro por categoria e opção **Apenas inscrições abertas**. A home exibe até três oportunidades classificadas como abertas.
 - `deadline`: `YYYY-MM-DD`, se confirmado. **Sem prazo e sem status não significa aberta**.
 - `status`: `aberta`, `encerrada`, `cancelada`, `fechada`, `sem_prazo` ou vazio (situação a confirmar).
 - `encerrada`, `cancelada` e `fechada` são sempre tratadas como fechadas, mesmo com data de inscrição futura.
