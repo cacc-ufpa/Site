@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
-import { Check, Minus, Plus, X } from "lucide-react";
+import { ArrowRight, Check, Minus, Plus, X } from "lucide-react";
 import { toast } from "sonner";
 import { FilterChip } from "@/components/mural/FilterChip";
 import { MuralSubmitDialog } from "@/components/mural/MuralSubmitDialog";
 import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button-variants";
 import { Toaster } from "@/components/ui/sonner";
 import { getDraft, setDraft, type Contribution, type Draft } from "@/lib/mural";
 import {
@@ -407,7 +408,13 @@ export function Mural({ contributions }: { contributions: Contribution[] }) {
               ? "Nenhuma contribuição ainda"
               : `${contributions.length} ${contributions.length === 1 ? "contribuição" : "contribuições"}`}
         </p>
-        <div className="flex gap-1">
+        <div className="flex items-center gap-1">
+          <a
+            href="/mural/enviar"
+            className={buttonVariants({ className: "mr-2" })}
+          >
+            Deixar minha marca <ArrowRight />
+          </a>
           {[
             {
               label: "Diminuir zoom",
