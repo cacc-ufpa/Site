@@ -1,6 +1,6 @@
 ---
 title: "Mestrado em Informática no Canadá"
-description: "Mestrado em Informática da Bishop's"
+description: "Mestrado em Informática da Bishop's."
 category: "Mestrado no exterior"
 organization: "UFPA"
 date: "2026-11-24"
