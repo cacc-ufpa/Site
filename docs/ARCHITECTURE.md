@@ -18,6 +18,7 @@ O site é totalmente estático: `astro build` lê o Markdown em `content/`, gera
 | `scripts/`               | Scripts de moderação do mural executados pelo GitHub Actions.                                                                                           |
 | `integrations/`          | Integração do Astro que recomprime `public/images` depois do build.                                                                                     |
 | `public/_redirects`      | Redirecionamentos do Netlify a partir de endereços de páginas removidas.                                                                                |
+| `public/_headers`        | Cabeçalhos HTTP do Netlify: o tempo que o navegador reaproveita cada arquivo (veja [PERFORMANCE.md](PERFORMANCE.md)).                                   |
 
 ## Como uma página é gerada
 
@@ -27,7 +28,7 @@ As páginas são componentes `.astro` renderizados no build. Os ícones (`lucide
 
 ## Interatividade
 
-- **Trocas de página** usam o `ClientRouter` do Astro: os links trocam a página sem recarregar tudo e animam o sublinhado do cabeçalho entre os links. As páginas são pré-carregadas quando o cursor passa sobre o link.
+- **Trocas de página** usam o `ClientRouter` do Astro: os links trocam a página sem recarregar tudo. Assim que a troca começa, `header.ts` marca a aba de destino e desliza o sublinhado até ela, sem esperar a página nova chegar. Como as páginas são pré-carregadas, veja [PERFORMANCE.md](PERFORMANCE.md).
 - **Comportamentos pequenos** ficam em `src/scripts/`, em TypeScript puro. `site.ts` os inicia a cada `astro:page-load` e os encerra em `astro:before-swap`, para que listeners e frames de animação não se acumulem entre trocas de página. As páginas marcam onde um script atua com atributos `data-*` (`data-decode`, `data-filter`, `data-dialog-open`).
 - **Os filtros por categoria** renderizam todos os itens no HTML; o script só mostra e esconde. Os detalhes dos produtos da lojinha são `<dialog>`s nativos.
 - **O mural** é o único React: o quadro na página inicial (`client:only`, porque uma contribuição a caminho de `/mural/enviar` vive na memória do navegador) e as ferramentas de desenho em `/mural/enviar` (`client:load`). Os primitivos de UI em `src/components/ui/` são feitos com Base UI.

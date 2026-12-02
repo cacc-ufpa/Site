@@ -18,9 +18,13 @@ As páginas enviam um bundle pequeno com os scripts de `src/scripts/` e o rotead
 
 ## Links pré-carregam a página
 
-Todo link interno pré-carrega a sua página quando o cursor passa sobre ele (`prefetch` em `astro.config.ts`), então a troca de página depois do clique normalmente não precisa de rede.
+O `ClientRouter` busca a página nova com um `fetch` comum, então a troca só dispensa a rede quando o cache HTTP do navegador pode entregar o que foi pré-carregado sem confirmar com o servidor. Medido em produção, uma ida e volta ao Netlify leva de 0,2 s a 1,2 s mesmo com a página já no cache da CDN.
+
+- **O que é pré-carregado.** As abas do cabeçalho pré-carregam quando aparecem na tela (`data-astro-prefetch="viewport"` em `Header.astro`): no desktop, ao abrir qualquer página; no celular, ao abrir o menu. Os outros links internos pré-carregam quando o cursor passa sobre eles ou no toque (`prefetch` em `astro.config.ts`).
+- **Por quanto tempo vale.** O Netlify serve tudo com `max-age=0, must-revalidate`, o que obrigaria o navegador a confirmar até uma página que acabou de baixar. `public/_headers` troca isso por `max-age=300`: por 5 minutos, a página pré-carregada é usada direto. O cache da CDN do Netlify não muda; ele continua sendo invalidado a cada deploy.
 
 ## Decisões
 
 - **Mesmo formato e caminho para as imagens de conteúdo em vez de WebP.** Converter para WebP reduziria ainda mais os cartazes, mas mudaria o caminho de cada imagem no conteúdo; recomprimir no lugar já traz a maior parte do ganho.
-- **Pré-carregar ao passar o cursor em vez de ao aparecer na tela.** Pré-carregar todo link visível baixaria a maior parte do site na página inicial, que aponta para tudo.
+- **Pré-carregar ao aparecer na tela só as abas do cabeçalho.** Pré-carregar todo link visível baixaria a maior parte do site na página inicial, que aponta para tudo; as abas são 8 páginas de HTML de poucas dezenas de KB, e sem isso o celular, que não tem cursor, só pré-carregaria no toque.
+- **Cache de 5 minutos no navegador em vez de `stale-while-revalidate` ou de guardar as páginas em memória.** Quem visitou há pouco pode ver uma página com até 5 minutos de atraso depois de um deploy, o que não importa para um rebuild diário ou para a aprovação de uma contribuição no mural. O `stale-while-revalidate` mostraria por mais tempo um HTML que pode apontar para um JavaScript que o deploy seguinte removeu; guardar o HTML em memória e entregá-lo ao `ClientRouter` funcionaria, mas substituiria o pré-carregamento do Astro por código próprio.

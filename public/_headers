@@ -1,0 +1,4 @@
+# O Netlify serve tudo com `max-age=0, must-revalidate`, então o navegador precisaria confirmar com o servidor até uma
+# página que acabou de pré-carregar, e a troca de página esperaria essa ida e volta. Veja docs/PERFORMANCE.md.
+/*
+  Cache-Control: public, max-age=300
