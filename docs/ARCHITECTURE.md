@@ -33,6 +33,10 @@ As páginas são componentes `.astro` renderizados no build. Os ícones (`lucide
 - **Os filtros por categoria** renderizam todos os itens no HTML; o script só mostra e esconde. Os detalhes dos produtos da lojinha são `<dialog>`s nativos.
 - **O mural** é o único React: o quadro na página inicial (`client:only`, porque uma contribuição a caminho de `/mural/enviar` vive na memória do navegador) e as ferramentas de desenho em `/mural/enviar` (`client:load`). Os primitivos de UI em `src/components/ui/` são feitos com Base UI.
 
+## Nome e título nos buscadores
+
+O título de cada página é `CACC/UFPA – <página>` (`Base.astro`); na página inicial, `<página>` é "Centro Acadêmico de Ciência da Computação". A página inicial também declara o nome do site, "CACC/UFPA", em um bloco de dados estruturados `WebSite`, que é o que o Google usa para mostrar o nome no lugar do domínio acima de cada resultado. O `og:site_name` repete esse nome. O Google só atualiza o resultado quando volta a visitar o site; no Search Console, "Inspeção de URL" → "Solicitar indexação" acelera isso.
+
 ## Datas e o rebuild diário
 
 Os próximos eventos e as oportunidades abertas dependem da data de hoje, calculada no fuso de Belém (`today()` em `src/lib/content.ts`). Como as páginas são estáticas, `.github/workflows/daily-rebuild.yml` aciona um build hook do Netlify todo dia à meia-noite em Belém, para que um evento passe para "passados" no dia seguinte mesmo sem commit.
@@ -48,4 +52,5 @@ Configuração: crie um build hook no Netlify (Site configuration → Build & de
 - **Base UI em vez de Radix para os primitivos de UI restantes.** Restam só cinco primitivos (button, checkbox, dialog, slider, input), todos dentro do mural. O Base UI é mantido pela equipe que criou o Radix e é para onde o shadcn/ui está migrando; seus atributos de estado `data-*` também se mapeiam direto para variantes do Tailwind.
 - **Redirecionamentos em `public/_redirects`.** Páginas internas antigas (`/eventos/:slug` e outras) redirecionam com um parâmetro, o que um build estático não consegue expressar como páginas; o Netlify aplica o arquivo antes de servir.
 - **Padrões das ferramentas em vez de regras próprias.** Prettier, ESLint e TypeScript usam os presets sem regras locais (as exceções estão comentadas no `tsconfig.json`), então não há estilo próprio para combinar ou manter, e a configuração bate com o que a documentação das ferramentas espera.
+- **Título longo na página inicial.** O Google mostra a mesma tag `<title>` da aba do navegador, então não dá para ter um título curto na aba e um descritivo na busca. O título só com "CACC/UFPA" deixava o resultado sem dizer do que se trata o site, então a aba da página inicial também mostra o título longo.
 - **Português como idioma do projeto.** O site é mantido por estudantes do CACC; documentação, comentários, commits, PRs e issues em português deixam o histórico legível para qualquer colaborador. Identificadores continuam em inglês, como no ecossistema das ferramentas. As regras estão no [CLAUDE.md](../CLAUDE.md).

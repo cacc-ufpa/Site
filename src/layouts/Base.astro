@@ -9,7 +9,7 @@ import "@/styles.css";
  * compartilhamento.
  */
 interface Props {
-  /** O nome da página no título da aba do navegador. A página inicial não tem. */
+  /** O nome da página, depois do nome do site, no título da aba do navegador e dos resultados de busca. */
   title?: string;
   description?: string;
   og?: {
@@ -22,6 +22,8 @@ interface Props {
   canonical?: string;
   /** Mantém a página fora dos resultados de busca. */
   noindex?: boolean;
+  /** Só na página inicial: declara o nome do site para os buscadores (veja `siteSchema`). */
+  home?: boolean;
 }
 const {
   title,
@@ -29,8 +31,21 @@ const {
   og = {},
   canonical,
   noindex = false,
+  home = false,
 } = Astro.props;
-const documentTitle = title ? `CACC/UFPA – ${title}` : "CACC/UFPA";
+const SITE_NAME = "CACC/UFPA";
+const documentTitle = title ? `${SITE_NAME} – ${title}` : SITE_NAME;
+/**
+ * O Google escolhe o nome mostrado acima de cada resultado (no lugar do domínio) principalmente por este bloco
+ * `WebSite` na página inicial: https://developers.google.com/search/docs/appearance/site-names
+ */
+const siteSchema = home && {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: SITE_NAME,
+  alternateName: ["CACC", "Centro Acadêmico de Ciência da Computação da UFPA"],
+  url: new URL("/", Astro.site).href,
+};
 ---
 
 <!doctype html>
@@ -44,7 +59,13 @@ const documentTitle = title ? `CACC/UFPA – ${title}` : "CACC/UFPA";
     {noindex && <meta name="robots" content="noindex" />}
     {canonical && <link rel="canonical" href={canonical} />}
     <meta property="og:type" content={og.type ?? "website"} />
-    <meta property="og:site_name" content="CACC — Ciência da Computação UFPA" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    {siteSchema && (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify(siteSchema)}
+      />
+    )}
     <meta property="og:locale" content="pt_BR" />
     {og.title && <meta property="og:title" content={og.title} />}
     {og.description && (
