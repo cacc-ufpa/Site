@@ -12,12 +12,12 @@ import {
 } from "@/lib/content";
 
 describe("today", () => {
-  it("uses Belém's date even when UTC is already on the next day", () => {
+  it("usa a data de Belém mesmo quando em UTC já é o dia seguinte", () => {
     // 22:00 em Belém (UTC-3) é 01:00 UTC do dia seguinte.
     expect(today(new Date("2026-12-02T01:00:00Z"))).toBe("2026-12-01");
   });
 
-  it("turns at midnight in Belém", () => {
+  it("vira à meia-noite em Belém", () => {
     expect(today(new Date("2026-12-02T03:00:00Z"))).toBe("2026-12-02");
   });
 });
@@ -25,15 +25,15 @@ describe("today", () => {
 describe("eventoPassado", () => {
   const hoje = "2026-12-01";
 
-  it("keeps an event dated today among the upcoming ones", () => {
+  it("mantém um evento com a data de hoje entre os próximos", () => {
     expect(eventoPassado({ date: "2026-12-01", status: "" }, hoje)).toBe(false);
   });
 
-  it("treats an event dated before today as past", () => {
+  it("considera passado um evento com data anterior a hoje", () => {
     expect(eventoPassado({ date: "2026-11-30", status: "" }, hoje)).toBe(true);
   });
 
-  it("lets the status override the date", () => {
+  it("deixa o status sobrepor a data", () => {
     expect(
       eventoPassado({ date: "2026-11-30", status: "upcoming" }, hoje),
     ).toBe(false);
@@ -46,7 +46,7 @@ describe("eventoPassado", () => {
 describe("oportunidadeAberta", () => {
   const hoje = "2026-12-01";
 
-  it("follows the deadline when there is one", () => {
+  it("segue o prazo quando existe um", () => {
     expect(
       oportunidadeAberta({ deadline: "2026-12-01", status: "" }, hoje),
     ).toBe(true);
@@ -55,14 +55,14 @@ describe("oportunidadeAberta", () => {
     ).toBe(false);
   });
 
-  it("never assumes an opportunity without deadline or status is open", () => {
+  it("nunca considera aberta uma oportunidade sem prazo nem status", () => {
     expect(oportunidadeAberta({ deadline: "", status: "" }, hoje)).toBe(false);
     expect(
       oportunidadeAberta({ deadline: "", status: "sem_prazo" }, hoje),
     ).toBe(true);
   });
 
-  it("lets a closed status win over a future deadline", () => {
+  it("deixa um status encerrado prevalecer sobre um prazo futuro", () => {
     expect(
       oportunidadeAberta({ deadline: "2026-12-31", status: "cancelada" }, hoje),
     ).toBe(false);
@@ -70,7 +70,7 @@ describe("oportunidadeAberta", () => {
 });
 
 describe("statusOportunidade", () => {
-  it("names the state shown to students", () => {
+  it("nomeia a situação exibida aos estudantes", () => {
     const hoje = "2026-12-01";
     expect(statusOportunidade({ deadline: "", status: "consulta" }, hoje)).toBe(
       "Consultar fonte oficial",
@@ -85,28 +85,28 @@ describe("statusOportunidade", () => {
 });
 
 describe("dataPtBr", () => {
-  it("formats an ISO date as DD/MM/YYYY", () => {
+  it("formata uma data ISO como DD/MM/AAAA", () => {
     expect(dataPtBr("2027-11-01")).toBe("01/11/2027");
   });
 
-  it("keeps anything else as typed", () => {
+  it("mantém qualquer outro valor como foi digitado", () => {
     expect(dataPtBr("em breve")).toBe("em breve");
   });
 });
 
 describe("produtoAVenda", () => {
-  it("treats a price with an amount as on sale", () => {
+  it("considera à venda um preço com valor", () => {
     expect(produtoAVenda({ price: "R$ 35,00" })).toBe(true);
   });
 
-  it("treats a price without an amount as not on sale yet", () => {
+  it("considera ainda não à venda um preço sem valor", () => {
     expect(produtoAVenda({ price: "Em breve" })).toBe(false);
     expect(produtoAVenda({ price: "" })).toBe(false);
   });
 });
 
 describe("whatsappLink", () => {
-  it("uses the product's number, falling back to the site's", () => {
+  it("usa o número do produto e, na falta dele, o do site", () => {
     expect(
       whatsappLink({ title: "Camiseta", whatsapp: "" }, "+55 (91) 90000-0000"),
     ).toBe(
@@ -119,7 +119,7 @@ describe("whatsappLink", () => {
 });
 
 describe("eventSummary", () => {
-  it("takes the first plain paragraph, skipping headings and images", () => {
+  it("pega o primeiro parágrafo de texto, pulando títulos e imagens", () => {
     expect(
       eventSummary(
         "## Título\n\n![capa](/a.png)\n\nUma **oficina** com [link](https://x.y).\n\nOutro.",

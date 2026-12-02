@@ -39,7 +39,7 @@ afterEach(() => {
 });
 
 describe("initDecodeText", () => {
-  it("shows the text as is where the animation can't run", () => {
+  it("mostra o texto como está onde a animação não pode rodar", () => {
     vi.stubGlobal("IntersectionObserver", undefined);
     const title = heading("Próximos eventos");
     initDecodeText();
@@ -47,7 +47,7 @@ describe("initDecodeText", () => {
     expect(title.querySelector("[data-decode]")).toBeNull();
   });
 
-  it("waits off screen, keeps the real text accessible while decoding, then settles on it", () => {
+  it("espera fora da tela, mantém o texto real acessível durante a decodificação e depois se assenta nele", () => {
     vi.useFakeTimers({
       toFake: ["requestAnimationFrame", "cancelAnimationFrame", "performance"],
     });

@@ -14,30 +14,30 @@ const rejected = (result: z.ZodSafeParseResult<unknown>) =>
   result.error?.issues.map((issue) => issue.path.join(".")) ?? [];
 
 describe("clockTime", () => {
-  it("rewrites hand-typed times as HH:MM", () => {
+  it("reescreve horários digitados à mão como HH:MM", () => {
     expect(clockTime("9:00")).toBe("09:00");
     expect(clockTime("09:00h")).toBe("09:00");
     expect(clockTime("9h30")).toBe("09:30");
     expect(clockTime("19h")).toBe("19:00");
   });
 
-  it("rewrites both ends of a time range and keeps text without a time", () => {
+  it("reescreve as duas pontas de um intervalo de horário e mantém texto sem horário", () => {
     expect(clockTime("08h às 18h")).toBe("08:00 às 18:00");
     expect(clockTime("A definir")).toBe("A definir");
   });
 });
 
 describe("isoDate", () => {
-  it("pads single-digit months and days", () => {
+  it("completa com zero meses e dias de um dígito", () => {
     expect(isoDate("2027-11-1")).toBe("2027-11-01");
     expect(isoDate("2027-3-9")).toBe("2027-03-09");
   });
 
-  it("accepts the Date YAML makes of an unquoted date", () => {
+  it("aceita o Date que o YAML cria a partir de uma data sem aspas", () => {
     expect(isoDate(new Date("2026-12-01T00:00:00Z"))).toBe("2026-12-01");
   });
 
-  it("keeps anything else as typed, for the schema to reject", () => {
+  it("mantém qualquer outro valor como foi digitado, para o schema rejeitar", () => {
     expect(isoDate("AAAA-MM-DD")).toBe("AAAA-MM-DD");
     expect(isoDate(undefined)).toBe("");
   });
@@ -46,7 +46,7 @@ describe("isoDate", () => {
 describe("eventoSchema", () => {
   const evento = { title: "Oficina", date: "2026-12-1", time: "9h" };
 
-  it("normalizes date and time and fills the defaults", () => {
+  it("normaliza data e horário e preenche os valores padrão", () => {
     expect(eventoSchema.parse(evento)).toMatchObject({
       date: "2026-12-01",
       time: "09:00",
@@ -57,7 +57,7 @@ describe("eventoSchema", () => {
     });
   });
 
-  it("rejects a placeholder date, a relative link and an unknown status", () => {
+  it("rejeita uma data de exemplo, um link relativo e um status desconhecido", () => {
     expect(
       rejected(eventoSchema.safeParse({ ...evento, date: "AAAA-MM-DD" })),
     ).toEqual(["date"]);
@@ -69,7 +69,7 @@ describe("eventoSchema", () => {
     ).toEqual(["status"]);
   });
 
-  it("requires a title", () => {
+  it("exige um título", () => {
     expect(rejected(eventoSchema.safeParse({ date: "2026-12-01" }))).toEqual([
       "title",
     ]);
@@ -77,7 +77,7 @@ describe("eventoSchema", () => {
 });
 
 describe("oportunidadeSchema", () => {
-  it("accepts the status in any case and drops empty tags", () => {
+  it("aceita o status em maiúsculas ou minúsculas e descarta tags vazias", () => {
     expect(
       oportunidadeSchema.parse({
         title: "Vaga",
@@ -92,7 +92,7 @@ describe("oportunidadeSchema", () => {
     });
   });
 
-  it("rejects a status the site doesn't know", () => {
+  it("rejeita um status que o site não conhece", () => {
     expect(
       rejected(
         oportunidadeSchema.safeParse({ title: "Vaga", status: "aberto" }),
@@ -102,7 +102,7 @@ describe("oportunidadeSchema", () => {
 });
 
 describe("gestaoSchema", () => {
-  it("accepts e-mail links for members", () => {
+  it("aceita links de e-mail para os integrantes", () => {
     const parsed = gestaoSchema.parse({
       members: [
         { name: "Ana", links: [{ label: "E-mail", url: "mailto:a@b.c" }] },
@@ -113,7 +113,7 @@ describe("gestaoSchema", () => {
 });
 
 describe("contribuicaoSchema", () => {
-  it("requires the fields the approval script writes", () => {
+  it("exige os campos que o script de aprovação escreve", () => {
     expect(
       rejected(
         contribuicaoSchema.safeParse({
