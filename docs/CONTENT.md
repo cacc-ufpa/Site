@@ -1,6 +1,6 @@
 # Guia de conteúdo e manutenção — CACC/UFPA
 
-Este manual documenta o **comportamento implementado no código**: os campos aceitos estão em `src/lib/schemas.ts` e as regras de exibição em `src/lib/content.ts` e `src/lib/collections.ts`. Os modelos estão em `content/<colecao>/modelo-completo.md.example`; todos são exemplos, **não são dados oficiais**.
+Este manual documenta o **comportamento implementado no código**: os campos aceitos estão em `src/lib/schemas.ts` e as regras de exibição em `src/lib/content.ts` e `src/lib/collections.ts`. Os modelos estão em `content/<colecao>/modelo.md.example`; todos são exemplos, **não são dados oficiais**.
 
 ## 1. Como funciona o site
 
@@ -16,7 +16,7 @@ Este manual documenta o **comportamento implementado no código**: os campos ace
 
 ### Passo a passo para uma publicação
 
-1. Escolha a coleção e abra `modelo-completo.md.example` nela.
+1. Escolha a coleção e abra `modelo.md.example` nela.
 2. Copie para `titulo-descritivo.md` na **mesma pasta**; deixe o arquivo `.example` intacto.
 3. Edite os campos do frontmatter. No YAML, listas usam `- item` e valores com caracteres especiais podem exigir aspas.
 4. Preencha o corpo com Markdown, sem credenciais, dados pessoais sensíveis, conteúdos sem autorização ou fatos não conferidos.
@@ -41,7 +41,7 @@ Este manual documenta o **comportamento implementado no código**: os campos ace
 
 ## 3. Eventos — `content/eventos/`
 
-Template: `content/eventos/modelo-completo.md.example`.
+Modelo: `content/eventos/modelo.md.example`.
 
 | Campo              | Tipo                          | Uso                                                                                                                      |
 | ------------------ | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
@@ -60,7 +60,7 @@ Template: `content/eventos/modelo-completo.md.example`.
 
 ## 4. Projetos — `content/projetos/`
 
-Template: `content/projetos/modelo-completo.md.example`.
+Modelo: `content/projetos/modelo.md.example`.
 
 - `title`: título; `author`: estudantes/equipe; `description`: texto dos cards.
 - `image`: foto/capa.
@@ -72,8 +72,6 @@ Template: `content/projetos/modelo-completo.md.example`.
 
 ## 5. Gestão — `content/gestao/integrantes.md`
 
-Modelo: `content/gestao/modelo-integrantes.md.example`.
-
 - `demo`: booleano, sinaliza dados de demonstração. Deixe `false` com informações reais revisadas.
 - `intro`: texto de apresentação; `photo`: imagem da gestão, se houver.
 - `members`: lista de integrantes, cada um com `name`, `role`, `bio`, `photo`, `highlight` (`true`/`false`) e `links` (`[{ label, url }]`).
@@ -82,7 +80,7 @@ Modelo: `content/gestao/modelo-integrantes.md.example`.
 
 ## 6. Lojinha — `content/lojinha/`
 
-Modelo: `content/lojinha/modelo-completo.md.example`.
+Modelo: `content/lojinha/modelo.md.example`.
 
 - `title`, `price`: nome e preço em texto (ex.: `"R$ 35,00"`). Não há conversão numérica ou cálculo de frete.
 - Um preço sem número (ex.: `"Em breve"`) indica produto ainda não à venda: o cartão aparece sem seta e não abre detalhes nem pedido.
@@ -94,7 +92,7 @@ Modelo: `content/lojinha/modelo-completo.md.example`.
 
 ## 7. Manuais — `content/manuais/`
 
-Modelo: `content/manuais/modelo-completo.md.example`.
+Modelo: `content/manuais/modelo.md.example`.
 
 - `title`, `description`: nome e resumo.
 - `category`: categoria do manual (ex.: `Primeiros passos`, `Sistemas acadêmicos`, `Procedimentos`).
@@ -112,7 +110,7 @@ Modelo: `content/manuais/modelo-completo.md.example`.
 
 ## 8. Acervo — `content/acervo/`
 
-Modelo: `content/acervo/modelo-completo.md.example`.
+Modelo: `content/acervo/modelo.md.example`.
 
 - `title` (nome do material), `type` (Livro, Curso, Vídeo, Artigo, Ferramenta, Repositório, Prática, Trilha), `category`, `description`, `url`, `image`.
 - Categorias válidas para os filtros atuais (use **exatamente** a grafia):
@@ -130,7 +128,7 @@ Modelo: `content/acervo/modelo-completo.md.example`.
 
 ## 9. Avisos — `content/avisos/`
 
-Modelo: `content/avisos/modelo-completo.md.example`.
+Modelo: `content/avisos/modelo.md.example`.
 
 - `title`: título da faixa; `date`: dia de publicação `YYYY-MM-DD`.
 - `important: false` → faixa **lilás**; `important: true` → faixa **cinza**, conforme o tema atual.
@@ -139,7 +137,7 @@ Modelo: `content/avisos/modelo-completo.md.example`.
 
 ## 10. Notícias — `content/noticias/`
 
-Modelo: `content/noticias/modelo-completo.md.example`.
+Modelo: `content/noticias/modelo.md.example`.
 
 - `title`, `description`, `date`, `updated`, `category`, `author`, `image`, `source_url` e corpo Markdown.
 - `category` forma automaticamente os filtros; mantenha padrões consistentes como `Acadêmico`, `CACC`, `Pesquisa`, `Comunidade`.
@@ -150,7 +148,7 @@ Modelo: `content/noticias/modelo-completo.md.example`.
 
 ## 11. Oportunidades — `content/oportunidades/`
 
-Modelo: `content/oportunidades/modelo-completo.md.example`.
+Modelo: `content/oportunidades/modelo.md.example`.
 
 - `title`, `description`, `category`, `organization`, `date`, `deadline`, `status`, `url`, `tags`. O corpo Markdown não é exibido.
 - `url`: página oficial aberta ao clicar no cartão; aceita só `http://` ou `https://`. Vazio: cartão não clicável.
@@ -166,7 +164,7 @@ Modelo: `content/oportunidades/modelo-completo.md.example`.
 
 ## 12. Vida Acadêmica — `content/vida-academica/`
 
-Modelo: `content/vida-academica/modelo-completo.md.example`.
+Modelo: `content/vida-academica/modelo.md.example`.
 
 - `title`, `description`, `category`, `updated`, `source_url` e corpo Markdown.
 - Use para procedimentos, calendários, PPCs, TCC, estágio e normas que merecem página própria.
@@ -176,7 +174,7 @@ Modelo: `content/vida-academica/modelo-completo.md.example`.
 
 ## 13. Configuração geral — `content/site.md`
 
-Modelo de referência: `content/modelo-site.md.example`. **Modifique o arquivo existente.**
+Um arquivo único: **modifique o existente**, não crie outro.
 
 - `whatsapp`: número para a lojinha com DDI/DDD, sem caracteres extras; pode ser sobrescrito por produto.
 - `vote_url`: endereço do formulário de votação do projeto do mês; link aparece quando preenchido.
@@ -235,5 +233,6 @@ Não edite código apenas para publicar conteúdo regular: os templates Markdown
 ## Decisões
 
 - **Não há coleção de Disciplinas.** Ela foi removida com sua página porque não havia disciplinas publicadas, só modelos. Os endereços antigos redirecionam para `/vida-academica` (as regras de redirecionamento ficam em `public/_redirects`).
+- **`gestao/integrantes.md` e `site.md` não têm modelo.** São arquivos únicos: o arquivo existente já mostra cada campo, e um modelo ao lado só criava uma segunda cópia para manter.
 - **Eventos, projetos e oportunidades levam a sites externos.** As informações completas já vivem na página do organizador (inscrição, repositório, edital); duplicá-las aqui exigia manter dois textos em sincronia. Por isso essas coleções não têm página interna e usam um único campo `url`, o mesmo do Acervo. Sem `url`, o cartão continua exibindo as informações, mas não é clicável. Os endereços das antigas páginas internas redirecionam para a listagem da coleção.
 - **Manuais e Acervo são seções de Vida Acadêmica, não páginas próprias**, para que o conteúdo acadêmico fique reunido em uma só página; só cada manual mantém sua página de leitura. `/manuais` e `/acervo` redirecionam para `/vida-academica`.

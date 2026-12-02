@@ -1,13 +1,13 @@
 ---
 title: "Vaga de estágio: Velvet"
 description: "Estágio em desenvolvimento"
-category: "Estágio" # Ex.: Bolsa, IC, Monitoria, Hackathon, Emprego, Seleção, Edital
+category: "Estágio"
 organization: "Instituição responsável"
-date: "" # Data da publicação deste item (AAAA-MM-DD).
-deadline: "" # YYYY-MM-DD; vazio se não houver prazo confirmado.
-status: "aberta" # aberta | encerrada | cancelada | fechada | sem_prazo; vazio = confirmar.
-url: "https://www.velvet.dev.br/vagas?vaga=estagio#candidatura" # Página externa da oportunidade (https://...); vazio deixa o cartão sem link.
-tags: ["Computação"] # Lista de palavras-chave.
+date: ""
+deadline: ""
+status: "aberta"
+url: "https://www.velvet.dev.br/vagas?vaga=estagio#candidatura"
+tags: ["Computação"]
 published: true
 ---
 

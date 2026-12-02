@@ -1,23 +1,32 @@
 ---
-title: "Título do procedimento acadêmico"
-description: "Orientação breve sobre o procedimento."
-category: "Procedimentos"
-updated: "2026-11-03"
-source_url: "https://www.computacao.ufpa.br/"
+title: "TÍTULO DO PROCEDIMENTO — SUBSTITUIR"
+description: "Resumo do procedimento ou informação acadêmica."
+category: "Procedimentos" # Ex.: PPC, Calendário, TCC, Estágio, Assistência, Matrícula
+updated: "AAAA-MM-DD" # Quando este guia foi verificado pela última vez.
+source_url: "" # URL oficial da FACOMP/UFPA, se houver.
 published: false
+draft: true
 ---
 
-> Modelo de preenchimento. Remova esta mensagem antes de publicar.
+> MODELO. Informação institucional pode mudar; confirme a versão atual.
 
-## O que é?
+## Sobre este assunto
 
-Explique o procedimento com base na fonte institucional.
+Explique o contexto e as regras aplicáveis.
 
-## Passo a passo
+## Quem pode solicitar ou participar?
 
-1. Confira o procedimento com a FACOMP/UFPA.
-2. Siga as orientações vigentes.
+Detalhe requisitos e situações específicas.
 
-## Contatos e documentos
+## Como proceder?
 
-Inclua os links oficiais e a data da última conferência.
+1. Consulte a fonte oficial.
+2. Siga as etapas vigentes.
+
+## Documentos e links
+
+Liste formulários, PPCs, calendário ou normas oficiais.
+
+## Atualizações
+
+Registre data de revisão e possíveis divergências por matriz curricular.
