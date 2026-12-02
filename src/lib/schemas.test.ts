@@ -52,7 +52,6 @@ describe("eventoSchema", () => {
       time: "09:00",
       status: "",
       url: "",
-      published: true,
       draft: false,
     });
   });

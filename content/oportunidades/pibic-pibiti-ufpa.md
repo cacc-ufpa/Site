@@ -7,7 +7,6 @@ date: "2026-11-09"
 deadline: ""
 status: "consulta"
 url: "https://ufpa.br/iniciacao-cientifica-e-tecnologica/"
-published: true
 ---
 
 Esta página reúne uma **fonte oficial para consulta**, não o anúncio de uma vaga aberta.

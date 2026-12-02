@@ -5,10 +5,9 @@ category: "Estágio" # Ex.: Bolsa, IC, Monitoria, Hackathon, Emprego, Seleção,
 organization: "Instituição responsável"
 date: "AAAA-MM-DD" # Data da publicação deste item.
 deadline: "" # YYYY-MM-DD; vazio se não houver prazo confirmado.
-status: "" # aberta | encerrada | cancelada | fechada | sem_prazo; vazio = confirmar.
+status: "" # aberta | encerrada | cancelada | sem_prazo | consulta; vazio = confirmar.
 url: "" # Página oficial da oportunidade (https://...); vazio deixa o cartão sem link. Não invente editais.
-published: false
-draft: true
+draft: true # Apague esta linha para publicar.
 ---
 
 > MODELO. Confirme o edital, requisitos, status e prazo antes de publicar. O corpo deste arquivo não é exibido: o cartão leva ao link em `url`.

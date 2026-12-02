@@ -76,11 +76,8 @@ const title = z.string().trim().min(1, "Informe o título.");
 
 const link = z.object({ label: text, url: contactUrl });
 
-/** Toda coleção pode segurar um arquivo com `published: false` ou `draft: true`. */
-const publication = {
-  published: z.boolean().default(true),
-  draft: z.boolean().default(false),
-};
+/** Toda coleção pode segurar um arquivo com `draft: true`. */
+const publication = { draft: z.boolean().default(false) };
 
 // Os horários dos eventos são digitados à mão ("9:00", "09:00h", "08h às 18h"); reescreve cada horário neles como
 // HH:MM.
@@ -212,7 +209,6 @@ export const OPORTUNIDADE_STATUS = [
   "aberta",
   "encerrada",
   "cancelada",
-  "fechada",
   "sem_prazo",
   "consulta",
 ] as const;

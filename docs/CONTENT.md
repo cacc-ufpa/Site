@@ -20,7 +20,7 @@ Este manual documenta o **comportamento implementado no código**: os campos ace
 2. Copie para `titulo-descritivo.md` na **mesma pasta**; deixe o arquivo `.example` intacto.
 3. Edite os campos do frontmatter. No YAML, listas usam `- item` e valores com caracteres especiais podem exigir aspas.
 4. Preencha o corpo com Markdown, sem credenciais, dados pessoais sensíveis, conteúdos sem autorização ou fatos não conferidos.
-5. Em qualquer coleção, deixe `published: false` ou `draft: true` até a revisão. Na hora de publicar: `published: true`, `draft: false` (ou apague os dois campos: o padrão é publicado).
+5. Em qualquer coleção, `draft: true` esconde o item até a revisão. Para publicar, apague a linha (o padrão é publicado).
 6. Rode `npm run format` (o CI recusa arquivos fora do padrão do Prettier, inclusive `.md`) e `npm run build`, confira a página localmente e faça o commit na branch de trabalho; depois envie um PR.
 
 ## 2. Mapa das páginas
@@ -143,7 +143,6 @@ Modelo: `content/noticias/modelo.md.example`.
 - `category` forma automaticamente os filtros; mantenha padrões consistentes como `Acadêmico`, `CACC`, `Pesquisa`, `Comunidade`.
 - `date` é a data da notícia para ordenação **descendente**, não uma data de agendamento; publicar no futuro **não posterga** a exibição automaticamente.
 - Até três notícias mais recentes aparecem na home (imagem é opcional); as demais em `/noticias`.
-- `published: false` **ou** `draft: true` ocultam o item, mesmo que o arquivo termine em `.md`. Quando pronto: `published: true`, `draft: false`.
 - `source_url` é aceito somente quando começa com `http://` ou `https://`.
 
 ## 11. Oportunidades — `content/oportunidades/`
@@ -154,11 +153,11 @@ Modelo: `content/oportunidades/modelo.md.example`.
 - `url`: página oficial aberta ao clicar no cartão; aceita só `http://` ou `https://`. Vazio: cartão não clicável.
 - A página de oportunidades possui filtro por categoria e opção **Apenas inscrições abertas**. A home exibe até três oportunidades classificadas como abertas.
 - `deadline`: `YYYY-MM-DD`, se confirmado. **Sem prazo e sem status não significa aberta**.
-- `status`: `aberta`, `encerrada`, `cancelada`, `fechada`, `sem_prazo` ou vazio (situação a confirmar).
-- `encerrada`, `cancelada` e `fechada` são sempre tratadas como fechadas, mesmo com data de inscrição futura.
-- Quando existe `deadline`, o sistema considera inscrições abertas até o dia indicado (inclusive), exceto nos três status fechados. Mesmo `status: aberta` com prazo passado ficará fechada.
+- `status`: `aberta`, `encerrada`, `cancelada`, `sem_prazo`, `consulta` (mostra "Consultar fonte oficial") ou vazio (situação a confirmar).
+- `encerrada` e `cancelada` são sempre tratadas como fechadas, mesmo com data de inscrição futura.
+- Quando existe `deadline`, o sistema considera inscrições abertas até o dia indicado (inclusive), exceto nesses dois status. Mesmo `status: aberta` com prazo passado ficará fechada.
 - Sem `deadline`, apenas `status: aberta` ou `status: sem_prazo` é considerado aberto. `sem_prazo` deve ser usado apenas quando a fonte de fato não especifica data-limite.
-- `published: false` ou `draft: true` ocultam a oportunidade. Confirme sempre o edital original.
+- Confirme sempre o edital original.
 - A data atual usada pelo cálculo de prazo é da zona `America/Belem`; edite a fonte se a vaga for de outro fuso e o prazo encerrar por horário.
 
 ## 12. Configuração geral — `content/site.md`
@@ -196,7 +195,7 @@ Para blocos de código, use três crases e o nome da linguagem (por exemplo `ts`
 - [ ] Confirmei título, data e categoria; datas usam `YYYY-MM-DD` entre aspas.
 - [ ] Fotos e documentos são próprios/licenciados/autorizados e os caminhos existem em `public/`.
 - [ ] Fontes oficiais, editais, PPCs e oportunidades foram conferidos e estão atuais.
-- [ ] `published: true` e `draft: false` (ou os dois campos ausentes) na hora de publicar.
+- [ ] Apaguei `draft: true` na hora de publicar.
 - [ ] Evento: conferi `status: past/upcoming` ou optei por omitir para classificação automática.
 - [ ] Oportunidade: conferi status e `deadline` na fonte oficial.
 - [ ] Gestão, Projeto do Mês e `site.md`: atualizei somente o singleton correto.
@@ -222,6 +221,7 @@ Não edite código apenas para publicar conteúdo regular: os templates Markdown
 ## Decisões
 
 - **Não há coleções de Disciplinas nem de Páginas acadêmicas.** Foram removidas com suas páginas porque não tinham itens publicados, só modelos; um passo a passo acadêmico entra como manual. Os endereços antigos de Disciplinas redirecionam para `/vida-academica` (as regras de redirecionamento ficam em `public/_redirects`).
+- **Só `draft: true` esconde um item**, sem um `published: false` paralelo: dois campos para o mesmo conceito deixavam combinações ambíguas (`published: true` com `draft: true`).
 - **`gestao/integrantes.md` e `site.md` não têm modelo.** São arquivos únicos: o arquivo existente já mostra cada campo, e um modelo ao lado só criava uma segunda cópia para manter.
 - **Eventos, projetos e oportunidades levam a sites externos.** As informações completas já vivem na página do organizador (inscrição, repositório, edital); duplicá-las aqui exigia manter dois textos em sincronia. Por isso essas coleções não têm página interna e usam um único campo `url`, o mesmo do Acervo. Sem `url`, o cartão continua exibindo as informações, mas não é clicável. Os endereços das antigas páginas internas redirecionam para a listagem da coleção.
 - **Manuais e Acervo são seções de Vida Acadêmica, não páginas próprias**, para que o conteúdo acadêmico fique reunido em uma só página; só cada manual mantém sua página de leitura. `/manuais` e `/acervo` redirecionam para `/vida-academica`.

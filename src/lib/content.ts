@@ -19,7 +19,7 @@ export function oportunidadeAberta(
   o: Pick<Oportunidade, "deadline" | "status">,
   hoje = today(),
 ): boolean {
-  if (["encerrada", "cancelada", "fechada"].includes(o.status)) return false;
+  if (o.status === "encerrada" || o.status === "cancelada") return false;
   if (o.deadline) return o.deadline >= hoje;
   return o.status === "aberta" || o.status === "sem_prazo";
 }
@@ -30,7 +30,7 @@ export function statusOportunidade(
 ): string {
   if (o.status === "consulta") return "Consultar fonte oficial";
   if (o.status === "cancelada") return "Cancelada";
-  if (o.status === "encerrada" || o.status === "fechada") return "Encerrada";
+  if (o.status === "encerrada") return "Encerrada";
   if (o.deadline)
     return oportunidadeAberta(o, hoje)
       ? "Inscrições abertas"

@@ -7,8 +7,7 @@ import { getCollection, render, type CollectionEntry } from "astro:content";
 import { eventoPassado, oportunidadeAberta } from "@/lib/content";
 import type { Contribution } from "@/lib/mural";
 
-type Publishable = { data: { published: boolean; draft: boolean } };
-const isPublished = ({ data }: Publishable) => data.published && !data.draft;
+const isPublished = ({ data }: { data: { draft: boolean } }) => !data.draft;
 
 const withSlug = <T extends object>(entry: { id: string; data: T }) => ({
   slug: entry.id,

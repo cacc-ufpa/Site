@@ -6,7 +6,6 @@ category: "Vida acadêmica"
 author: "CACC/UFPA"
 image: "https://www.institutodeletras.uerj.br/wp-content/uploads/2026/05/enade.jpg"
 source_url: "https://www.gov.br/inep/pt-br/acesso-a-informacao/perguntas-frequentes/exame-nacional-de-desempenho-dos-estudantes-enade"
-published: true
 ---
 
 ## O que é o ENADE?
