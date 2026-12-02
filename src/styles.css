@@ -78,8 +78,8 @@
     var(--color-ink),
     oklch(0.23 0 0)
   );
-  /* A cor de destaque marca destaques, então só o projeto do mês ganha um card tingido com ela. */
-  --project-gradient-featured: linear-gradient(
+  /* A cor de destaque marca destaques, então só os cards em destaque são tingidos com ela. */
+  --featured-gradient: linear-gradient(
     135deg,
     var(--color-ink),
     color-mix(in oklab, var(--color-accent) 35%, var(--color-ink))
@@ -410,8 +410,8 @@
 .project-card-alt {
   background: var(--project-gradient-alt);
 }
-.project-card-featured {
-  background: var(--project-gradient-featured);
+.card-featured {
+  background: var(--featured-gradient);
   --spot-color: var(--color-accent);
 }
 /* Spotlight que segue o ponteiro; --spot-x/--spot-y são definidos no pointermove. */
