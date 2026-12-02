@@ -3,7 +3,7 @@ import { Life } from "@/scripts/life";
 const CELL_PX = 16;
 /** Quadrado desenhado dentro de cada célula; o resto é o espaço que faz a grade parecer de pixels. */
 const DOT_PX = 13;
-const STEP_MS = 120;
+const STEP_MS = 200;
 const DENSITY = 0.22;
 /**
  * Abaixo desta fração de células vivas, ou depois deste número de passos sem mudança, um glider é inserido para agitar
