@@ -6,7 +6,7 @@ location: "Remoto"
 category: "Qualificação de Mestrado"
 organizer: "computacaoufpa"
 image: "/images/eventos/qualificacao_mestrado.png"
-status: "upcoming"
+status: "past"
 ---
 
 ## DTPRO: Arquitetura de Microestações IoT de Baixo Custo para Monitoramento Microclimático Resiliente com Computação de Borda Verde
