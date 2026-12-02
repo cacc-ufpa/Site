@@ -1,0 +1,35 @@
+---
+import { contactIcon } from "@/components/contact-icon";
+import { cn } from "@/lib/utils";
+
+/** Uma fileira de ícones clicáveis, um por endereço; o nome da rede vai no rótulo acessível e na dica do ponteiro. */
+interface Props {
+  urls: string[];
+  class?: string;
+}
+const { urls, class: className } = Astro.props;
+---
+
+{/* Área de toque de 36px; a margem negativa alinha o primeiro ícone ao texto acima. */}
+{urls.length > 0 && (
+  <ul class={cn("-mx-2 flex flex-wrap", className)}>
+    {urls.map((url) => {
+      const { icon: Icon, label } = contactIcon(url);
+      const external = /^https?:/i.test(url);
+      return (
+        <li>
+          <a
+            href={url}
+            target={external ? "_blank" : undefined}
+            rel={external ? "noreferrer" : undefined}
+            aria-label={label}
+            title={label}
+            class="grid size-9 place-items-center text-muted transition-colors hover:text-accent"
+          >
+            <Icon aria-hidden="true" className="size-5" />
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+)}

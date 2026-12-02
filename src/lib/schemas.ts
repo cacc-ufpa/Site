@@ -187,6 +187,23 @@ export const gestaoSchema = z.object({
     .default([]),
 });
 
+/**
+ * Um contribuidor do site, não confundir com a contribuição do mural (`contribuicaoSchema`). Os links são só endereços:
+ * o ícone de cada um vem do domínio (veja `contact-icon.ts`).
+ */
+export const contribuidorSchema = z.object({
+  ...publication,
+  name: title,
+  bio: text,
+  photo: image,
+  highlight: z.boolean().default(false),
+  work: text,
+  links: z
+    .array(contactUrl)
+    .nullish()
+    .transform((links) => (links ?? []).filter(Boolean)),
+});
+
 export const siteSchema = z.object({
   whatsapp: text,
   vote_url: externalUrl,

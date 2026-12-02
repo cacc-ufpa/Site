@@ -1,0 +1,58 @@
+---
+import { ArrowUpRight } from "lucide-react";
+import PageHead from "@/components/PageHead.astro";
+import ContributorCard from "@/components/cards/ContributorCard.astro";
+import { buttonVariants } from "@/components/ui/button-variants";
+import { cn } from "@/lib/utils";
+import Base from "@/layouts/Base.astro";
+import { contribuidores } from "@/lib/collections";
+
+const todos = await contribuidores();
+const principais = todos.filter((c) => c.highlight);
+const demais = todos.filter((c) => !c.highlight);
+---
+
+<Base
+  title="Contribuidores"
+  animatedBackground
+  description="Quem constrói o site do Centro Acadêmico de Ciência da Computação."
+  og={{
+    title: "Contribuidores — CACC",
+    description: "O site do CACC é feito pela comunidade.",
+  }}
+>
+  {/* Fixo atrás de tudo (src/scripts/swarm-background.ts): o enxame fica parado na janela enquanto a página rola. */}
+  <canvas
+    aria-hidden="true"
+    class="swarm-background pointer-events-none fixed inset-0 -z-10 size-full"
+  ></canvas>
+  <PageHead title="Contribuidores">
+    <a
+      href="https://github.com/cacc-ufpa/site"
+      target="_blank"
+      rel="noreferrer"
+      class={cn(
+        buttonVariants({ variant: "outline", size: "cta" }),
+        // Na altura do título no desktop, como o botão de votação de Projetos.
+        "h-9 px-4",
+      )}
+      slot="action"
+    >
+      Contribuir <ArrowUpRight />
+    </a>
+  </PageHead>
+  {principais.length > 0 && (
+    <section class="mx-auto max-w-7xl space-y-5 px-4 pt-(--section-y) md:px-8">
+      {principais.map((c) => (
+        <ContributorCard contributor={c} />
+      ))}
+    </section>
+  )}
+  <section class="mx-auto max-w-7xl px-4 py-(--section-y) md:px-8">
+    <div class="grid gap-5 lg:grid-cols-2">
+      {demais.map((c) => (
+        <ContributorCard contributor={c} />
+      ))}
+    </div>
+  </section>
+</Base>

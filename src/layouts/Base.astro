@@ -24,6 +24,8 @@ interface Props {
   noindex?: boolean;
   /** Só na página inicial: declara o nome do site para os buscadores (veja `siteSchema`). */
   home?: boolean;
+  /** A página tem o próprio fundo animado, que continua atrás do rodapé no lugar do Jogo da Vida. */
+  animatedBackground?: boolean;
 }
 const {
   title,
@@ -32,6 +34,7 @@ const {
   canonical,
   noindex = false,
   home = false,
+  animatedBackground = false,
 } = Astro.props;
 const SITE_NAME = "CACC/UFPA";
 const documentTitle = title ? `${SITE_NAME} – ${title}` : SITE_NAME;
@@ -116,7 +119,7 @@ const siteSchema = home && {
     <main id="main" class="min-h-[calc(100lvh-var(--header-h))]">
       <slot />
     </main>
-    <Footer />
+    <Footer transparent={animatedBackground} />
     <script>
       import "@/scripts/site";
     </script>

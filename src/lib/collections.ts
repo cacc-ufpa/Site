@@ -69,6 +69,15 @@ export async function produtos() {
 }
 export type ProdutoItem = Awaited<ReturnType<typeof produtos>>[number];
 
+export async function contribuidores() {
+  return (await getCollection("contribuidores", isPublished))
+    .map(withSlug)
+    .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+}
+export type ContribuidorItem = Awaited<
+  ReturnType<typeof contribuidores>
+>[number];
+
 /** Os arquivos únicos de configuração (`content/gestao/integrantes.md`, `content/site.md`). */
 async function single<C extends "gestao" | "site">(collection: C) {
   const [entry] = await getCollection(collection);
