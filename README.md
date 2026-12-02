@@ -1,28 +1,29 @@
 # CACC — Ciência da Computação UFPA
 
-Website of the Centro Acadêmico de Ciência da Computação at UFPA: events, news, opportunities, academic life, projects, the shop and a shared whiteboard (the mural). It is a static [Astro](https://astro.build) site deployed on Netlify; all content lives as Markdown in `content/`.
+Site do Centro Acadêmico de Ciência da Computação da UFPA: eventos, notícias, oportunidades, vida acadêmica, projetos, a lojinha e um quadro branco compartilhado (o mural). É um site estático em [Astro](https://astro.build) publicado no Netlify; todo o conteúdo fica em Markdown, em `content/`.
 
-## Development
+## Desenvolvimento
 
-Requires Node 24.
+Requer Node 24.
 
 ```sh
 npm ci
 npm run dev        # http://localhost:4321
 ```
 
-| Script                            | What it does                                                    |
-| --------------------------------- | --------------------------------------------------------------- |
-| `npm run build`                   | Builds the site into `dist/`, validating every content file.    |
-| `npm run preview`                 | Serves the built site.                                          |
-| `npm test`                        | Unit tests, including the mural overlap check.                  |
-| `npm run typecheck`               | `astro check` (TypeScript in `.ts`, `.tsx` and `.astro` files). |
-| `npm run lint`                    | ESLint.                                                         |
-| `npm run format` / `format:check` | Prettier.                                                       |
+| Script                            | O que faz                                                           |
+| --------------------------------- | ------------------------------------------------------------------- |
+| `npm run build`                   | Gera o site em `dist/`, validando cada arquivo de conteúdo.         |
+| `npm run preview`                 | Serve o site gerado.                                                |
+| `npm test`                        | Testes unitários, incluindo a verificação de sobreposição do mural. |
+| `npm run typecheck`               | `astro check` (TypeScript em arquivos `.ts`, `.tsx` e `.astro`).    |
+| `npm run lint`                    | ESLint.                                                             |
+| `npm run format` / `format:check` | Prettier.                                                           |
 
-## Documentation
+## Documentação
 
-- [Architecture](docs/ARCHITECTURE.md): stack, project layout and how a page is built.
-- [Content guide](docs/GUIA-DE-CONTEUDO.md) (in Portuguese, for the people who publish content): every collection and field.
-- [Mural](docs/MURAL.md): contribution flow, moderation and board rules.
-- [Performance](docs/PERFORMANCE.md) and [code quality](docs/CODE-QUALITY.md).
+- [Arquitetura](docs/ARCHITECTURE.md): stack, organização do projeto e como uma página é gerada.
+- [Guia de conteúdo](docs/GUIA-DE-CONTEUDO.md), para quem publica conteúdo: cada coleção e campo.
+- [Mural](docs/MURAL.md): fluxo de contribuição, moderação e regras do quadro.
+- [Desempenho](docs/PERFORMANCE.md) e [qualidade de código](docs/CODE-QUALITY.md).
+- [CLAUDE.md](CLAUDE.md): convenções do projeto (idioma, commits, branches, código e documentação), lidas também pelo Claude Code.

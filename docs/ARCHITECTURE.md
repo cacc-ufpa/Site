@@ -1,48 +1,48 @@
-# Architecture
+# Arquitetura
 
-The site is fully static: `astro build` reads the Markdown in `content/`, renders every page to HTML in `dist/`, and Netlify serves those files. There is no server code, database or login. The only interactive parts that need React are the mural tools.
+O site é totalmente estático: `astro build` lê o Markdown em `content/`, gera cada página como HTML em `dist/` e o Netlify serve esses arquivos. Não há código de servidor, banco de dados nem login. As únicas partes interativas que precisam de React são as ferramentas do mural.
 
-## Project layout
+## Organização do projeto
 
-| Path                     | What it holds                                                                                                     |
-| ------------------------ | ----------------------------------------------------------------------------------------------------------------- |
-| `content/`               | One folder per collection, one Markdown file per item (see the content guide).                                    |
-| `src/content.config.ts`  | Declares the collections: which folder each reads and which schema validates it.                                  |
-| `src/lib/schemas.ts`     | Zod schemas for every collection's front matter. Plain Zod, so the mural scripts (plain Node) use them too.       |
-| `src/lib/content.ts`     | Pure rules shared by pages and tests: today in Belém, past events, open opportunities, date and price formatting. |
-| `src/lib/collections.ts` | What each page reads: published entries only, sorted, with the file name as `slug`.                               |
-| `src/pages/`             | One file per route. `[slug].astro` files generate a page per entry of news, manuals and academic pages.           |
-| `src/layouts/Base.astro` | Head tags, header, footer and the page-change setup shared by every page.                                         |
-| `src/components/`        | Astro components (cards in `cards/`), the mural's React islands in `mural/` and the few UI primitives in `ui/`.   |
-| `src/scripts/`           | Small browser scripts: decoding titles, card spotlight, header, category filters, shop dialogs, backgrounds.      |
-| `scripts/`               | Mural moderation scripts run by GitHub Actions.                                                                   |
-| `integrations/`          | Astro integration that recompresses `public/images` after the build.                                              |
-| `public/_redirects`      | Netlify redirects from addresses of removed pages.                                                                |
+| Caminho                  | O que contém                                                                                                                                            |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `content/`               | Uma pasta por coleção, um arquivo Markdown por item (veja o guia de conteúdo).                                                                          |
+| `src/content.config.ts`  | Declara as coleções: qual pasta cada uma lê e qual schema a valida.                                                                                     |
+| `src/lib/schemas.ts`     | Schemas Zod do frontmatter de cada coleção. Zod puro, para que os scripts do mural (Node puro) também os usem.                                          |
+| `src/lib/content.ts`     | Regras puras compartilhadas por páginas e testes: o dia de hoje em Belém, eventos passados, oportunidades abertas, formatação de datas e preços.        |
+| `src/lib/collections.ts` | O que cada página lê: só entradas publicadas, ordenadas, com o nome do arquivo como `slug`.                                                             |
+| `src/pages/`             | Um arquivo por rota. Os arquivos `[slug].astro` geram uma página por entrada de notícias, manuais e páginas acadêmicas.                                 |
+| `src/layouts/Base.astro` | Tags do head, cabeçalho, rodapé e a configuração de troca de página compartilhada por todas as páginas.                                                 |
+| `src/components/`        | Componentes Astro (cards em `cards/`), as ilhas React do mural em `mural/` e os poucos primitivos de UI em `ui/`.                                       |
+| `src/scripts/`           | Pequenos scripts de navegador: títulos que se decodificam, spotlight dos cards, cabeçalho, filtros por categoria, diálogos da lojinha, fundos animados. |
+| `scripts/`               | Scripts de moderação do mural executados pelo GitHub Actions.                                                                                           |
+| `integrations/`          | Integração do Astro que recomprime `public/images` depois do build.                                                                                     |
+| `public/_redirects`      | Redirecionamentos do Netlify a partir de endereços de páginas removidas.                                                                                |
 
-## How a page is built
+## Como uma página é gerada
 
-A page calls the getters in `src/lib/collections.ts`, which read a collection through Astro's content layer. Each file's front matter is parsed with its schema from `src/lib/schemas.ts`: a missing title, a malformed date or an unknown status fails the build with the file and field named, instead of publishing an empty card. The schemas also normalize values (trimmed text, ISO dates, defaults), so components never handle raw YAML.
+Uma página chama as funções de `src/lib/collections.ts`, que leem uma coleção pela camada de conteúdo do Astro. O frontmatter de cada arquivo passa pelo seu schema em `src/lib/schemas.ts`: um título ausente, uma data malformada ou um status desconhecido fazem o build falhar indicando o arquivo e o campo, em vez de publicar um card vazio. Os schemas também normalizam os valores (texto sem espaços nas pontas, datas ISO, valores padrão), então os componentes nunca lidam com YAML cru.
 
-Pages are `.astro` components rendered at build time. Icons (`lucide-react`) render to plain SVG there, so they ship no JavaScript.
+As páginas são componentes `.astro` renderizados no build. Os ícones (`lucide-react`) viram SVG puro nessa etapa, então não enviam JavaScript.
 
-## Interactivity
+## Interatividade
 
-- **Page changes** use Astro's `ClientRouter`: links swap the page without a full reload and animate the header underline between links. Links are prefetched on hover.
-- **Small behaviors** live in `src/scripts/` as plain TypeScript. `site.ts` starts them on every `astro:page-load` and stops them on `astro:before-swap`, so listeners and animation frames don't pile up across page changes. Pages mark what a script acts on with `data-*` attributes (`data-decode`, `data-filter`, `data-dialog-open`).
-- **Category filters** render every item in the HTML; the script only shows and hides them. The shop's product details are native `<dialog>`s.
-- **The mural** is the only React: the board on the home page (`client:only`, because a contribution on its way from `/mural/enviar` lives in browser memory) and the drawing tools on `/mural/enviar` (`client:load`). Their UI primitives in `src/components/ui/` are built on Base UI.
+- **Trocas de página** usam o `ClientRouter` do Astro: os links trocam a página sem recarregar tudo e animam o sublinhado do cabeçalho entre os links. As páginas são pré-carregadas quando o cursor passa sobre o link.
+- **Comportamentos pequenos** ficam em `src/scripts/`, em TypeScript puro. `site.ts` os inicia a cada `astro:page-load` e os encerra em `astro:before-swap`, para que listeners e frames de animação não se acumulem entre trocas de página. As páginas marcam onde um script atua com atributos `data-*` (`data-decode`, `data-filter`, `data-dialog-open`).
+- **Os filtros por categoria** renderizam todos os itens no HTML; o script só mostra e esconde. Os detalhes dos produtos da lojinha são `<dialog>`s nativos.
+- **O mural** é o único React: o quadro na página inicial (`client:only`, porque uma contribuição a caminho de `/mural/enviar` vive na memória do navegador) e as ferramentas de desenho em `/mural/enviar` (`client:load`). Os primitivos de UI em `src/components/ui/` são feitos com Base UI.
 
-## Dates and the daily rebuild
+## Datas e o rebuild diário
 
-Upcoming events and open opportunities depend on today's date, which is computed in Belém's time zone (`today()` in `src/lib/content.ts`). Since pages are static, `.github/workflows/daily-rebuild.yml` triggers a Netlify build hook every day at midnight in Belém, so an event moves to "past" the day after it happens even without a commit.
+Os próximos eventos e as oportunidades abertas dependem da data de hoje, calculada no fuso de Belém (`today()` em `src/lib/content.ts`). Como as páginas são estáticas, `.github/workflows/daily-rebuild.yml` aciona um build hook do Netlify todo dia à meia-noite em Belém, para que um evento passe para "passados" no dia seguinte mesmo sem commit.
 
-Setup: create a build hook in Netlify (Site configuration → Build & deploy → Build hooks) and store its URL as the GitHub repository secret `NETLIFY_BUILD_HOOK`.
+Configuração: crie um build hook no Netlify (Site configuration → Build & deploy → Build hooks) e salve a URL como o secret `NETLIFY_BUILD_HOOK` do repositório no GitHub.
 
-## Decisions
+## Decisões
 
-- **Astro instead of TanStack Start.** The site is content read by students; only the mural needs client-side state. Server rendering paid for a function and a CDN cache configuration to serve pages that are the same for everyone, and shipped React and the router to every visitor. A static build serves plain HTML, validates content at build time, and keeps React to the two pages that use it.
-- **Static pages plus a daily rebuild instead of rendering per request.** The only data that changes without a commit is "what is today". One rebuild a day keeps date-based lists right at no runtime cost; content commits deploy right away as before.
-- **Plain scripts instead of React islands for small behaviors.** Filters, the decoding titles and the backgrounds need a few event listeners each. Writing them as islands would ship React to every page.
-- **Images stay in `public/images` instead of `src/assets`.** Content files point at `/images/...` paths that editors already know; `astro:assets` would require importing each image from code. The `cacc:optimize-images` integration recompresses them in `dist/` instead. Only the hero photo, which is fixed in code, uses `astro:assets` for responsive sizes.
-- **Base UI instead of Radix for the remaining UI primitives.** Only five primitives remain (button, checkbox, dialog, slider, input), all inside the mural. Base UI is maintained by the team that built Radix and is where shadcn/ui is moving; its `data-*` state attributes also map directly to Tailwind variants.
-- **Redirects in `public/_redirects`.** Old internal pages (`/eventos/:slug` and others) redirect with a parameter, which a static build can't express as pages; Netlify applies the file before serving.
+- **Astro em vez de TanStack Start.** O site é conteúdo lido por estudantes; só o mural precisa de estado no navegador. A renderização no servidor exigia uma função e uma configuração de cache na CDN para servir páginas iguais para todos, e enviava React e o roteador a todo visitante. Um build estático serve HTML puro, valida o conteúdo no build e restringe o React às duas páginas que o usam.
+- **Páginas estáticas com rebuild diário em vez de renderizar a cada requisição.** O único dado que muda sem commit é "que dia é hoje". Um rebuild por dia mantém as listas por data corretas sem custo em tempo de execução; commits de conteúdo continuam publicando na hora.
+- **Scripts puros em vez de ilhas React para comportamentos pequenos.** Os filtros, os títulos que se decodificam e os fundos precisam de poucos event listeners cada. Escrevê-los como ilhas enviaria React para todas as páginas.
+- **Imagens ficam em `public/images` em vez de `src/assets`.** Os arquivos de conteúdo apontam para caminhos `/images/...` que os editores já conhecem; `astro:assets` exigiria importar cada imagem no código. A integração `cacc:optimize-images` as recomprime em `dist/`. Só a foto do hero, fixa no código, usa `astro:assets` para gerar tamanhos responsivos.
+- **Base UI em vez de Radix para os primitivos de UI restantes.** Restam só cinco primitivos (button, checkbox, dialog, slider, input), todos dentro do mural. O Base UI é mantido pela equipe que criou o Radix e é para onde o shadcn/ui está migrando; seus atributos de estado `data-*` também se mapeiam direto para variantes do Tailwind.
+- **Redirecionamentos em `public/_redirects`.** Páginas internas antigas (`/eventos/:slug` e outras) redirecionam com um parâmetro, o que um build estático não consegue expressar como páginas; o Netlify aplica o arquivo antes de servir.
