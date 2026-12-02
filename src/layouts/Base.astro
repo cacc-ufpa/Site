@@ -9,7 +9,8 @@ import "@/styles.css";
  * compartilhamento.
  */
 interface Props {
-  title: string;
+  /** O nome da página no título da aba do navegador. A página inicial não tem. */
+  title?: string;
   description?: string;
   og?: {
     title?: string;
@@ -29,6 +30,7 @@ const {
   canonical,
   noindex = false,
 } = Astro.props;
+const documentTitle = title ? `CACC/UFPA -- ${title}` : "CACC/UFPA";
 ---
 
 <!doctype html>
@@ -37,7 +39,7 @@ const {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#121212" />
-    <title>{title}</title>
+    <title>{documentTitle}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
     {canonical && <link rel="canonical" href={canonical} />}
