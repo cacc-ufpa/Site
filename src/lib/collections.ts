@@ -1,0 +1,153 @@
+/**
+ * The site's content as each page reads it: published entries only, sorted, with the file name as `slug`. Each page
+ * imports only the collections it shows, and everything runs at build time, so no content reaches the browser as
+ * JavaScript.
+ */
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import { eventoPassado, oportunidadeAberta } from "@/lib/content";
+import type { Contribution } from "@/lib/mural";
+
+type Publishable = { data: { published: boolean; draft: boolean } };
+const isPublished = ({ data }: Publishable) => data.published && !data.draft;
+
+const withSlug = <T extends object>(entry: { id: string; data: T }) => ({
+  slug: entry.id,
+  ...entry.data,
+});
+
+const html = (entry: { rendered?: { html: string } | undefined }) =>
+  entry.rendered?.html ?? "";
+
+export async function eventos() {
+  return (await getCollection("eventos", isPublished))
+    .map((entry) => ({ ...withSlug(entry), body: entry.body ?? "" }))
+    .sort((a, b) => a.date.localeCompare(b.date));
+}
+export type EventoItem = Awaited<ReturnType<typeof eventos>>[number];
+
+export const proximosEventos = async () =>
+  (await eventos()).filter((e) => !eventoPassado(e));
+export const eventosPassados = async () =>
+  (await eventos()).filter((e) => eventoPassado(e)).reverse();
+
+export async function projetos() {
+  return (await getCollection("projetos", isPublished))
+    .map(withSlug)
+    .sort(
+      (a, b) =>
+        Number(b.featured) - Number(a.featured) ||
+        a.title.localeCompare(b.title),
+    );
+}
+export type ProjetoItem = Awaited<ReturnType<typeof projetos>>[number];
+
+export const acervo = async () =>
+  (await getCollection("acervo", isPublished)).map(withSlug);
+export type RecursoItem = Awaited<ReturnType<typeof acervo>>[number];
+
+export const manuais = async () =>
+  (await getCollection("manuais", isPublished)).map(withSlug);
+export type ManualItem = Awaited<ReturnType<typeof manuais>>[number];
+
+export async function avisos() {
+  return (await getCollection("avisos", isPublished))
+    .map((entry) => ({
+      ...withSlug(entry),
+      // A notice sits in the home page banner, so its links open in a new tab instead of leaving the site.
+      html: html(entry).replaceAll(
+        "<a ",
+        '<a target="_blank" rel="noreferrer" ',
+      ),
+    }))
+    .sort((a, b) => b.date.localeCompare(a.date));
+}
+
+export async function produtos() {
+  return (await getCollection("lojinha", isPublished)).map((entry) => ({
+    ...withSlug(entry),
+    html: html(entry),
+  }));
+}
+export type ProdutoItem = Awaited<ReturnType<typeof produtos>>[number];
+
+/** The single settings files (`content/gestao/integrantes.md`, `content/site.md`). */
+async function single<C extends "gestao" | "site">(collection: C) {
+  const [entry] = await getCollection(collection);
+  if (!entry) throw new Error(`content: missing the ${collection} file`);
+  return entry.data as CollectionEntry<C>["data"];
+}
+export const gestao = () => single("gestao");
+export const site = () => single("site");
+
+export async function noticias() {
+  return (await getCollection("noticias", isPublished))
+    .map(withSlug)
+    .sort(
+      (a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title),
+    );
+}
+export type NoticiaItem = Awaited<ReturnType<typeof noticias>>[number];
+
+export async function oportunidades() {
+  return (await getCollection("oportunidades", isPublished))
+    .map(withSlug)
+    .sort(
+      (a, b) =>
+        a.deadline.localeCompare(b.deadline) || b.date.localeCompare(a.date),
+    );
+}
+export type OportunidadeItem = Awaited<
+  ReturnType<typeof oportunidades>
+>[number];
+
+export const oportunidadesAbertas = async () =>
+  (await oportunidades()).filter((o) => oportunidadeAberta(o));
+
+export async function paginasAcademicas() {
+  return (await getCollection("vidaAcademica", isPublished))
+    .map(withSlug)
+    .sort((a, b) => a.title.localeCompare(b.title));
+}
+export type PaginaAcademicaItem = Awaited<
+  ReturnType<typeof paginasAcademicas>
+>[number];
+
+/** Only what the board shows: the island's props end up in the page HTML, and moderation codes stay out of it. */
+export const contribuicoes = async (): Promise<Contribution[]> =>
+  (await getCollection("mural")).map(({ id, data }) => ({
+    slug: id,
+    name: data.name,
+    turma: data.turma,
+    image: data.image,
+    x: data.x,
+    y: data.y,
+    width: data.width,
+    height: data.height,
+  }));
+
+/** Article pages: the entry's data plus its rendered body and `##` headings for the table of contents. */
+export async function article<
+  C extends "noticias" | "manuais" | "vidaAcademica",
+>(collection: C) {
+  const entries: CollectionEntry<C>[] = await getCollection(
+    collection,
+    isPublished,
+  );
+  return Promise.all(
+    entries.map(async (entry) => {
+      const { Content, headings } = await render(entry);
+      const item: { slug: string } & CollectionEntry<C>["data"] = {
+        slug: entry.id,
+        ...entry.data,
+      };
+      return {
+        params: { slug: entry.id },
+        props: {
+          item,
+          Content,
+          headings: headings.filter((h) => h.depth === 2),
+        },
+      };
+    }),
+  );
+}

@@ -1,0 +1,25 @@
+---
+import { cn } from "@/lib/utils";
+
+/**
+ * Opens `href` in a new tab. Without `href` it renders a plain block: the card keeps the shared spotlight hover, but
+ * there is no arrow and list rows don't highlight, since nothing happens on click.
+ */
+interface Props {
+  href: string;
+  spotlight?: boolean;
+  class?: string;
+}
+const { href, spotlight = false, class: className } = Astro.props;
+const classes = cn(spotlight && "card-spotlight", className);
+---
+
+{href ? (
+  <a href={href} target="_blank" rel="noreferrer" class={cn("group", classes)}>
+    <slot />
+  </a>
+) : (
+  <div class={classes}>
+    <slot />
+  </div>
+)}

@@ -1,0 +1,44 @@
+---
+import CategoryFilter from "@/components/CategoryFilter.astro";
+import FilterItem from "@/components/FilterItem.astro";
+import Notice from "@/components/Notice.astro";
+import PageHead from "@/components/PageHead.astro";
+import OpportunityCard from "@/components/cards/OpportunityCard.astro";
+import Base from "@/layouts/Base.astro";
+import { oportunidades } from "@/lib/collections";
+import { oportunidadeAberta } from "@/lib/content";
+
+const itens = await oportunidades();
+const categorias = [...new Set(itens.map((item) => item.category))];
+---
+
+<Base
+  title="Oportunidades — CACC/UFPA"
+  description="Vagas, estágios, bolsas, iniciação científica, hackathons e editais de interesse dos alunos."
+>
+  <PageHead title="Oportunidades" />
+  <section class="mx-auto max-w-7xl px-4 py-(--section-y) md:px-8">
+    {itens.length ? (
+      <CategoryFilter
+        label="Filtrar oportunidades por categoria"
+        all="Todas"
+        categories={categorias}
+        openOnly="Apenas inscrições abertas"
+        empty="Nenhuma oportunidade corresponde aos filtros selecionados."
+      >
+        <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {itens.map((o) => (
+            <FilterItem category={o.category} open={oportunidadeAberta(o)}>
+              <OpportunityCard item={o} />
+            </FilterItem>
+          ))}
+        </div>
+      </CategoryFilter>
+    ) : (
+      <Notice>
+        O mural ainda não possui oportunidades cadastradas. Novos editais e
+        vagas aparecerão aqui.
+      </Notice>
+    )}
+  </section>
+</Base>

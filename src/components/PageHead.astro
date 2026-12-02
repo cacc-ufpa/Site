@@ -1,0 +1,22 @@
+---
+import TitleBar from "@/components/TitleBar.astro";
+
+/** Page title. The `action` slot sits on the title row, aligned right; the default slot is a short intro below it. */
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+
+<section class="bg-ink text-paper">
+  <div class="mx-auto max-w-7xl px-4 pt-12 md:px-8 md:pt-20">
+    <TitleBar as="h1" title={title}>
+      <slot name="action" />
+    </TitleBar>
+    {Astro.slots.has("default") && (
+      <div class="mt-4 text-sm text-paper/70">
+        <slot />
+      </div>
+    )}
+  </div>
+</section>

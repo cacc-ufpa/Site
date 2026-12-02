@@ -1,0 +1,97 @@
+---
+import { ClientRouter } from "astro:transitions";
+import Footer from "@/components/Footer.astro";
+import Header from "@/components/Header.astro";
+import "@/styles.css";
+
+/** Every page: head tags, header, main content and footer. `og` adds Open Graph tags for sharing. */
+interface Props {
+  title: string;
+  description?: string;
+  og?: {
+    title?: string;
+    description?: string;
+    type?: "website" | "article";
+    url?: string;
+    image?: string;
+  };
+  canonical?: string;
+  /** Keeps the page out of search results. */
+  noindex?: boolean;
+}
+const {
+  title,
+  description = "Portal do Centro Acadêmico de Ciência da Computação da UFPA, em Belém: eventos, notícias, bolsas, projetos e vida acadêmica.",
+  og = {},
+  canonical,
+  noindex = false,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#121212" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content={og.type ?? "website"} />
+    <meta property="og:site_name" content="CACC — Ciência da Computação UFPA" />
+    <meta property="og:locale" content="pt_BR" />
+    {og.title && <meta property="og:title" content={og.title} />}
+    {og.description && (
+      <meta property="og:description" content={og.description} />
+    )}
+    {og.url && <meta property="og:url" content={og.url} />}
+    {og.image && <meta property="og:image" content={og.image} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.ico?v=5" type="image/x-icon" />
+    <link
+      rel="icon"
+      href="/favicon-32x32.png?v=5"
+      type="image/png"
+      sizes="32x32"
+    />
+    <link
+      rel="icon"
+      href="/favicon-192x192.png?v=5"
+      type="image/png"
+      sizes="192x192"
+    />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=5" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Geist:wght@400..700&display=swap"
+    />
+    <ClientRouter />
+  </head>
+  <body>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-accent focus:p-2"
+    >
+      Pular para o conteúdo
+    </a>
+    <Header />
+    {/* At least one screen tall (minus the sticky header), so the footer only shows after scrolling, even on short
+        pages. lvh, not svh: on mobile the footer must stay below the fold even when the browser bar collapses. */}
+    <main id="main" class="min-h-[calc(100lvh-var(--header-h))]">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import "@/scripts/site";
+    </script>
+  </body>
+</html>

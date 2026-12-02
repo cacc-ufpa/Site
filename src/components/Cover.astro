@@ -1,0 +1,36 @@
+---
+import { Code2 } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+/** The image, or a typographic placeholder when none was provided. The placeholder never fakes a real photo. */
+interface Props {
+  src: string;
+  alt: string;
+  class?: string;
+}
+const { src, alt, class: className } = Astro.props;
+---
+
+{src ? (
+  <img
+    src={src}
+    alt={alt}
+    class={cn("object-cover", className)}
+    loading="lazy"
+  />
+) : (
+  <div
+    class={cn(
+      "placeholder-art grid-paper relative flex overflow-hidden border border-border bg-deep p-5 text-accent",
+      className,
+    )}
+    role="img"
+    aria-label={`Sem imagem: ${alt}`}
+  >
+    <Code2
+      className="m-auto size-16 text-accent"
+      strokeWidth={1}
+      aria-hidden="true"
+    />
+  </div>
+)}

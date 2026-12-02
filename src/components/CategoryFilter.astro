@@ -1,0 +1,60 @@
+---
+import { Check } from "lucide-react";
+import Notice from "@/components/Notice.astro";
+import { FILTER_CHIP_CLASS } from "@/components/styles";
+
+/**
+ * Category chips (and an optional "open only" check box) over a list. The slot holds the list, with each item wrapped
+ * in a `FilterItem`; src/scripts/category-filter.ts shows and hides them.
+ */
+interface Props {
+  /** Accessible name of the chip group. */
+  label: string;
+  /** Text of the chip that shows everything. */
+  all: string;
+  categories: string[];
+  /** Shown when no item matches the chosen filters. */
+  empty: string;
+  /** Label of the check box that keeps only items marked open. */
+  openOnly?: string;
+}
+const { label, all, categories, empty, openOnly } = Astro.props;
+const chips = [all, ...categories];
+---
+
+<div data-filter data-filter-all={all}>
+  <div
+    class:list={openOnly ? "mb-8 flex flex-wrap items-center gap-3" : "mb-7"}
+  >
+    <div class="flex flex-wrap gap-2" role="group" aria-label={label}>
+      {chips.map((chip) => (
+        <button
+          type="button"
+          class={FILTER_CHIP_CLASS}
+          data-filter-value={chip}
+          aria-pressed={chip === all ? "true" : "false"}
+        >
+          {chip}
+        </button>
+      ))}
+    </div>
+    {openOnly && (
+      <label
+        class:list={[
+          FILTER_CHIP_CLASS,
+          "ml-auto inline-flex items-center gap-2",
+        ]}
+      >
+        <input type="checkbox" class="peer sr-only" data-filter-open />
+        <span class="grid size-3.5 place-content-center border border-paper/60 peer-checked:border-ink peer-checked:bg-ink peer-checked:text-accent peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent [&>svg]:hidden peer-checked:[&>svg]:block">
+          <Check aria-hidden="true" className="size-3" />
+        </span>
+        {openOnly}
+      </label>
+    )}
+  </div>
+  <slot />
+  <Notice data-filter-empty hidden>
+    {empty}
+  </Notice>
+</div>

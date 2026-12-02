@@ -1,0 +1,71 @@
+---
+import { Menu, X } from "lucide-react";
+
+const NAV = [
+  { href: "/", label: "Início" },
+  { href: "/eventos", label: "Eventos" },
+  { href: "/gestao", label: "Gestão" },
+  { href: "/projetos", label: "Projetos" },
+  { href: "/lojinha", label: "Lojinha" },
+  { href: "/vida-academica", label: "Vida Acadêmica" },
+  { href: "/oportunidades", label: "Oportunidades" },
+  { href: "/noticias", label: "Notícias" },
+];
+
+const path = Astro.url.pathname.replace(/\.html$/, "");
+const isActive = (href: string) =>
+  href === "/" ? path === "/" : path === href || path.startsWith(`${href}/`);
+---
+
+<header class="site-header">
+  <div class="site-header-bar">
+    <div class="flex h-(--header-h) items-stretch justify-end px-2 xl:justify-center">
+      <nav aria-label="Principal" class="hidden xl:flex">
+        {NAV.map(({ href, label }) => (
+          <a
+            href={href}
+            aria-current={isActive(href) ? "page" : undefined}
+            class="flex items-center px-3 text-sm font-medium not-aria-[current=page]:hover:text-accent"
+          >
+            <span class="relative">
+              {label}
+              {/* Keeps one view-transition name across pages, so the page change slides it to the new link. */}
+              {isActive(href) && (
+                <span
+                  aria-hidden="true"
+                  class="nav-underline absolute inset-x-0 -bottom-0.5 h-px bg-accent"
+                />
+              )}
+            </span>
+          </a>
+        ))}
+      </nav>
+      <button
+        type="button"
+        class="group flex h-9 w-9 items-center justify-center self-center xl:hidden"
+        aria-expanded="false"
+        aria-label="Abrir menu"
+        data-menu-toggle
+      >
+        <Menu className="group-aria-expanded:hidden" />
+        <X className="hidden group-aria-expanded:block" />
+      </button>
+    </div>
+    <nav
+      aria-label="Principal (celular)"
+      class="border-t border-divider xl:hidden"
+      hidden
+      data-menu
+    >
+      {NAV.map(({ href, label }) => (
+        <a
+          href={href}
+          aria-current={isActive(href) ? "page" : undefined}
+          class="block border-b border-divider px-4 py-3 text-paper aria-[current=page]:underline aria-[current=page]:decoration-accent aria-[current=page]:decoration-1 aria-[current=page]:underline-offset-4"
+        >
+          <span class="display text-display-sm">{label}</span>
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>

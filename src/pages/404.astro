@@ -1,0 +1,19 @@
+---
+import { buttonVariants } from "@/components/ui/button-variants";
+import Base from "@/layouts/Base.astro";
+---
+
+<Base title="Página não encontrada — CACC" noindex>
+  <div class="flex min-h-[inherit] items-center justify-center px-4">
+    <div class="max-w-md text-center">
+      <h1 class="display text-display-lg">404</h1>
+      <h2 class="mt-4 text-xl font-semibold">Página não encontrada</h2>
+      <p class="mt-2 text-sm text-paper/70">
+        A página que você procura não existe ou mudou de endereço.
+      </p>
+      <a href="/" class={buttonVariants({ className: "mt-6" })}>
+        Voltar ao início
+      </a>
+    </div>
+  </div>
+</Base>

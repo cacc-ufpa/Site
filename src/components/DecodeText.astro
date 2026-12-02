@@ -1,0 +1,9 @@
+---
+/** A title that scrambles and settles the first time it shows up on screen (src/scripts/decode-text.ts). */
+interface Props {
+  text: string;
+}
+const { text } = Astro.props;
+---
+
+<span data-decode="pending">{text}</span>

@@ -1,0 +1,124 @@
+---
+import { ArrowUpRight, X } from "lucide-react";
+import CardArrow from "@/components/CardArrow.astro";
+import CardMeta from "@/components/CardMeta.astro";
+import Cover from "@/components/Cover.astro";
+import DecodeText from "@/components/DecodeText.astro";
+import PageHead from "@/components/PageHead.astro";
+import { buttonVariants } from "@/components/ui/button-variants";
+import Base from "@/layouts/Base.astro";
+import { produtos, site } from "@/lib/collections";
+import { produtoAVenda, whatsappLink } from "@/lib/content";
+
+const itens = (await produtos()).map((p) => ({
+  ...p,
+  aVenda: produtoAVenda(p),
+}));
+const { whatsapp } = await site();
+const CARD = "reveal card-spotlight flex flex-col overflow-hidden text-left";
+---
+
+<Base
+  title="Lojinha — CACC"
+  description="Camisetas, adesivos e produtos do CACC. Pedidos via WhatsApp."
+  og={{
+    title: "Lojinha — CACC",
+    description: "Produtos do Centro Acadêmico de Computação.",
+  }}
+>
+  <PageHead title="Lojinha" />
+  <section class="mx-auto grid max-w-7xl gap-5 px-4 py-(--section-y) sm:grid-cols-2 md:px-8 lg:grid-cols-3">
+    {itens.map((p) => {
+      const Card = p.aVenda ? "button" : "div";
+      return (
+        <Card
+          class:list={[CARD, p.aVenda && "group"]}
+          {...(p.aVenda
+            ? { type: "button", "data-dialog-open": `produto-${p.slug}` }
+            : {})}
+        >
+          <Cover
+            src={p.images[0] ?? ""}
+            alt={p.title}
+            class="aspect-square w-full"
+          />
+          <div class="card-surface flex grow flex-col p-5">
+            {p.availability && (
+              <CardMeta label={p.availability} highlight="always" />
+            )}
+            <h2 class="mt-3 text-2xl leading-tight font-bold first:mt-0">
+              <DecodeText text={p.title} />
+            </h2>
+            <p class="mt-auto pt-4 pr-8 text-lg">{p.price}</p>
+            {p.aVenda && <CardArrow />}
+          </div>
+        </Card>
+      );
+    })}
+  </section>
+  {itens
+    .filter((p) => p.aVenda)
+    .map((p) => (
+      <dialog
+        id={`produto-${p.slug}`}
+        aria-labelledby={`produto-${p.slug}-title`}
+        class="m-auto max-h-[90svh] w-[calc(100%-2rem)] max-w-3xl border border-border bg-ink p-6 text-paper backdrop:bg-black/80"
+      >
+        <form method="dialog">
+          <button
+            class="absolute top-4 right-4 cursor-pointer opacity-70 transition-opacity hover:opacity-100"
+            aria-label="Fechar"
+          >
+            <X className="size-4" />
+          </button>
+        </form>
+        <div class="grid gap-6 md:grid-cols-2">
+          <div class="grid gap-2">
+            {p.images.length ? (
+              p.images.map((src, i) => (
+                <img
+                  src={src}
+                  alt={`${p.title} — foto ${i + 1}`}
+                  class="aspect-square w-full object-cover"
+                  loading="lazy"
+                />
+              ))
+            ) : (
+              <Cover src="" alt={p.title} class="aspect-square w-full" />
+            )}
+          </div>
+          <div>
+            {p.availability && <CardMeta label={p.availability} />}
+            <h2
+              id={`produto-${p.slug}-title`}
+              class="display mt-3 text-display-md"
+            >
+              {p.title}
+            </h2>
+            <p class="mt-2 text-lg">{p.price}</p>
+            <div class="prose-cacc mt-4 text-sm" set:html={p.html} />
+            {p.sizes.length > 0 && (
+              <div class="mt-4">
+                <p class="text-xs text-muted uppercase">Tamanhos</p>
+                <div class="mt-2 flex gap-1">
+                  {p.sizes.map((s) => (
+                    <span class="border border-paper/30 px-3 py-1 text-sm">
+                      {s}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+            <a
+              href={whatsappLink(p, whatsapp)}
+              target="_blank"
+              rel="noreferrer"
+              class={buttonVariants({ size: "cta", className: "mt-6" })}
+            >
+              Pedir no WhatsApp <ArrowUpRight />
+            </a>
+          </div>
+        </div>
+      </dialog>
+    ))}
+</Base>

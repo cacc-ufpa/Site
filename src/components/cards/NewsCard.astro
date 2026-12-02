@@ -1,0 +1,34 @@
+---
+import CardArrow from "@/components/CardArrow.astro";
+import CardMeta from "@/components/CardMeta.astro";
+import DecodeText from "@/components/DecodeText.astro";
+import { CARD_CLASS } from "@/components/styles";
+import type { NoticiaItem } from "@/lib/collections";
+
+interface Props {
+  noticia: NoticiaItem;
+}
+const { noticia } = Astro.props;
+---
+
+<a
+  href={`/noticias/${noticia.slug}`}
+  class:list={["group card-spotlight min-h-60", CARD_CLASS]}
+>
+  {noticia.image && (
+    <img
+      src={noticia.image}
+      alt=""
+      class="aspect-[16/8] w-full object-cover"
+      loading="lazy"
+    />
+  )}
+  <div class="card-surface flex grow flex-col p-5">
+    <CardMeta label={noticia.category} date={noticia.date} highlight="always" />
+    <h3 class="mt-3 text-2xl leading-tight font-bold">
+      <DecodeText text={noticia.title} />
+    </h3>
+    <p class="mt-3 text-sm text-paper/70">{noticia.description}</p>
+    <CardArrow placement="below" />
+  </div>
+</a>

@@ -1,0 +1,33 @@
+---
+import Article from "@/components/Article.astro";
+import Base from "@/layouts/Base.astro";
+import { article } from "@/lib/collections";
+
+export const getStaticPaths = () => article("noticias");
+type Props = Awaited<ReturnType<typeof getStaticPaths>>[number]["props"];
+const { item, Content, headings } = Astro.props as Props;
+---
+
+<Base
+  title={`${item.title} — Notícias CACC`}
+  description={item.description}
+  og={{ type: "article" }}
+>
+  <Article
+    backTo="/noticias"
+    backLabel="Todas as notícias"
+    label={item.category}
+    title={item.title}
+    description={item.description}
+    date={item.date}
+    sourceUrl={item.source_url}
+    headings={headings}
+  >
+    {item.author && (
+      <span class="text-xs text-paper/60" slot="extra">
+        Publicado por: {item.author}
+      </span>
+    )}
+    <Content />
+  </Article>
+</Base>

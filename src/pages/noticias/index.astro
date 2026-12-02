@@ -1,0 +1,42 @@
+---
+import CategoryFilter from "@/components/CategoryFilter.astro";
+import FilterItem from "@/components/FilterItem.astro";
+import Notice from "@/components/Notice.astro";
+import PageHead from "@/components/PageHead.astro";
+import NewsCard from "@/components/cards/NewsCard.astro";
+import Base from "@/layouts/Base.astro";
+import { noticias } from "@/lib/collections";
+
+const itens = await noticias();
+const categorias = [...new Set(itens.map((n) => n.category))];
+---
+
+<Base
+  title="Notícias — CACC/UFPA"
+  description="Notícias, comunicados e novidades da comunidade de Ciência da Computação da UFPA."
+>
+  <PageHead title="Notícias" />
+  <section class="mx-auto max-w-7xl px-4 py-(--section-y) md:px-8">
+    {itens.length ? (
+      <CategoryFilter
+        label="Filtrar notícias por categoria"
+        all="Todas"
+        categories={categorias}
+        empty="Não há notícias nessa categoria."
+      >
+        <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {itens.map((n) => (
+            <FilterItem category={n.category}>
+              <NewsCard noticia={n} />
+            </FilterItem>
+          ))}
+        </div>
+      </CategoryFilter>
+    ) : (
+      <Notice>
+        Ainda não há notícias publicadas. As primeiras matérias aparecerão aqui
+        e também na página inicial.
+      </Notice>
+    )}
+  </section>
+</Base>

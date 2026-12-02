@@ -1,0 +1,38 @@
+---
+import { CalendarDays, Clock3, MapPin, UsersRound } from "lucide-react";
+import { dataPtBr } from "@/lib/content";
+import type { EventoItem } from "@/lib/collections";
+
+interface Props {
+  event: EventoItem;
+  withOrganizer?: boolean;
+}
+const { event, withOrganizer = false } = Astro.props;
+---
+
+<ul class="flex flex-col gap-2 text-sm leading-snug">
+  <li class="flex items-center gap-2">
+    <CalendarDays aria-hidden="true" className="size-4 shrink-0" />
+    <time datetime={event.date} class="tabular-nums">
+      {dataPtBr(event.date)}
+    </time>
+  </li>
+  {event.time && (
+    <li class="flex items-center gap-2">
+      <Clock3 aria-hidden="true" className="size-4 shrink-0" />
+      {event.time}
+    </li>
+  )}
+  {event.location && (
+    <li class="flex min-w-0 items-center gap-2">
+      <MapPin aria-hidden="true" className="size-4 shrink-0" />
+      <span class="min-w-0 break-words">{event.location}</span>
+    </li>
+  )}
+  {withOrganizer && event.organizer && (
+    <li class="flex min-w-0 items-center gap-2">
+      <UsersRound aria-hidden="true" className="size-4 shrink-0" />
+      <span class="min-w-0 break-words">{event.organizer}</span>
+    </li>
+  )}
+</ul>

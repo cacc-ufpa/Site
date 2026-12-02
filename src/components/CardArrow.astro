@@ -1,0 +1,27 @@
+---
+import { ArrowUpRight } from "lucide-react";
+
+/**
+ * The arrow of a linked card: on its own row below the description when that is the card's last text, in the corner
+ * when the last line is short metadata (event info, deadline, price).
+ */
+interface Props {
+  placement?: "corner" | "below";
+}
+const { placement = "corner" } = Astro.props;
+---
+
+{placement === "corner" ? (
+  <span
+    aria-hidden="true"
+    class="absolute right-4 bottom-4 grid size-7 place-items-center text-paper"
+  >
+    <ArrowUpRight className="size-5" />
+  </span>
+) : (
+  <div class="mt-auto flex justify-end pt-4">
+    <span aria-hidden="true" class="grid size-7 place-items-center text-paper">
+      <ArrowUpRight className="size-5" />
+    </span>
+  </div>
+)}

@@ -8,7 +8,11 @@ import { existsSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import sharp from "sharp";
 import { placeApproved, type Rect } from "../src/lib/mural-geometry.ts";
-import { MURAL_FORM, matchesSubmission } from "../src/lib/mural-submission.ts";
+import {
+  MURAL_FORM,
+  invalidFields,
+  matchesSubmission,
+} from "../src/lib/mural-submission.ts";
 import { MAX_SIDE } from "../src/lib/whiteboard.ts";
 import {
   CONTENT_DIR,
@@ -48,16 +52,20 @@ async function findSubmission(reference: string): Promise<NetlifySubmission> {
     const batch = await netlify<NetlifySubmission[]>(
       `/sites/${site}/submissions?per_page=100&page=${page}`,
     );
-    const found = batch.find((s) => matchesSubmission(reference, s));
+    const found = batch.find((s) =>
+      matchesSubmission(reference, {
+        id: s.id,
+        code: String(s.data["code"] ?? ""),
+      }),
+    );
     if (found) return found;
     if (batch.length < 100)
       throw new Error(`Submission ${reference} not found on Netlify`);
   }
 }
 
-/** File fields arrive as an object with a temporary download URL (or, in older payloads, the URL itself). */
+/** File fields arrive as an object with a temporary download URL. */
 function fileUrl(field: unknown): string {
-  if (typeof field === "string") return field;
   if (field && typeof field === "object" && "url" in field)
     return String(field.url);
   throw new Error("Submission has no image");
@@ -84,15 +92,6 @@ const slugify = (s: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "");
 
-async function approvedRects(): Promise<Rect[]> {
-  return (await readApproved()).map(({ data }) => ({
-    x: Number(data["x"]),
-    y: Number(data["y"]),
-    width: Number(data["width"]),
-    height: Number(data["height"]),
-  }));
-}
-
 export interface Approval {
   slug: string;
   rect: Rect;
@@ -107,12 +106,14 @@ export async function approve(
   if (submission.form_name !== MURAL_FORM)
     throw new Error(`Submission is from form "${submission.form_name}"`);
   const { data } = submission;
-  const name = String(data["name"] ?? "")
-    .trim()
-    .slice(0, 60);
+  const name = String(data["name"] ?? "").trim();
   const turma = String(data["turma"] ?? "").trim();
-  if (!name) throw new Error("Submission has no name");
-  if (!/^\d{4}$/.test(turma)) throw new Error(`Invalid turma "${turma}"`);
+  const invalid = invalidFields(
+    { name, turma },
+    new Date(submission.created_at),
+  );
+  if (invalid.length > 0)
+    throw new Error(`Invalid ${invalid.join(" and ")}: "${name}", "${turma}"`);
   const requested = {
     x: Number(data["x"]),
     y: Number(data["y"]),
@@ -139,7 +140,7 @@ export async function approve(
     .png()
     .toBuffer({ resolveWithObject: true });
 
-  const { rect, moved } = placeApproved(requested, info, await approvedRects());
+  const { rect, moved } = placeApproved(requested, info, await readApproved());
 
   await mkdir(IMAGE_DIR, { recursive: true });
   await mkdir(CONTENT_DIR, { recursive: true });

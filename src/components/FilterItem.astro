@@ -1,0 +1,17 @@
+---
+/** One item of a CategoryFilter list. It doesn't box its content, so the card stays a direct grid cell. */
+interface Props {
+  category: string;
+  open?: boolean;
+}
+const { category, open = false } = Astro.props;
+---
+
+<div
+  class="contents"
+  data-filter-item
+  data-category={category}
+  data-open={String(open)}
+>
+  <slot />
+</div>

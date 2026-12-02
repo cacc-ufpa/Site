@@ -1,0 +1,30 @@
+---
+import PageHead from "@/components/PageHead.astro";
+import { ContributionEditor } from "@/components/mural/ContributionEditor";
+import Base from "@/layouts/Base.astro";
+import {
+  HONEYPOT_FIELD,
+  MURAL_FIELDS,
+  MURAL_FORM,
+} from "@/lib/mural-submission";
+---
+
+<Base title="Deixar minha marca — CACC" noindex>
+  <PageHead title="Deixar minha marca" />
+  <section class="mx-auto max-w-7xl px-4 py-(--section-y) md:px-8">
+    <ContributionEditor client:load />
+  </section>
+  {/* Never shown or submitted: Netlify Forms registers the form, and the fields it accepts, from this static HTML at
+      deploy time. The island posts its own FormData (src/lib/mural-submission.ts). */}
+  <form
+    name={MURAL_FORM}
+    data-netlify="true"
+    netlify-honeypot={HONEYPOT_FIELD}
+    hidden
+  >
+    <input name={HONEYPOT_FIELD} />
+    {MURAL_FIELDS.map((field) => (
+      <input name={field} type={field === "image" ? "file" : "text"} />
+    ))}
+  </form>
+</Base>

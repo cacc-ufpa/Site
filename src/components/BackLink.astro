@@ -1,0 +1,15 @@
+---
+import { ArrowLeft } from "lucide-react";
+import { NAV_LINK_CLASS } from "@/components/styles";
+
+interface Props {
+  href: string;
+  label: string;
+}
+const { href, label } = Astro.props;
+---
+
+<a href={href} class={NAV_LINK_CLASS}>
+  <ArrowLeft aria-hidden="true" className="size-4" />
+  {label}
+</a>

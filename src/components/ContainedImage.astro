@@ -1,0 +1,27 @@
+---
+import { cn } from "@/lib/utils";
+
+/** Shows the whole image (no cropping) and fills the leftover space with a blurred copy of it. */
+interface Props {
+  src: string;
+  alt: string;
+  class?: string;
+}
+const { src, alt, class: className } = Astro.props;
+---
+
+<div class={cn("relative overflow-hidden", className)}>
+  <img
+    src={src}
+    alt=""
+    aria-hidden="true"
+    class="absolute inset-0 h-full w-full scale-110 object-cover opacity-20 blur-xl"
+    loading="lazy"
+  />
+  <img
+    src={src}
+    alt={alt}
+    class="absolute inset-0 h-full w-full object-contain"
+    loading="lazy"
+  />
+</div>

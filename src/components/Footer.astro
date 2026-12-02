@@ -1,0 +1,39 @@
+---
+import { site } from "@/lib/collections";
+
+const { gestao_periodo } = await site();
+---
+
+<footer class="relative isolate overflow-hidden border-t border-divider bg-ink text-paper">
+  {/* Game of Life (src/scripts/life-background.ts), faint behind the footer content. */}
+  <canvas
+    aria-hidden="true"
+    class="life-background pointer-events-none absolute inset-0 -z-10 size-full"
+  ></canvas>
+  <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-6 px-4 py-8 md:px-8">
+    <p class="display shrink-0 text-display-lg text-paper">CACC</p>
+    <div>
+      <p class="max-w-sm text-sm text-paper/70">
+        Portal do Centro Acadêmico de Ciência da Computação. Feito pela
+        comunidade, para a comunidade.
+      </p>
+      <p class="mt-2 text-xs text-paper/50">
+        Gestão Linus Torvalds {gestao_periodo}
+      </p>
+    </div>
+    <a
+      href="https://ufpa.br"
+      target="_blank"
+      rel="noreferrer"
+      class="ml-auto shrink-0"
+    >
+      <img
+        src="/images/ufpa/brasao-ufpa-descritivo-branco.png"
+        alt="Universidade Federal do Pará"
+        width="621"
+        height="330"
+        class="h-24 w-auto"
+      />
+    </a>
+  </div>
+</footer>
