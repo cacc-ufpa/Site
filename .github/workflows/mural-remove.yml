@@ -1,7 +1,7 @@
 name: Remover contribuição do mural
 
-# Run from the Actions tab to take an approved contribution off the board (an author's request, or something that
-# slipped past moderation). Like approval, only people with write access to the repository can run it.
+# Execute pela aba Actions para tirar uma contribuição aprovada do quadro (pedido do autor, ou algo que passou pela
+# moderação). Como na aprovação, só quem tem acesso de escrita ao repositório consegue executá-lo.
 on:
   workflow_dispatch:
     inputs:
@@ -12,7 +12,7 @@ on:
 permissions:
   contents: write
 
-# Shared with approval: both commit to content/mural, so one would reject the other's push.
+# Compartilhado com a aprovação: as duas commitam em content/mural, então uma rejeitaria o push da outra.
 concurrency:
   group: mural
   cancel-in-progress: false
@@ -30,7 +30,7 @@ jobs:
       - id: remove
         run: node scripts/mural-remove.ts "$CONTRIBUTION"
         env:
-          # Passed through env, never interpolated into the script, so the input can't inject shell commands.
+          # Passado pelo env, nunca interpolado no script, para que a entrada não consiga injetar comandos no shell.
           CONTRIBUTION: ${{ inputs.contribution }}
       - run: npm test
       - name: Commit
@@ -40,11 +40,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add content/mural public/images/mural
-          git commit -m "chore(mural): remove contribution $SLUG"
+          git commit -m "chore(mural): remove a contribuição $SLUG"
           git push
-      # After the push, so a failure here never leaves the contribution on the site. The submission still holds the
-      # image, name and entry year, which an LGPD request also covers.
-      - name: Delete the Netlify submission
+      # Depois do push, para que uma falha aqui nunca deixe a contribuição no site. O envio ainda guarda a imagem, o nome e
+      # o ano de ingresso, que um pedido pela LGPD também abrange.
+      - name: Apagar o envio no Netlify
         env:
           SUBMISSION: ${{ steps.remove.outputs.submission }}
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}

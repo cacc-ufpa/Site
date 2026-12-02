@@ -1,10 +1,10 @@
 name: Rebuild diário
 
-# Pages are static, but upcoming events and open opportunities depend on today's date in Belém. Rebuilding every day
-# at midnight there moves them along without a commit (see docs/ARCHITECTURE.md).
+# As páginas são estáticas, mas os próximos eventos e as oportunidades abertas dependem da data de hoje em Belém.
+# Recompilar todo dia à meia-noite de lá os atualiza sem commit (veja docs/ARCHITECTURE.md).
 on:
   schedule:
-    # 03:00 UTC is midnight in Belém (UTC−3, no daylight saving time).
+    # 03:00 UTC é meia-noite em Belém (UTC−3, sem horário de verão).
     - cron: "0 3 * * *"
   workflow_dispatch:
 
@@ -14,7 +14,7 @@ jobs:
   rebuild:
     runs-on: ubuntu-latest
     steps:
-      - name: Trigger the Netlify build hook
+      - name: Acionar o build hook do Netlify
         env:
           NETLIFY_BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
         run: curl -fsS -X POST -d '{}' "$NETLIFY_BUILD_HOOK"

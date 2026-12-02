@@ -17,6 +17,6 @@ jobs:
       - run: npm run format:check
       - run: npm run typecheck
       - run: npm run lint
-      # Includes the check that mural contributions fit the board without overlapping.
+      # Inclui a verificação de que as contribuições do mural cabem no quadro sem se sobrepor.
       - run: npm test
       - run: npm run build
