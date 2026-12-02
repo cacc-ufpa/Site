@@ -24,10 +24,12 @@ export async function remove(reference: string): Promise<Removal> {
     matchesContribution(reference, c),
   );
   if (matches.length === 0)
-    throw new Error(`No approved contribution matches "${reference}"`);
+    throw new Error(
+      `Nenhuma contribuição aprovada corresponde a "${reference}"`,
+    );
   if (matches.length > 1)
     throw new Error(
-      `"${reference}" matches ${matches.length} contributions (${matches.map((c) => c.slug).join(", ")}); use the slug`,
+      `"${reference}" corresponde a ${matches.length} contribuições (${matches.map((c) => c.slug).join(", ")}); use o slug`,
     );
   const [{ slug, submission }] = matches as [(typeof matches)[number]];
   await rm(contentPath(slug));
@@ -39,7 +41,7 @@ async function main() {
   const reference = process.argv[2]?.trim();
   if (!reference)
     throw new Error(
-      "Usage: node scripts/mural-remove.ts <code-slug-or-submission-id>",
+      "Uso: node scripts/mural-remove.ts <código-slug-ou-id-do-envio>",
     );
   const { slug, submission } = await remove(reference);
   await report(`Removida: ${slug}.`, { slug, submission });

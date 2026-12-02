@@ -51,7 +51,7 @@ async function readPixels(file: File): Promise<Pixels> {
   canvas.width = width;
   canvas.height = height;
   const context = canvas.getContext("2d");
-  if (!context) throw new Error("Canvas 2D unavailable");
+  if (!context) throw new Error("Canvas 2D indisponível");
   context.drawImage(bitmap, 0, 0, width, height);
   bitmap.close();
   return {

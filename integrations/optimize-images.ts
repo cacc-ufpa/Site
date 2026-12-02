@@ -61,7 +61,7 @@ export function optimizeImages(dir = "images"): AstroIntegration {
         }
         if (before > 0) {
           const mb = (bytes: number) => (bytes / 1024 / 1024).toFixed(1);
-          logger.info(`Images in /${dir}: ${mb(before)} MB → ${mb(after)} MB`);
+          logger.info(`Imagens em /${dir}: ${mb(before)} MB → ${mb(after)} MB`);
         }
       },
     },

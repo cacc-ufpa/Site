@@ -73,7 +73,7 @@ export type ProdutoItem = Awaited<ReturnType<typeof produtos>>[number];
 /** Os arquivos únicos de configuração (`content/gestao/integrantes.md`, `content/site.md`). */
 async function single<C extends "gestao" | "site">(collection: C) {
   const [entry] = await getCollection(collection);
-  if (!entry) throw new Error(`content: missing the ${collection} file`);
+  if (!entry) throw new Error(`content: falta o arquivo de ${collection}`);
   return entry.data as CollectionEntry<C>["data"];
 }
 export const gestao = () => single("gestao");

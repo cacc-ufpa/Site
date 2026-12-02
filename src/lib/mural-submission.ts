@@ -123,6 +123,6 @@ export async function submitContribution({
   // O Netlify Forms aceita o post em qualquer caminho estático; a página que contém o formulário é o caminho natural.
   const response = await fetch("/mural/enviar", { method: "POST", body });
   if (!response.ok)
-    throw new Error(`Netlify Forms answered ${response.status}`);
+    throw new Error(`O Netlify Forms respondeu ${response.status}`);
   return "sent";
 }
