@@ -11,7 +11,7 @@ interface Props {
 const { title } = Astro.props;
 ---
 
-<section class="bg-ink text-paper">
+<section>
   <div class="mx-auto max-w-7xl px-4 pt-12 md:px-8 md:pt-20">
     <TitleBar as="h1" title={title}>
       {Astro.slots.has("action") && <slot name="action" slot="action" />}

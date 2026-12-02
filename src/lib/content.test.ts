@@ -4,6 +4,7 @@ import {
   dataPtBr,
   eventSummary,
   eventoPassado,
+  inlineSegments,
   oportunidadeAberta,
   produtoAVenda,
   statusOportunidade,
@@ -125,5 +126,33 @@ describe("eventSummary", () => {
         "## Título\n\n![capa](/a.png)\n\nUma **oficina** com [link](https://x.y).\n\nOutro.",
       ),
     ).toBe("Uma oficina com link.");
+  });
+});
+
+describe("inlineSegments", () => {
+  const plain = (text: string) => ({ text, bold: false, italic: false });
+
+  it("separa os trechos em negrito e em itálico do resto do texto", () => {
+    expect(inlineSegments("estuda **cibersegurança** e _redes_.")).toEqual([
+      plain("estuda "),
+      { text: "cibersegurança", bold: true, italic: false },
+      plain(" e "),
+      { text: "redes", bold: false, italic: true },
+      plain("."),
+    ]);
+  });
+
+  it("aceita itálico dentro do negrito", () => {
+    expect(inlineSegments("**_Particle Swarm Optimization_ (PSO)**")).toEqual([
+      { text: "Particle Swarm Optimization", bold: true, italic: true },
+      { text: " (PSO)", bold: true, italic: false },
+    ]);
+  });
+
+  it("mantém marcadores sem par e sublinhados dentro de palavras como foram digitados", () => {
+    expect(inlineSegments("2 ** 3")).toEqual([plain("2 ** 3")]);
+    expect(inlineSegments("snake_case_name")).toEqual([
+      plain("snake_case_name"),
+    ]);
   });
 });

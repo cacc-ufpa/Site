@@ -7,6 +7,7 @@ export const NAV = [
   { href: "/vida-academica", label: "Vida Acadêmica" },
   { href: "/gestao", label: "Gestão" },
   { href: "/lojinha", label: "Lojinha" },
+  { href: "/contribuidores", label: "Contribuidores" },
 ] as const;
 
 /**

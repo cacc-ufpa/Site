@@ -30,6 +30,7 @@ Este manual documenta o **comportamento implementado no código**: os campos ace
 | **Início** `/`                       | `avisos`, `noticias`, `eventos`, `oportunidades`, `projetos`, `manuais`, `acervo` e `mural` | O hero fica em `src/pages/index.astro`; os dados variáveis vêm das coleções. As contribuições do mural não são editadas à mão: veja `docs/MURAL.md`. |
 | **Eventos** `/eventos`               | `content/eventos/*.md`                                                                      | Separação entre próximos e passados. Cartões abrem `url` externa; não há página interna.                                                             |
 | **Gestão** `/gestao`                 | `content/gestao/integrantes.md`                                                             | Um arquivo de configuração.                                                                                                                          |
+| **Contribuidores** `/contribuidores` | `content/contribuidores/*.md`                                                               | Última aba do menu; o "Feito pela comunidade" do rodapé também leva a ela.                                                                           |
 | **Projetos** `/projetos`             | `content/projetos/*.md`                                                                     | Projeto do mês e lista. Cartões abrem `url` externa; não há página interna.                                                                          |
 | **Lojinha** `/lojinha`               | `content/lojinha/*.md` + `content/site.md`                                                  | Catálogo com modal e pedidos por WhatsApp.                                                                                                           |
 | **Vida Acadêmica** `/vida-academica` | `content/manuais/*.md`, `content/acervo/*.md`                                               | Seções Manuais e Acervo, nesta ordem.                                                                                                                |
@@ -78,7 +79,18 @@ Modelo: `content/projetos/modelo.md.example`.
 - O componente lê **o primeiro arquivo** encontrado no diretório `gestao/`; por segurança, **edite o arquivo `integrantes.md` existente e não crie outro `.md` nesta pasta**.
 - O texto Markdown após o frontmatter não é usado nesse módulo.
 
-## 6. Lojinha — `content/lojinha/`
+## 6. Contribuidores — `content/contribuidores/`
+
+Modelo: `content/contribuidores/modelo.md.example`. Um arquivo por pessoa que contribuiu com o site (não confundir com as contribuições do mural, que são desenhos no quadro).
+
+- `name`: nome exibido; `bio`: descrição curta, opcional; `photo`: foto (caminho em `public/` ou URL, como `https://github.com/usuario.png`); vazio usa a arte padrão.
+- `work`: as principais contribuições, em texto corrido.
+- Em `bio` e `work`, um trecho entre `**` aparece em negrito (`**cibersegurança**`) e um entre `_`, em itálico (`_Particle Swarm Optimization_`); os dois podem se combinar (`**_Evolutionary Algorithms_ (EA)**`). Nenhuma outra marcação de Markdown é interpretada.
+- `links`: lista de endereços (`https://...` ou `mailto:`), sem rótulo. Cada um vira um ícone clicável escolhido pelo domínio: GitHub, Codeberg, LinkedIn, Instagram, YouTube e e-mail têm ícone próprio; qualquer outro endereço aparece como site pessoal.
+- `highlight: true` marca um contribuidor principal: o card vai para o topo, em largura total e com o visual do projeto do mês. Os demais aparecem em duas colunas, com a foto à esquerda. Cada grupo é ordenado pelo nome.
+- O corpo Markdown não é exibido.
+
+## 7. Lojinha — `content/lojinha/`
 
 Modelo: `content/lojinha/modelo.md.example`.
 
@@ -90,7 +102,7 @@ Modelo: `content/lojinha/modelo.md.example`.
 - `whatsapp`: número específico do produto; quando vazio, é usado o `whatsapp` de `content/site.md`.
 - O corpo Markdown é exibido na janela de detalhes. O botão **Pedir no WhatsApp** abre uma conversa; não há checkout.
 
-## 7. Manuais — `content/manuais/`
+## 8. Manuais — `content/manuais/`
 
 Modelo: `content/manuais/modelo.md.example`.
 
@@ -108,7 +120,7 @@ Modelo: `content/manuais/modelo.md.example`.
 - O corpo do Markdown é convertido em HTML na compilação. Quando houver **mais de dois títulos `##`** (três ou mais), o site mostra um **sumário lateral no desktop e expansível no celular**.
 - Todos os manuais aparecem na seção **Manuais** de `/vida-academica`; cada um abre sua página em `/manuais/:slug`. Não há página que liste só os manuais.
 
-## 8. Acervo — `content/acervo/`
+## 9. Acervo — `content/acervo/`
 
 Modelo: `content/acervo/modelo.md.example`.
 
@@ -126,7 +138,7 @@ Modelo: `content/acervo/modelo.md.example`.
 - Os cards são links para `url`. O corpo Markdown **não é utilizado**, portanto descreva brevemente em `description`.
 - Sem imagem, o cartão mostra só o tipo, o título e a descrição.
 
-## 9. Avisos — `content/avisos/`
+## 10. Avisos — `content/avisos/`
 
 Modelo: `content/avisos/modelo.md.example`.
 
@@ -135,7 +147,7 @@ Modelo: `content/avisos/modelo.md.example`.
 - O conteúdo Markdown é a mensagem da faixa. O site seleciona **o primeiro aviso depois de ordenar por data decrescente**; não há expiração automática.
 - Para um aviso que deixou de ser relevante, remova/arquive o `.md` ou publique outro mais recente. Para uma matéria longa, use `noticias/`.
 
-## 10. Notícias — `content/noticias/`
+## 11. Notícias — `content/noticias/`
 
 Modelo: `content/noticias/modelo.md.example`.
 
@@ -145,7 +157,7 @@ Modelo: `content/noticias/modelo.md.example`.
 - Até três notícias mais recentes aparecem na home (imagem é opcional); as demais em `/noticias`.
 - `source_url` é aceito somente quando começa com `http://` ou `https://`.
 
-## 11. Oportunidades — `content/oportunidades/`
+## 12. Oportunidades — `content/oportunidades/`
 
 Modelo: `content/oportunidades/modelo.md.example`.
 
@@ -160,7 +172,7 @@ Modelo: `content/oportunidades/modelo.md.example`.
 - Confirme sempre o edital original.
 - A data atual usada pelo cálculo de prazo é da zona `America/Belem`; edite a fonte se a vaga for de outro fuso e o prazo encerrar por horário.
 
-## 12. Configuração geral — `content/site.md`
+## 13. Configuração geral — `content/site.md`
 
 Um arquivo único: **modifique o existente**, não crie outro.
 
@@ -169,7 +181,7 @@ Um arquivo único: **modifique o existente**, não crie outro.
 - `gestao_periodo`: período da gestão exibido no rodapé (ex.: `"2026 — 2027"`).
 - A home (hero e composição gráfica) é controlada em `src/pages/index.astro`. **Não existe um Markdown genérico que altera o layout da página inicial**.
 
-## 13. Regras de Markdown e design
+## 14. Regras de Markdown e design
 
 ```md
 ## Seção que aparece no sumário
@@ -188,7 +200,7 @@ Para blocos de código, use três crases e o nome da linguagem (por exemplo `ts`
 
 **Cuidado com segurança:** o site injeta o HTML gerado de Markdown em algumas páginas. Não aceite HTML arbitrário de pessoas não confiáveis; revise PRs e links, sobretudo imagens e URLs externas.
 
-## 14. Checklist antes do commit
+## 15. Checklist antes do commit
 
 - [ ] Usei um arquivo com nome simples (`meu-titulo.md`) na pasta correta.
 - [ ] Copiei o modelo e substituí TODOS os textos fictícios, fontes e caminhos.
@@ -202,7 +214,7 @@ Para blocos de código, use três crases e o nome da linguagem (por exemplo `ts`
 - [ ] Rodei `npm run format` e `npm run build` e testei mobile e desktop.
 - [ ] `git diff --check` passou e nenhum conteúdo anterior foi removido sem intenção.
 
-## 15. Onde mudar a interface, se necessário
+## 16. Onde mudar a interface, se necessário
 
 | Objetivo                                                      | Código principal                                                                       |
 | ------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
@@ -224,4 +236,5 @@ Não edite código apenas para publicar conteúdo regular: os templates Markdown
 - **Só `draft: true` esconde um item**, sem um `published: false` paralelo: dois campos para o mesmo conceito deixavam combinações ambíguas (`published: true` com `draft: true`).
 - **`gestao/integrantes.md` e `site.md` não têm modelo.** São arquivos únicos: o arquivo existente já mostra cada campo, e um modelo ao lado só criava uma segunda cópia para manter.
 - **Eventos, projetos e oportunidades levam a sites externos.** As informações completas já vivem na página do organizador (inscrição, repositório, edital); duplicá-las aqui exigia manter dois textos em sincronia. Por isso essas coleções não têm página interna e usam um único campo `url`, o mesmo do Acervo. Sem `url`, o cartão continua exibindo as informações, mas não é clicável. Os endereços das antigas páginas internas redirecionam para a listagem da coleção.
+- **Os links dos contribuidores são só endereços, e o ícone vem do domínio.** Quem edita cola o link do perfil sem escolher ícone nem rótulo; o nome da rede vira o rótulo acessível. Na Gestão os links continuam com `label`, porque lá aparecem como texto.
 - **Manuais e Acervo são seções de Vida Acadêmica, não páginas próprias**, para que o conteúdo acadêmico fique reunido em uma só página; só cada manual mantém sua página de leitura. `/manuais` e `/acervo` redirecionam para `/vida-academica`.
