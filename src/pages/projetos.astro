@@ -4,6 +4,7 @@ import PageHead from "@/components/PageHead.astro";
 import FeaturedProjectCard from "@/components/cards/FeaturedProjectCard.astro";
 import ProjectCard from "@/components/cards/ProjectCard.astro";
 import { buttonVariants } from "@/components/ui/button-variants";
+import { cn } from "@/lib/utils";
 import Base from "@/layouts/Base.astro";
 import { projetos, site } from "@/lib/collections";
 
@@ -27,7 +28,11 @@ const outros = todos.filter((p) => p !== doMes);
         href={vote_url}
         target="_blank"
         rel="noreferrer"
-        class={buttonVariants({ variant: "outline", size: "cta" })}
+        class={cn(
+          buttonVariants({ variant: "outline", size: "cta" }),
+          // Na altura do título: com 44px, ele ficava mais alto que o título no celular.
+          "h-9 px-4",
+        )}
         slot="action"
       >
         Votar no próximo <ArrowUpRight />
