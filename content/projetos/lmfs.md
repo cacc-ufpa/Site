@@ -1,7 +1,7 @@
 ---
 title: "Language Model From Scratch"
 author: "Kohei Seko"
-description: "Modelo de Linguagem Causal baseado na arquitetura Transformer Decoder-only, desenvolvido e treinado do zero usando apenas dados em português"
+description: "Modelo de Linguagem Causal baseado na arquitetura Transformer Decoder-only, desenvolvido e treinado do zero usando apenas dados em português."
 image: "/images/projetos/kohei.png"
 url: "https://github.com/koheiseko/language-model-from-scratch"
 featured: true

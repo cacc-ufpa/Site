@@ -20,6 +20,8 @@ interface Props {
   label: string;
   icon?: LucideIcon;
   date?: string;
+  dateIcon?: LucideIcon;
+  /** Só para leitores de tela: na tela, o `dateIcon` já diz o que a data é. */
   dateLabel?: string;
   highlight?: keyof typeof STYLES;
 }
@@ -27,6 +29,7 @@ const {
   label,
   icon: Icon = Tag,
   date,
+  dateIcon: DateIcon = CalendarDays,
   dateLabel,
   highlight = "none",
 } = Astro.props;
@@ -53,8 +56,8 @@ const {
       datetime={date}
       class="inline-flex shrink-0 items-center gap-1.5 tabular-nums"
     >
-      <CalendarDays aria-hidden="true" className="size-[1.15em] shrink-0" />
-      {dateLabel && `${dateLabel} `}
+      <DateIcon aria-hidden="true" className="size-[1.15em] shrink-0" />
+      {dateLabel && <span class="sr-only">{dateLabel}</span>}
       {dataPtBr(date)}
     </time>
   )}

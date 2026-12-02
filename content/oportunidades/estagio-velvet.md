@@ -1,6 +1,6 @@
 ---
 title: "Vaga de estágio: Velvet"
-description: "Estágio em desenvolvimento"
+description: "Estágio em desenvolvimento."
 category: "Estágio"
 organization: "Instituição responsável"
 date: ""

@@ -3,7 +3,10 @@ import { ArrowUpRight } from "lucide-react";
 import TitleBar from "@/components/TitleBar.astro";
 import { NAV_LINK_CLASS } from "@/components/styles";
 
-/** Título de seção com um link "Ver mais" para a sua página, ou um slot `action` no lugar. */
+/**
+ * Título de seção com um link "Ver mais" para a sua página, ou um slot `action` no lugar. O slot padrão fica ao lado do
+ * título também no celular, para um botão curto que cabe ali.
+ */
 interface Props {
   title: string;
   href?: string;
@@ -14,6 +17,7 @@ const { title, href } = Astro.props;
 <TitleBar as="h2" title={title} class="reveal mb-(--section-y)">
   {/* Expressões separadas: o Astro manda uma expressão inteira para o slot nomeado quando um dos ramos tem `slot`. */}
   {Astro.slots.has("action") && <slot name="action" slot="action" />}
+  <slot />
   {!Astro.slots.has("action") && href && (
     <a href={href} class:list={[NAV_LINK_CLASS, "shrink-0"]}>
       Ver mais<span class="sr-only">: {title}</span>

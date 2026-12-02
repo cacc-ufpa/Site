@@ -527,7 +527,7 @@
  * para esconder células pulando de um lado para o outro.
  */
 .life-background {
-  opacity: 0.22;
+  opacity: 0.06;
   mask-image: linear-gradient(transparent, black 20%, black 80%, transparent);
 }
 /* As duas camadas de bits do hero se apagam sob o cabeçalho para que os links da navegação continuem legíveis. */

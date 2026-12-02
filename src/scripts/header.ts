@@ -1,4 +1,4 @@
-import { isNavActive } from "@/lib/nav";
+import { isCurrentPage, isNavActive } from "@/lib/nav";
 
 /**
  * Posição de rolagem a partir da qual a barra pode deslizar para fora: abaixo do hero da página (marcado com
@@ -13,7 +13,7 @@ function hideBarAfter(): number {
 
 /**
  * O cabeçalho do site (Header.astro) flutua quando a página rola, desliza para fora ao rolar para baixo depois do hero
- * e abre o menu mobile.
+ * e abre o menu mobile. O link da página aberta não faz nada: navegar para ela de novo repetiria as transições.
  */
 export function initHeader(): () => void {
   const header = document.querySelector<HTMLElement>(".site-header");
@@ -47,13 +47,34 @@ export function initHeader(): () => void {
     open = !open;
     render();
   };
+  const onLinkClick = (event: MouseEvent) => {
+    const link = (event.target as Element).closest("a");
+    const plainClick =
+      event.button === 0 &&
+      !event.metaKey &&
+      !event.ctrlKey &&
+      !event.shiftKey &&
+      !event.altKey;
+    if (
+      !link ||
+      !plainClick ||
+      !isCurrentPage(link.getAttribute("href") ?? "", location.pathname)
+    )
+      return;
+    // O ClientRouter ignora cliques já cancelados.
+    event.preventDefault();
+    open = false;
+    render();
+  };
 
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
   toggle.addEventListener("click", onToggle);
+  header.addEventListener("click", onLinkClick);
   return () => {
     window.removeEventListener("scroll", onScroll);
     toggle.removeEventListener("click", onToggle);
+    header.removeEventListener("click", onLinkClick);
   };
 }
 
