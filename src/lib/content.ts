@@ -76,3 +76,32 @@ export function eventSummary(body: string): string {
     .replace(/\s+/g, " ")
     .trim();
 }
+
+export interface InlineSegment {
+  text: string;
+  bold: boolean;
+  italic: boolean;
+}
+
+/** Os trechos entre `marker` são os de índice ímpar depois do split; um marcador sem par fica como foi digitado. */
+const splitMarked = (text: string, marker: RegExp) =>
+  text.split(marker).map((part, i) => ({ part, marked: i % 2 === 1 }));
+
+/**
+ * Divide um texto do frontmatter em trechos com `**negrito**` e `_itálico_`, que podem se aninhar
+ * (`**_Particle Swarm Optimization_ (PSO)**`). Devolver trechos, em vez de HTML, deixa o Astro escapar o texto: o
+ * frontmatter nunca vira marcação.
+ */
+export function inlineSegments(text: string): InlineSegment[] {
+  return splitMarked(text, /\*\*(.+?)\*\*/)
+    .flatMap(({ part, marked: bold }) =>
+      splitMarked(part, /(?<![\p{L}\p{N}])_(.+?)_(?![\p{L}\p{N}])/u).map(
+        ({ part: segment, marked: italic }) => ({
+          text: segment,
+          bold,
+          italic,
+        }),
+      ),
+    )
+    .filter((segment) => segment.text);
+}

@@ -1,0 +1,13 @@
+---
+name: "NOME DO CONTRIBUIDOR — SUBSTITUIR"
+bio: "Uma ou duas frases sobre a pessoa, com **negrito** e _itálico_ onde quiser." # Vazio esconde o texto.
+photo: "" # Ex.: /images/contribuidores/nome.jpg ou https://github.com/usuario.png; vazio usa a arte padrão.
+highlight: false # true coloca a pessoa entre os contribuidores principais, com o card em destaque no topo.
+work: "O que a pessoa fez no site, em um texto corrido." # Principais contribuições; vazio esconde o trecho.
+links: # Só os endereços: o ícone vem do domínio (GitHub, Codeberg, LinkedIn, Instagram, YouTube, e-mail; qualquer outro vira site pessoal).
+  - "https://github.com/usuario"
+  - "https://www.linkedin.com/in/usuario"
+  - "mailto:usuario@exemplo.com"
+---
+
+> MODELO: publique apenas com a autorização da pessoa. O corpo deste arquivo não é exibido.

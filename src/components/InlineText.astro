@@ -1,0 +1,13 @@
+---
+import { inlineSegments } from "@/lib/content";
+
+/** Texto do frontmatter com `**negrito**` e `_itálico_` (veja `inlineSegments`). */
+interface Props {
+  text: string;
+}
+---
+
+{inlineSegments(Astro.props.text).map(({ text, bold, italic }) => {
+  const content = italic ? <em>{text}</em> : text;
+  return bold ? <strong class="font-semibold">{content}</strong> : content;
+})}

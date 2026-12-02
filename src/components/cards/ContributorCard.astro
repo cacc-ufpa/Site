@@ -1,0 +1,68 @@
+---
+import { Star } from "lucide-react";
+import CardMeta from "@/components/CardMeta.astro";
+import ContactLinks from "@/components/ContactLinks.astro";
+import Cover from "@/components/Cover.astro";
+import DecodeText from "@/components/DecodeText.astro";
+import InlineText from "@/components/InlineText.astro";
+import type { ContribuidorItem } from "@/lib/collections";
+
+/**
+ * Foto à esquerda, preenchendo a coluna inteira, e o resto à direita, como o card da gestão deitado. Os
+ * contribuidores principais (`highlight`) ganham o visual do projeto do mês: card tingido com a cor de destaque, foto
+ * maior e nome em fonte de display.
+ */
+interface Props {
+  contributor: ContribuidorItem;
+}
+const { name, bio, photo, work, links, highlight } = Astro.props.contributor;
+---
+
+<article
+  class:list={[
+    "reveal card-spotlight grid min-w-0 overflow-hidden",
+    highlight
+      ? "card-featured grid-cols-[7rem_1fr] sm:grid-cols-[16rem_1fr]"
+      : "card-surface grid-cols-[7rem_1fr] sm:grid-cols-[10rem_1fr]",
+  ]}
+>
+  <div
+    class:list={[
+      "relative min-h-28",
+      highlight ? "sm:min-h-64" : "sm:min-h-40",
+    ]}
+  >
+    {/* A altura mínima igual à largura da coluna deixa a foto quadrada; com um texto mais alto, ela cresce junto e é
+      recortada. */}
+    <Cover src={photo} alt={name} class="absolute inset-0 size-full" />
+  </div>
+  <div class:list={["flex min-w-0 flex-col p-4 sm:p-5", highlight && "md:p-8"]}>
+    {highlight && <CardMeta label="Destaque" icon={Star} highlight="always" />}
+    <h2
+      class:list={[
+        "break-words",
+        highlight
+          ? "display mt-3 text-display-md"
+          : "text-xl leading-tight font-bold",
+      ]}
+    >
+      <DecodeText text={name} />
+    </h2>
+    {bio && (
+      <p class:list={["mt-2 text-sm text-paper/70", highlight && "max-w-xl"]}>
+        <InlineText text={bio} />
+      </p>
+    )}
+    {work && (
+      <div class="mt-4">
+        <h3 class="text-xs text-muted uppercase">Principais contribuições</h3>
+        <p
+          class:list={["mt-1.5 text-sm text-paper/70", highlight && "max-w-xl"]}
+        >
+          <InlineText text={work} />
+        </p>
+      </div>
+    )}
+    <ContactLinks urls={links} class="mt-auto pt-3" />
+  </div>
+</article>

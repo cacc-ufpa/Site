@@ -3,6 +3,7 @@ import { glob } from "astro/loaders";
 import {
   avisoSchema,
   contribuicaoSchema,
+  contribuidorSchema,
   eventoSchema,
   gestaoSchema,
   manualSchema,
@@ -50,6 +51,10 @@ export const collections = {
   gestao: defineCollection({
     loader: markdown("gestao"),
     schema: gestaoSchema,
+  }),
+  contribuidores: defineCollection({
+    loader: markdown("contribuidores"),
+    schema: contribuidorSchema,
   }),
   site: defineCollection({
     loader: markdown("", "site.md"),
