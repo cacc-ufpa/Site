@@ -6,7 +6,7 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-accent text-ink shadow hover:bg-accent/90",
+        default: "bg-accent text-ink shadow hover:bg-accent-hover",
         outline:
           "border border-paper/30 bg-ink shadow-sm hover:bg-muted hover:text-ink",
         secondary: "bg-deep text-paper shadow-sm hover:bg-deep/80",
@@ -14,7 +14,7 @@ export const buttonVariants = cva(
       size: {
         default: "h-9 px-4 py-2",
         icon: "h-9 w-9",
-        cta: "h-11 px-5 text-xs font-bold uppercase shadow-none transition-[color,background-color,border-color,translate,box-shadow] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_var(--color-paper)] hover:[&_svg]:animate-arrow-through",
+        cta: "h-11 px-5 text-xs font-bold uppercase shadow-none",
       },
     },
     compoundVariants: [
@@ -22,7 +22,7 @@ export const buttonVariants = cva(
         variant: "outline",
         size: "cta",
         class:
-          "border-paper/60 bg-transparent font-normal hover:border-paper hover:bg-paper hover:text-ink hover:shadow-[4px_4px_0_var(--color-accent)]",
+          "border-paper/60 bg-transparent font-normal hover:border-paper hover:bg-paper hover:text-ink",
       },
     ],
     defaultVariants: {
