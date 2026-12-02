@@ -87,7 +87,7 @@ Modelo: `content/contribuidores/modelo.md.example`. Um arquivo por pessoa que co
 - `work`: as principais contribuições, em texto corrido.
 - Em `bio` e `work`, um trecho entre `**` aparece em negrito (`**cibersegurança**`) e um entre `_`, em itálico (`_Particle Swarm Optimization_`); os dois podem se combinar (`**_Evolutionary Algorithms_ (EA)**`). Nenhuma outra marcação de Markdown é interpretada.
 - `links`: lista de endereços (`https://...` ou `mailto:`), sem rótulo. Cada um vira um ícone clicável escolhido pelo domínio: GitHub, Codeberg, LinkedIn, Instagram, YouTube e e-mail têm ícone próprio; qualquer outro endereço aparece como site pessoal.
-- `highlight: true` marca um contribuidor principal: o card vai para o topo, em largura total e com o visual do projeto do mês. Os demais aparecem em duas colunas, com a foto à esquerda. Cada grupo é ordenado pelo nome.
+- `highlight: true` marca um contribuidor principal: o card vai para o topo, em largura total e com o visual do projeto do mês. Os demais aparecem em duas colunas. Nos dois, a foto fica à esquerda, e no celular passa para cima do texto. Cada grupo é ordenado pelo nome.
 - O corpo Markdown não é exibido.
 
 ## 7. Lojinha — `content/lojinha/`

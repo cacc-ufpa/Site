@@ -8,8 +8,9 @@ import InlineText from "@/components/InlineText.astro";
 import type { ContribuidorItem } from "@/lib/collections";
 
 /**
- * Foto à esquerda, preenchendo a coluna inteira, e o resto à direita, como o card da gestão deitado. Os
- * contribuidores principais (`highlight`) ganham o visual do projeto do mês: card tingido com a cor de destaque, foto
+ * Foto à esquerda, preenchendo a coluna inteira, e o resto à direita, como o card da gestão deitado. No celular, a
+ * coluna da foto espremeria o texto, então o card fica em pé como o da gestão, com a foto em cima. Os contribuidores
+ * principais (`highlight`) ganham o visual do projeto do mês: card tingido com a cor de destaque, foto
  * maior e nome em fonte de display.
  */
 interface Props {
@@ -22,13 +23,13 @@ const { name, bio, photo, work, links, highlight } = Astro.props.contributor;
   class:list={[
     "reveal card-spotlight contributor-card grid min-w-0 overflow-hidden",
     highlight
-      ? "card-featured grid-cols-[7rem_1fr] sm:grid-cols-[16rem_1fr]"
-      : "grid-cols-[7rem_1fr] sm:grid-cols-[10rem_1fr]",
+      ? "card-featured sm:grid-cols-[16rem_1fr]"
+      : "sm:grid-cols-[10rem_1fr]",
   ]}
 >
   <div
     class:list={[
-      "relative min-h-28",
+      "relative h-[300px] sm:h-auto",
       highlight ? "sm:min-h-64" : "sm:min-h-40",
     ]}
   >
