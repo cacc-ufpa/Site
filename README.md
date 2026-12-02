@@ -25,8 +25,6 @@
   </p>
 </div>
 
----
-
 ## O que tem no site
 
 | Página                                                | O que mostra                                                                        |
