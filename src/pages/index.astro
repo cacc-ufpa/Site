@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import heroPhoto from "@/assets/hero-reitoria-ufpa.jpg";
 import DecodeText from "@/components/DecodeText.astro";
 import BinaryRainBackground from "@/components/BinaryRainBackground.astro";
@@ -16,6 +16,7 @@ import ProjectCard from "@/components/cards/ProjectCard.astro";
 import { materialIcon } from "@/components/material-icon";
 import { Mural } from "@/components/mural/Mural";
 import { buttonVariants } from "@/components/ui/button-variants";
+import { cn } from "@/lib/utils";
 import Base from "@/layouts/Base.astro";
 import {
   acervo,
@@ -251,7 +252,15 @@ const home = new URL("/", Astro.site).href;
     id="mural"
     class="mx-auto max-w-7xl scroll-mt-(--header-offset) px-4 py-(--section-y) md:px-8"
   >
-    <SectionHeader title="Mural" />
+    <SectionHeader title="Mural">
+      <a
+        href="/mural/enviar"
+        class={cn(buttonVariants({ size: "cta" }), "h-9 px-4")}
+        slot="action"
+      >
+        Deixar minha marca <ArrowRight />
+      </a>
+    </SectionHeader>
     {/* Só no cliente: uma contribuição a caminho de /mural/enviar vive na memória do navegador, então o servidor não
         consegue renderizá-la. */}
     <Mural client:only="react" contributions={mural}>

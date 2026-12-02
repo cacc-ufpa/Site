@@ -12,14 +12,12 @@ const { title, href } = Astro.props;
 ---
 
 <TitleBar as="h2" title={title} class="reveal mb-(--section-y)">
-  {Astro.slots.has("action") ? (
-    <slot name="action" />
-  ) : (
-    href && (
-      <a href={href} class:list={[NAV_LINK_CLASS, "shrink-0"]}>
-        Ver mais<span class="sr-only">: {title}</span>
-        <ArrowUpRight aria-hidden="true" className="size-4" />
-      </a>
-    )
+  {/* Expressões separadas: o Astro manda uma expressão inteira para o slot nomeado quando um dos ramos tem `slot`. */}
+  {Astro.slots.has("action") && <slot name="action" slot="action" />}
+  {!Astro.slots.has("action") && href && (
+    <a href={href} class:list={[NAV_LINK_CLASS, "shrink-0"]}>
+      Ver mais<span class="sr-only">: {title}</span>
+      <ArrowUpRight aria-hidden="true" className="size-4" />
+    </a>
   )}
 </TitleBar>
