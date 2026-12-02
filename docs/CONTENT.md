@@ -37,7 +37,7 @@ Este manual documenta o **comportamento implementado no código**: os campos ace
 | **Oportunidades** `/oportunidades`   | `content/oportunidades/*.md`                                                                | Categoria, situação e filtro de inscrições abertas. Cartões abrem `url` externa; não há página interna.                                              |
 | **Notícias** `/noticias` e detalhe   | `content/noticias/*.md`                                                                     | Categoria, data e as 3 mais recentes na home.                                                                                                        |
 | **Avisos** (faixa da home)           | `content/avisos/*.md`                                                                       | Somente o aviso mais recente aparece em destaque.                                                                                                    |
-| **Configuração do site**             | `content/site.md`                                                                           | Links globais e WhatsApp padrão.                                                                                                                     |
+| **Configuração do site**             | `content/site.md`                                                                           | WhatsApp padrão, votação do projeto do mês e período da gestão.                                                                                      |
 
 ## 3. Eventos — `content/eventos/`
 
@@ -73,7 +73,7 @@ Modelo: `content/projetos/modelo.md.example`.
 ## 5. Gestão — `content/gestao/integrantes.md`
 
 - `demo`: booleano, sinaliza dados de demonstração. Deixe `false` com informações reais revisadas.
-- `intro`: texto de apresentação; `photo`: imagem da gestão, se houver.
+- `intro`: texto de apresentação.
 - `members`: lista de integrantes, cada um com `name`, `role`, `bio`, `photo`, `highlight` (`true`/`false`) e `links` (`[{ label, url }]`).
 - O componente lê **o primeiro arquivo** encontrado no diretório `gestao/`; por segurança, **edite o arquivo `integrantes.md` existente e não crie outro `.md` nesta pasta**.
 - O texto Markdown após o frontmatter não é usado nesse módulo.
@@ -139,7 +139,7 @@ Modelo: `content/avisos/modelo.md.example`.
 
 Modelo: `content/noticias/modelo.md.example`.
 
-- `title`, `description`, `date`, `updated`, `category`, `author`, `image`, `source_url` e corpo Markdown.
+- `title`, `description`, `date`, `category`, `author`, `image`, `source_url` e corpo Markdown.
 - `category` forma automaticamente os filtros; mantenha padrões consistentes como `Acadêmico`, `CACC`, `Pesquisa`, `Comunidade`.
 - `date` é a data da notícia para ordenação **descendente**, não uma data de agendamento; publicar no futuro **não posterga** a exibição automaticamente.
 - Até três notícias mais recentes aparecem na home (imagem é opcional); as demais em `/noticias`.
@@ -150,7 +150,7 @@ Modelo: `content/noticias/modelo.md.example`.
 
 Modelo: `content/oportunidades/modelo.md.example`.
 
-- `title`, `description`, `category`, `organization`, `date`, `deadline`, `status`, `url`, `tags`. O corpo Markdown não é exibido.
+- `title`, `description`, `category`, `organization`, `date`, `deadline`, `status`, `url`. O corpo Markdown não é exibido.
 - `url`: página oficial aberta ao clicar no cartão; aceita só `http://` ou `https://`. Vazio: cartão não clicável.
 - A página de oportunidades possui filtro por categoria e opção **Apenas inscrições abertas**. A home exibe até três oportunidades classificadas como abertas.
 - `deadline`: `YYYY-MM-DD`, se confirmado. **Sem prazo e sem status não significa aberta**.
@@ -158,7 +158,6 @@ Modelo: `content/oportunidades/modelo.md.example`.
 - `encerrada`, `cancelada` e `fechada` são sempre tratadas como fechadas, mesmo com data de inscrição futura.
 - Quando existe `deadline`, o sistema considera inscrições abertas até o dia indicado (inclusive), exceto nos três status fechados. Mesmo `status: aberta` com prazo passado ficará fechada.
 - Sem `deadline`, apenas `status: aberta` ou `status: sem_prazo` é considerado aberto. `sem_prazo` deve ser usado apenas quando a fonte de fato não especifica data-limite.
-- `tags`: lista de palavras-chave; sem garantia de que todas estejam exibidas como filtro em todos os cards.
 - `published: false` ou `draft: true` ocultam a oportunidade. Confirme sempre o edital original.
 - A data atual usada pelo cálculo de prazo é da zona `America/Belem`; edite a fonte se a vaga for de outro fuso e o prazo encerrar por horário.
 
@@ -168,7 +167,7 @@ Um arquivo único: **modifique o existente**, não crie outro.
 
 - `whatsapp`: número para a lojinha com DDI/DDD, sem caracteres extras; pode ser sobrescrito por produto.
 - `vote_url`: endereço do formulário de votação do projeto do mês; link aparece quando preenchido.
-- `instagram`, `email`, `gestao_periodo`: dados globais disponíveis para os componentes atuais. Nem todos são necessariamente exibidos em todas as páginas.
+- `gestao_periodo`: período da gestão exibido no rodapé (ex.: `"2026 — 2027"`).
 - A home (hero e composição gráfica) é controlada em `src/pages/index.astro`. **Não existe um Markdown genérico que altera o layout da página inicial**.
 
 ## 13. Regras de Markdown e design

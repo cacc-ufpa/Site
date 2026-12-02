@@ -173,7 +173,6 @@ export const produtoSchema = z.object({
 export const gestaoSchema = z.object({
   demo: z.boolean().default(false),
   intro: text,
-  photo: image,
   members: z
     .array(
       z.object({
@@ -194,8 +193,6 @@ export const gestaoSchema = z.object({
 export const siteSchema = z.object({
   whatsapp: text,
   vote_url: externalUrl,
-  instagram: externalUrl,
-  email: contactUrl,
   gestao_periodo: text,
 });
 
@@ -204,7 +201,6 @@ export const noticiaSchema = z.object({
   title,
   description: text,
   date: requiredDate,
-  updated: optionalDate,
   category: text.transform((category) => category || "Notícias"),
   author: text,
   image,
@@ -237,7 +233,6 @@ export const oportunidadeSchema = z.object({
       }),
     ),
   url: externalUrl,
-  tags: strings,
 });
 
 /**

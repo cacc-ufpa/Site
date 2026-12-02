@@ -7,7 +7,6 @@ date: ""
 deadline: ""
 status: "aberta"
 url: "https://www.velvet.dev.br/vagas?vaga=estagio#candidatura"
-tags: ["Computação"]
 published: true
 ---
 

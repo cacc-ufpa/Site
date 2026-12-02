@@ -2,7 +2,6 @@
 title: "TÍTULO DA NOTÍCIA — SUBSTITUIR"
 description: "Resumo objetivo que aparece no cartão da home e em Notícias."
 date: "AAAA-MM-DD" # Data de publicação; notícias são ordenadas por data decrescente.
-updated: "" # Opcional: data de atualização.
 category: "Acadêmico" # Ex.: Acadêmico, CACC, Comunidade, Pesquisa, Evento
 author: "CACC"
 image: "" # Ex.: /images/noticias/foto.jpg

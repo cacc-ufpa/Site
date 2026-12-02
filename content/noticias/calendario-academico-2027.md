@@ -2,7 +2,6 @@
 title: "Aprovação do Calendário Acadêmico de 2027"
 description: "Resumo objetivo que aparece no cartão da home e em Notícias."
 date: "2027-11-1"
-updated: "2027-11-17"
 category: "Acadêmico"
 author: "CACC"
 image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUqL3ig8IRi74Nm0aQbXPelCdgGqc6esI_ZUn8en4uJuuQM9JJCbLr4M0&s=10"

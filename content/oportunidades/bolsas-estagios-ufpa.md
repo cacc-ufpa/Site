@@ -7,7 +7,6 @@ date: "2026-11-09"
 deadline: ""
 status: "consulta"
 url: "https://ufpa.br/"
-tags: ["Fonte oficial", "Acompanhar editais"]
 published: true
 ---
 
