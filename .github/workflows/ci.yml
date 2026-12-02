@@ -19,4 +19,5 @@ jobs:
       - run: npm run lint
       # Inclui a verificação de que as contribuições do mural cabem no quadro sem se sobrepor.
       - run: npm test
+      # O build valida cada arquivo de conteúdo contra o seu schema.
       - run: npm run build

@@ -27,7 +27,7 @@ O corpo, quando houver, explica o porquê da mudança. Use `Refs #<n>` ou `Close
 
 ## Antes do push
 
-Rode as mesmas verificações do CI: `npm run format:check`, `npm run typecheck`, `npm run lint`, `npm test` e `npm run build` (veja [docs/CODE-QUALITY.md](docs/CODE-QUALITY.md)).
+Rode as mesmas verificações do CI: `npm run format:check`, `npm run typecheck`, `npm run lint`, `npm test` e `npm run build` (as de `.github/workflows/ci.yml`).
 
 # Teste manual
 

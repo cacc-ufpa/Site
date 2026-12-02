@@ -7,7 +7,10 @@
     "jsxImportSource": "react",
     "types": ["vitest/globals"],
     "allowImportingTsExtensions": true,
+    // Componentes Astro passam campos opcionais do frontmatter (possivelmente `undefined`) para props opcionais; com a
+    // flag ligada, cada prop precisaria de `| undefined` explícito sem pegar nenhum bug aqui.
     "exactOptionalPropertyTypes": false,
+    // O ESLint (`@typescript-eslint/no-unused-vars`) é o único lugar que aponta código não usado.
     "noUnusedLocals": false,
     "noUnusedParameters": false,
     "paths": {
