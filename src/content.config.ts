@@ -8,7 +8,6 @@ import {
   manualSchema,
   noticiaSchema,
   oportunidadeSchema,
-  paginaAcademicaSchema,
   produtoSchema,
   projetoSchema,
   recursoSchema,
@@ -63,10 +62,6 @@ export const collections = {
   oportunidades: defineCollection({
     loader: markdown("oportunidades"),
     schema: oportunidadeSchema,
-  }),
-  vidaAcademica: defineCollection({
-    loader: markdown("vida-academica"),
-    schema: paginaAcademicaSchema,
   }),
   mural: defineCollection({
     loader: markdown("mural"),

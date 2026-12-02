@@ -25,19 +25,19 @@ Este manual documenta o **comportamento implementado no código**: os campos ace
 
 ## 2. Mapa das páginas
 
-| Interface                                                      | Origem dos dados                                                                            | Observações                                                                                                                                          |
-| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Início** `/`                                                 | `avisos`, `noticias`, `eventos`, `oportunidades`, `projetos`, `manuais`, `acervo` e `mural` | O hero fica em `src/pages/index.astro`; os dados variáveis vêm das coleções. As contribuições do mural não são editadas à mão: veja `docs/MURAL.md`. |
-| **Eventos** `/eventos`                                         | `content/eventos/*.md`                                                                      | Separação entre próximos e passados. Cartões abrem `url` externa; não há página interna.                                                             |
-| **Gestão** `/gestao`                                           | `content/gestao/integrantes.md`                                                             | Um arquivo de configuração.                                                                                                                          |
-| **Projetos** `/projetos`                                       | `content/projetos/*.md`                                                                     | Projeto do mês e lista. Cartões abrem `url` externa; não há página interna.                                                                          |
-| **Lojinha** `/lojinha`                                         | `content/lojinha/*.md` + `content/site.md`                                                  | Catálogo com modal e pedidos por WhatsApp.                                                                                                           |
-| **Vida Acadêmica** `/vida-academica` e `/vida-academica/:slug` | `content/vida-academica/*.md`, `content/manuais/*.md`, `content/acervo/*.md`                | Seções Informações acadêmicas, Manuais e Acervo, nesta ordem.                                                                                        |
-| **Manual** `/manuais/:slug`                                    | `content/manuais/*.md`                                                                      | Página de leitura com sumário automático; listada na seção Manuais de Vida Acadêmica.                                                                |
-| **Oportunidades** `/oportunidades`                             | `content/oportunidades/*.md`                                                                | Categoria, situação e filtro de inscrições abertas. Cartões abrem `url` externa; não há página interna.                                              |
-| **Notícias** `/noticias` e detalhe                             | `content/noticias/*.md`                                                                     | Categoria, data e as 3 mais recentes na home.                                                                                                        |
-| **Avisos** (faixa da home)                                     | `content/avisos/*.md`                                                                       | Somente o aviso mais recente aparece em destaque.                                                                                                    |
-| **Configuração do site**                                       | `content/site.md`                                                                           | Links globais e WhatsApp padrão.                                                                                                                     |
+| Interface                            | Origem dos dados                                                                            | Observações                                                                                                                                          |
+| ------------------------------------ | ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Início** `/`                       | `avisos`, `noticias`, `eventos`, `oportunidades`, `projetos`, `manuais`, `acervo` e `mural` | O hero fica em `src/pages/index.astro`; os dados variáveis vêm das coleções. As contribuições do mural não são editadas à mão: veja `docs/MURAL.md`. |
+| **Eventos** `/eventos`               | `content/eventos/*.md`                                                                      | Separação entre próximos e passados. Cartões abrem `url` externa; não há página interna.                                                             |
+| **Gestão** `/gestao`                 | `content/gestao/integrantes.md`                                                             | Um arquivo de configuração.                                                                                                                          |
+| **Projetos** `/projetos`             | `content/projetos/*.md`                                                                     | Projeto do mês e lista. Cartões abrem `url` externa; não há página interna.                                                                          |
+| **Lojinha** `/lojinha`               | `content/lojinha/*.md` + `content/site.md`                                                  | Catálogo com modal e pedidos por WhatsApp.                                                                                                           |
+| **Vida Acadêmica** `/vida-academica` | `content/manuais/*.md`, `content/acervo/*.md`                                               | Seções Manuais e Acervo, nesta ordem.                                                                                                                |
+| **Manual** `/manuais/:slug`          | `content/manuais/*.md`                                                                      | Página de leitura com sumário automático; listada na seção Manuais de Vida Acadêmica.                                                                |
+| **Oportunidades** `/oportunidades`   | `content/oportunidades/*.md`                                                                | Categoria, situação e filtro de inscrições abertas. Cartões abrem `url` externa; não há página interna.                                              |
+| **Notícias** `/noticias` e detalhe   | `content/noticias/*.md`                                                                     | Categoria, data e as 3 mais recentes na home.                                                                                                        |
+| **Avisos** (faixa da home)           | `content/avisos/*.md`                                                                       | Somente o aviso mais recente aparece em destaque.                                                                                                    |
+| **Configuração do site**             | `content/site.md`                                                                           | Links globais e WhatsApp padrão.                                                                                                                     |
 
 ## 3. Eventos — `content/eventos/`
 
@@ -162,17 +162,7 @@ Modelo: `content/oportunidades/modelo.md.example`.
 - `published: false` ou `draft: true` ocultam a oportunidade. Confirme sempre o edital original.
 - A data atual usada pelo cálculo de prazo é da zona `America/Belem`; edite a fonte se a vaga for de outro fuso e o prazo encerrar por horário.
 
-## 12. Vida Acadêmica — `content/vida-academica/`
-
-Modelo: `content/vida-academica/modelo.md.example`.
-
-- `title`, `description`, `category`, `updated`, `source_url` e corpo Markdown.
-- Use para procedimentos, calendários, PPCs, TCC, estágio e normas que merecem página própria.
-- Não substitui **Manuais**: preferencialmente, use `manuais/` quando o conteúdo for um passo a passo operacional e `vida-academica/` quando for um tema acadêmico amplo, regulamento ou referência.
-- Os artigos desta pasta aparecem na seção **Informações acadêmicas** de `/vida-academica`, antes de Manuais e Acervo.
-- `published: false` ou `draft: true` ocultam o item.
-
-## 13. Configuração geral — `content/site.md`
+## 12. Configuração geral — `content/site.md`
 
 Um arquivo único: **modifique o existente**, não crie outro.
 
@@ -181,7 +171,7 @@ Um arquivo único: **modifique o existente**, não crie outro.
 - `instagram`, `email`, `gestao_periodo`: dados globais disponíveis para os componentes atuais. Nem todos são necessariamente exibidos em todas as páginas.
 - A home (hero e composição gráfica) é controlada em `src/pages/index.astro`. **Não existe um Markdown genérico que altera o layout da página inicial**.
 
-## 14. Regras de Markdown e design
+## 13. Regras de Markdown e design
 
 ```md
 ## Seção que aparece no sumário
@@ -200,7 +190,7 @@ Para blocos de código, use três crases e o nome da linguagem (por exemplo `ts`
 
 **Cuidado com segurança:** o site injeta o HTML gerado de Markdown em algumas páginas. Não aceite HTML arbitrário de pessoas não confiáveis; revise PRs e links, sobretudo imagens e URLs externas.
 
-## 15. Checklist antes do commit
+## 14. Checklist antes do commit
 
 - [ ] Usei um arquivo com nome simples (`meu-titulo.md`) na pasta correta.
 - [ ] Copiei o modelo e substituí TODOS os textos fictícios, fontes e caminhos.
@@ -214,7 +204,7 @@ Para blocos de código, use três crases e o nome da linguagem (por exemplo `ts`
 - [ ] Rodei `npm run format` e `npm run build` e testei mobile e desktop.
 - [ ] `git diff --check` passou e nenhum conteúdo anterior foi removido sem intenção.
 
-## 16. Onde mudar a interface, se necessário
+## 15. Onde mudar a interface, se necessário
 
 | Objetivo                                                      | Código principal                                                                       |
 | ------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
@@ -225,14 +215,14 @@ Para blocos de código, use três crases e o nome da linguagem (por exemplo `ts`
 | Campos aceitos em cada coleção                                | `src/lib/schemas.ts`                                                                   |
 | Ordenação, filtros e regras por data                          | `src/lib/collections.ts` e `src/lib/content.ts`                                        |
 | Cartões e linhas de lista compartilhados por todas as páginas | `src/components/cards/`                                                                |
-| Páginas de leitura (notícias, manuais, vida acadêmica)        | `src/components/Article.astro`                                                         |
+| Páginas de leitura (notícias e manuais)                       | `src/components/Article.astro`                                                         |
 | Animações e filtros no navegador                              | `src/scripts/`                                                                         |
 
 Não edite código apenas para publicar conteúdo regular: os templates Markdown são suficientes na maioria dos casos.
 
 ## Decisões
 
-- **Não há coleção de Disciplinas.** Ela foi removida com sua página porque não havia disciplinas publicadas, só modelos. Os endereços antigos redirecionam para `/vida-academica` (as regras de redirecionamento ficam em `public/_redirects`).
+- **Não há coleções de Disciplinas nem de Páginas acadêmicas.** Foram removidas com suas páginas porque não tinham itens publicados, só modelos; um passo a passo acadêmico entra como manual. Os endereços antigos de Disciplinas redirecionam para `/vida-academica` (as regras de redirecionamento ficam em `public/_redirects`).
 - **`gestao/integrantes.md` e `site.md` não têm modelo.** São arquivos únicos: o arquivo existente já mostra cada campo, e um modelo ao lado só criava uma segunda cópia para manter.
 - **Eventos, projetos e oportunidades levam a sites externos.** As informações completas já vivem na página do organizador (inscrição, repositório, edital); duplicá-las aqui exigia manter dois textos em sincronia. Por isso essas coleções não têm página interna e usam um único campo `url`, o mesmo do Acervo. Sem `url`, o cartão continua exibindo as informações, mas não é clicável. Os endereços das antigas páginas internas redirecionam para a listagem da coleção.
 - **Manuais e Acervo são seções de Vida Acadêmica, não páginas próprias**, para que o conteúdo acadêmico fique reunido em uma só página; só cada manual mantém sua página de leitura. `/manuais` e `/acervo` redirecionam para `/vida-academica`.

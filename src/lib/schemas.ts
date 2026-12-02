@@ -240,15 +240,6 @@ export const oportunidadeSchema = z.object({
   tags: strings,
 });
 
-export const paginaAcademicaSchema = z.object({
-  ...publication,
-  title,
-  description: text,
-  category: text.transform((category) => category || "Vida Acadêmica"),
-  updated: optionalDate,
-  source_url: externalUrl,
-});
-
 /**
  * Uma contribuição aprovada do mural, escrita por `scripts/mural-approve.ts`; posição e tamanho estão em unidades do
  * quadro.
@@ -282,5 +273,4 @@ export type Integrante = z.infer<typeof gestaoSchema>["members"][number];
 export type Site = z.infer<typeof siteSchema>;
 export type Noticia = z.infer<typeof noticiaSchema>;
 export type Oportunidade = z.infer<typeof oportunidadeSchema>;
-export type PaginaAcademica = z.infer<typeof paginaAcademicaSchema>;
 export type Contribuicao = z.infer<typeof contribuicaoSchema>;
