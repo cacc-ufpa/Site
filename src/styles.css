@@ -270,6 +270,10 @@
   background-size: 24px 24px;
 }
 @utility prose-cacc {
+  /* O espaço acima do corpo vem da página; a margem de um título de abertura o dobraria. */
+  & > :first-child {
+    margin-top: 0;
+  }
   & h2 {
     font-family: var(--font-display);
     font-weight: 800;
