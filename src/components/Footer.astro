@@ -2,7 +2,7 @@
 import { site } from "@/lib/collections";
 
 /**
- * `transparent` deixa aparecer o fundo animado da própria página: sem fundo, sem a borda de cima e sem o Jogo da Vida.
+ * `transparent` deixa aparecer o fundo animado da própria página: sem fundo e sem o Jogo da Vida.
  */
 interface Props {
   transparent?: boolean;
@@ -14,7 +14,7 @@ const { gestao_periodo } = await site();
 <footer
   class:list={[
     "relative isolate overflow-hidden text-paper",
-    !transparent && "border-t border-divider bg-ink",
+    !transparent && "bg-ink",
   ]}
 >
   {/* Jogo da Vida (src/scripts/life-background.ts), discreto atrás do conteúdo do rodapé. */}
