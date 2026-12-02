@@ -26,12 +26,16 @@ export class BinaryRain {
   /** Linha da gota de cada coluna; negativa enquanto a coluna espera acima do topo para cair de novo. */
   readonly heads: Float32Array;
   readonly speeds: Float32Array;
+  readonly cols: number;
+  readonly rows: number;
+  private readonly random: () => number;
 
-  constructor(
-    readonly cols: number,
-    readonly rows: number,
-    private readonly random: () => number = Math.random,
-  ) {
+  // Campos declarados à parte, e não como parâmetros do construtor, para que o Node puro rode este arquivo
+  // (scripts/readme-banner.ts): a remoção de tipos do Node não aceita propriedades de parâmetro.
+  constructor(cols: number, rows: number, random: () => number = Math.random) {
+    this.cols = cols;
+    this.rows = rows;
+    this.random = random;
     this.brightness = new Float32Array(cols * rows);
     this.digits = new Uint8Array(cols * rows);
     this.heads = new Float32Array(cols);
