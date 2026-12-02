@@ -464,11 +464,25 @@
     rgb(0 0 0 / 0.028) 67.5%,
     rgb(0 0 0 / 0) 75%
   );
+  /*
+   * Fora do hover a camada fica `hidden`, não só transparente: com `opacity: 0` ela continuava existindo na GPU, e em
+   * telas com densidade fracionária (celulares, zoom do navegador) a borda dela vazava como uma linha fina na cor do
+   * brilho, roxa no projeto do mês. A visibilidade só volta a `hidden` depois que o fade termina.
+   */
   opacity: 0;
-  transition: opacity 0.6s ease-out;
+  visibility: hidden;
+  transition:
+    opacity 0.6s ease-out,
+    visibility 0s linear 0.6s;
 }
-.card-spotlight:hover::after {
-  opacity: 0.075;
+/* Só onde há hover de verdade: numa tela de toque o brilho não tem ponteiro para seguir, e o iOS mantém o `:hover`
+ * depois do toque. */
+@media (hover: hover) {
+  .card-spotlight:hover::after {
+    opacity: 0.075;
+    visibility: visible;
+    transition: opacity 0.6s ease-out;
+  }
 }
 /*
  * Discreto porque fica atrás do texto do rodapé. A grade dá a volta de cima para baixo, então essas bordas se apagam

@@ -4,6 +4,7 @@ import PageHead from "@/components/PageHead.astro";
 import FeaturedProjectCard from "@/components/cards/FeaturedProjectCard.astro";
 import ProjectCard from "@/components/cards/ProjectCard.astro";
 import { buttonVariants } from "@/components/ui/button-variants";
+import { cn } from "@/lib/utils";
 import Base from "@/layouts/Base.astro";
 import { projetos, site } from "@/lib/collections";
 
@@ -14,7 +15,7 @@ const outros = todos.filter((p) => p !== doMes);
 ---
 
 <Base
-  title="Projetos — CACC"
+  title="Projetos"
   description="Vitrine de projetos desenvolvidos por estudantes de Ciência da Computação."
   og={{
     title: "Projetos — CACC",
@@ -27,7 +28,11 @@ const outros = todos.filter((p) => p !== doMes);
         href={vote_url}
         target="_blank"
         rel="noreferrer"
-        class={buttonVariants({ variant: "outline", size: "cta" })}
+        class={cn(
+          buttonVariants({ variant: "outline", size: "cta" }),
+          // Na altura do título no desktop: com 44px, ele ficava mais alto que o título.
+          "h-9 px-4",
+        )}
         slot="action"
       >
         Votar no próximo <ArrowUpRight />

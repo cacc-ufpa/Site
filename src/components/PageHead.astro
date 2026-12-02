@@ -2,8 +2,8 @@
 import TitleBar from "@/components/TitleBar.astro";
 
 /**
- * Título da página. O slot `action` fica na linha do título, alinhado à direita; o slot padrão é uma introdução curta
- * abaixo dele.
+ * Título da página. O slot `action` é um botão junto ao título (veja TitleBar.astro); o slot padrão é uma introdução
+ * curta abaixo dele.
  */
 interface Props {
   title: string;
@@ -14,7 +14,7 @@ const { title } = Astro.props;
 <section class="bg-ink text-paper">
   <div class="mx-auto max-w-7xl px-4 pt-12 md:px-8 md:pt-20">
     <TitleBar as="h1" title={title}>
-      <slot name="action" />
+      {Astro.slots.has("action") && <slot name="action" slot="action" />}
     </TitleBar>
     {Astro.slots.has("default") && (
       <div class="mt-4 text-sm text-paper/70">

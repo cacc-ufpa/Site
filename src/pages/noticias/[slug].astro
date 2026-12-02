@@ -9,7 +9,7 @@ const { item, Content, headings } = Astro.props as Props;
 ---
 
 <Base
-  title={`${item.title} — Notícias CACC`}
+  title={item.title}
   description={item.description}
   og={{ type: "article" }}
 >

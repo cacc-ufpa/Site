@@ -4,7 +4,8 @@ import { cn } from "@/lib/utils";
 
 /**
  * Título de destaque sobre uma linha, compartilhado pelos títulos de página e de seção para que os dois pareçam um só
- * sistema.
+ * sistema. O slot padrão fica ao lado do título (um link pequeno, como "Ver mais"). O slot `action` é um botão: ao lado
+ * do título no desktop e numa linha inteira abaixo da linha no celular, onde não cabe ao lado sem apertar o título.
  */
 interface Props {
   as: "h1" | "h2";
@@ -14,14 +15,16 @@ interface Props {
 const { as: Heading, title, class: className } = Astro.props;
 ---
 
-<div
-  class={cn(
-    "flex flex-wrap items-end justify-between gap-4 border-b border-divider pb-4",
-    className,
+<div class={cn("grid md:grid-cols-[1fr_auto] md:items-center", className)}>
+  <div class="flex flex-wrap items-center justify-between gap-4 border-b border-divider pb-4 md:col-span-full md:row-start-1">
+    <Heading class="display text-display-md">
+      <DecodeText text={title} />
+    </Heading>
+    <slot />
+  </div>
+  {Astro.slots.has("action") && (
+    <div class="mt-4 *:w-full md:col-start-2 md:row-start-1 md:mt-0 md:pb-4 md:*:w-auto">
+      <slot name="action" />
+    </div>
   )}
->
-  <Heading class="display text-display-md">
-    <DecodeText text={title} />
-  </Heading>
-  <slot />
 </div>

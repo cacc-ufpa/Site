@@ -2,7 +2,7 @@ import { initBinaryRain } from "@/scripts/binary-rain-background";
 import { initCategoryFilters } from "@/scripts/category-filter";
 import { initDecodeText } from "@/scripts/decode-text";
 import { initDialogs } from "@/scripts/dialogs";
-import { initHeader } from "@/scripts/header";
+import { initActiveNavOnNavigation, initHeader } from "@/scripts/header";
 import { initLifeBackground } from "@/scripts/life-background";
 import { initSpotlight } from "@/scripts/spotlight";
 
@@ -29,3 +29,4 @@ document.addEventListener("astro:before-swap", () => {
 });
 
 initSpotlight();
+initActiveNavOnNavigation();
