@@ -1,7 +1,7 @@
-// Removes one approved mural contribution: deletes its two files so the next deploy takes it off the board.
-// Run by .github/workflows/mural-remove.yml, which also deletes the original submission from Netlify Forms.
+// Remove uma contribuição aprovada do mural: apaga os seus dois arquivos para que o próximo deploy a tire do quadro.
+// Executado por .github/workflows/mural-remove.yml, que também apaga o envio original do Netlify Forms.
 //
-//   node scripts/mural-remove.ts <code-slug-or-submission-id>
+//   node scripts/mural-remove.ts <código-slug-ou-id-do-envio>
 
 import { rm } from "node:fs/promises";
 import { matchesContribution } from "../src/lib/mural-submission.ts";
@@ -15,7 +15,7 @@ import {
 
 export interface Removal {
   slug: string;
-  /** Netlify submission ID, so the workflow can delete the original submission too. */
+  /** ID do envio no Netlify, para que o workflow também apague o envio original. */
   submission: string;
 }
 

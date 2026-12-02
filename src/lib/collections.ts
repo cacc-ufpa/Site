@@ -1,6 +1,6 @@
 /**
- * The site's content as each page reads it: published entries only, sorted, with the file name as `slug`. Each page
- * imports only the collections it shows, and everything runs at build time, so no content reaches the browser as
+ * O conteúdo do site como cada página o lê: só entradas publicadas, ordenadas, com o nome do arquivo como `slug`. Cada
+ * página importa só as coleções que mostra, e tudo roda no build, então nenhum conteúdo chega ao navegador como
  * JavaScript.
  */
 import { getCollection, render, type CollectionEntry } from "astro:content";
@@ -53,7 +53,7 @@ export async function avisos() {
   return (await getCollection("avisos", isPublished))
     .map((entry) => ({
       ...withSlug(entry),
-      // A notice sits in the home page banner, so its links open in a new tab instead of leaving the site.
+      // Um aviso fica na faixa da página inicial, então os links dele abrem em uma nova aba em vez de sair do site.
       html: html(entry).replaceAll(
         "<a ",
         '<a target="_blank" rel="noreferrer" ',
@@ -70,7 +70,7 @@ export async function produtos() {
 }
 export type ProdutoItem = Awaited<ReturnType<typeof produtos>>[number];
 
-/** The single settings files (`content/gestao/integrantes.md`, `content/site.md`). */
+/** Os arquivos únicos de configuração (`content/gestao/integrantes.md`, `content/site.md`). */
 async function single<C extends "gestao" | "site">(collection: C) {
   const [entry] = await getCollection(collection);
   if (!entry) throw new Error(`content: missing the ${collection} file`);
@@ -112,7 +112,7 @@ export type PaginaAcademicaItem = Awaited<
   ReturnType<typeof paginasAcademicas>
 >[number];
 
-/** Only what the board shows: the island's props end up in the page HTML, and moderation codes stay out of it. */
+/** Só o que o quadro mostra: as props da ilha vão parar no HTML da página, e os códigos de moderação ficam de fora. */
 export const contribuicoes = async (): Promise<Contribution[]> =>
   (await getCollection("mural")).map(({ id, data }) => ({
     slug: id,
@@ -125,7 +125,7 @@ export const contribuicoes = async (): Promise<Contribution[]> =>
     height: data.height,
   }));
 
-/** Article pages: the entry's data plus its rendered body and `##` headings for the table of contents. */
+/** Páginas de artigo: os dados da entrada, mais o corpo renderizado e os títulos `##` para o sumário. */
 export async function article<
   C extends "noticias" | "manuais" | "vidaAcademica",
 >(collection: C) {

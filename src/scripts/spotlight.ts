@@ -1,6 +1,6 @@
 /**
- * Feeds the pointer position to the `card-spotlight` glow (styles.css). One listener on the document covers every
- * card, including those added by later page changes.
+ * Passa a posição do ponteiro para o brilho do `card-spotlight` (styles.css). Um único listener no documento cobre
+ * todos os cards, inclusive os adicionados por trocas de página posteriores.
  */
 export function initSpotlight(): void {
   document.addEventListener("pointermove", (event) => {

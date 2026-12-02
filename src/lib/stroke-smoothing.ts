@@ -1,9 +1,9 @@
 import type { Point } from "@/lib/mural-geometry";
 
 /**
- * Lazy-brush stabilizer: the brush trails the pointer on a string of length `radius` and only moves when the pointer
- * pulls the string tight, so hand tremor smaller than the string never reaches the line. Returns the brush's new
- * position, or null while the pointer is still within reach.
+ * Estabilizador lazy brush: o pincel segue o ponteiro preso a uma corda de comprimento `radius` e só se move quando o
+ * ponteiro estica a corda, então um tremor de mão menor que a corda nunca chega à linha. Retorna a nova posição do
+ * pincel, ou null enquanto o ponteiro ainda está ao alcance.
  */
 export function pullBrush(
   brush: Point,

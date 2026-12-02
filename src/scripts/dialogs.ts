@@ -1,6 +1,6 @@
 /**
- * Native `<dialog>`s opened by a button with `data-dialog-open="<dialog id>"` (the shop's product details). The
- * browser handles focus, Escape and the backdrop; this only opens them and closes them on a click outside.
+ * `<dialog>`s nativos abertos por um botão com `data-dialog-open="<id do dialog>"` (os detalhes dos produtos da
+ * lojinha). O navegador cuida do foco, do Escape e do backdrop; este script só os abre e os fecha com um clique fora.
  */
 export function initDialogs(): () => void {
   const onClick = (event: MouseEvent) => {
@@ -14,7 +14,7 @@ export function initDialogs(): () => void {
         ?.showModal();
       return;
     }
-    // A click on the backdrop lands on the dialog element itself, outside its content box.
+    // Um clique no backdrop cai no próprio elemento dialog, fora da caixa de conteúdo dele.
     if (target instanceof HTMLDialogElement) target.close();
   };
   document.addEventListener("click", onClick);

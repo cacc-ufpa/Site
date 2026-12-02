@@ -1,5 +1,5 @@
-// Pure board geometry, with no imports: the site, the tests and the approval script (plain Node) all run it, so a
-// contribution is validated by the same rules wherever it is placed.
+// Geometria pura do quadro, sem imports: o site, os testes e o script de aprovação (Node puro) a executam, então uma
+// contribuição é validada pelas mesmas regras onde quer que seja posicionada.
 
 export interface Point {
   x: number;
@@ -13,21 +13,21 @@ export interface Size {
 
 export interface Rect extends Point, Size {}
 
-/** The board keeps this height and grows sideways, because a vertical drag on a phone scrolls the page. */
+/** O quadro mantém esta altura e cresce para os lados, porque no celular arrastar na vertical rola a página. */
 export const BOARD_HEIGHT = 1200;
 export const MIN_BOARD_WIDTH = 2400;
-/** Width added each time the board fills up. */
+/** Largura acrescentada cada vez que o quadro enche. */
 export const BOARD_GROWTH = 600;
-/** Proportion of the visible window; constant, so the section keeps its height as the board grows. */
+/** Proporção da janela visível; constante, para que a seção mantenha a altura conforme o quadro cresce. */
 export const VIEWPORT_ASPECT = MIN_BOARD_WIDTH / BOARD_HEIGHT;
 
-/** Largest area a contribution may take, so nobody covers the board with one big image. */
+/** Maior área que uma contribuição pode ocupar, para que ninguém cubra o quadro com uma imagem enorme. */
 export const MAX_CONTRIBUTION_AREA = 320 * 320;
-/** Smallest side a contribution can have, so it stays visible on the zoomed-out view. */
+/** Menor lado que uma contribuição pode ter, para que continue visível com o zoom mínimo. */
 export const MIN_CONTRIBUTION_SIDE = 40;
-/** Empty space kept around each contribution, so neighbors never touch. */
+/** Espaço vazio mantido em volta de cada contribuição, para que as vizinhas nunca se encostem. */
 export const CONTRIBUTION_GAP = 12;
-/** Grid, in board units, on which free spots are searched. */
+/** Grade, em unidades do quadro, na qual os lugares livres são procurados. */
 const SPOT_STEP = 20;
 
 const LARGEST = {
@@ -63,7 +63,7 @@ export function canPlace(
   );
 }
 
-/** Width range for a contribution of this aspect ratio: the minimum side up to the area limit. */
+/** Faixa de largura para uma contribuição com esta proporção: do lado mínimo até o limite de área. */
 function widthLimits(aspect: number): { min: number; max: number } {
   const max = Math.sqrt(MAX_CONTRIBUTION_AREA * aspect);
   return {
@@ -75,7 +75,10 @@ function widthLimits(aspect: number): { min: number; max: number } {
   };
 }
 
-/** Size on the board for an image of the given pixel size: scaled down to the area limit, never up, so it stays sharp. */
+/**
+ * Tamanho no quadro para uma imagem com o tamanho em pixels informado: reduzido até o limite de área, nunca ampliado,
+ * para continuar nítido.
+ */
 export function contributionSize(width: number, height: number): Size {
   const scale = Math.min(
     1,
@@ -87,7 +90,7 @@ export function contributionSize(width: number, height: number): Size {
   };
 }
 
-/** Every free position, on a grid, for a contribution of this size. */
+/** Toda posição livre, em uma grade, para uma contribuição deste tamanho. */
 export function freeSpots(
   size: Size,
   placed: readonly Rect[],
@@ -113,8 +116,8 @@ export function nearestSpot(spots: readonly Rect[], to: Point): Rect | null {
 }
 
 /**
- * Board size for these contributions: the minimum width, widened in steps until a largest-size contribution still
- * fits, so there is always room for one more.
+ * Tamanho do quadro para estas contribuições: a largura mínima, alargada em passos até que ainda caiba uma contribuição
+ * do maior tamanho, para que sempre haja espaço para mais uma.
  */
 export function boardFor(placed: readonly Rect[]): Size {
   const rightmost = Math.max(0, ...placed.map((r) => r.x + r.width));
@@ -129,7 +132,7 @@ export function boardFor(placed: readonly Rect[]): Size {
   return { width, height: BOARD_HEIGHT };
 }
 
-/** Moves a rectangle by (dx, dy) board units without letting it leave the board. */
+/** Move um retângulo em (dx, dy) unidades do quadro sem deixá-lo sair do quadro. */
 export function moveWithin(
   rect: Rect,
   dx: number,
@@ -146,8 +149,8 @@ export function moveWithin(
 export type Corner = "nw" | "ne" | "sw" | "se";
 
 /**
- * Resizes by dragging `corner` to `point`, keeping the aspect ratio and the opposite corner fixed, like a
- * proportional transform in an image editor. The size stays within the contribution limits and on the board.
+ * Redimensiona arrastando `corner` até `point`, mantendo a proporção e o canto oposto fixo, como uma transformação
+ * proporcional em um editor de imagens. O tamanho fica dentro dos limites de contribuição e no quadro.
  */
 export function resizeFromCorner(
   rect: Rect,
@@ -181,9 +184,9 @@ export function resizeFromCorner(
 }
 
 /**
- * Where an approved submission goes. The requested size is corrected to the image's real proportions and the size
- * limits; if that spot collides with an approved contribution (two people picked the same area while both were
- * pending), it moves to the nearest free spot, widening the board if needed.
+ * Para onde vai um envio aprovado. O tamanho pedido é corrigido para as proporções reais da imagem e os limites de
+ * tamanho; se esse lugar colidir com uma contribuição aprovada (duas pessoas escolheram a mesma área enquanto as duas
+ * estavam pendentes), ela vai para o lugar livre mais próximo, alargando o quadro se preciso.
  */
 export function placeApproved(
   requested: Rect,
@@ -192,7 +195,7 @@ export function placeApproved(
 ): { rect: Rect; moved: boolean } {
   const aspect = image.width / image.height;
   const limits = widthLimits(aspect);
-  // Rounded down, so rounding never pushes the area past the limit.
+  // Arredondado para baixo, para que o arredondamento nunca passe a área do limite.
   const width = Math.floor(clamp(requested.width, limits.min, limits.max));
   const size = { width, height: Math.floor(width / aspect) };
   const rect = {
@@ -211,21 +214,24 @@ export function placeApproved(
   return { rect: nearestSpot(spots, center)!, moved: true };
 }
 
-/** Board-to-screen transform: board point p shows at (x + p.x * scale, y + p.y * scale) inside the viewport. */
+/**
+ * Transformação do quadro para a tela: o ponto p do quadro aparece em (x + p.x * scale, y + p.y * scale) dentro da
+ * viewport.
+ */
 export interface View {
   scale: number;
   x: number;
   y: number;
 }
 
-/** How far past the zoomed-out view one can zoom in. */
+/** Quanto além da visão de zoom mínimo é possível aproximar. */
 export const MAX_ZOOM = 6;
 
-/** Smallest zoom: the board still covers the whole viewport, so only board is ever on screen. */
+/** Menor zoom: o quadro ainda cobre toda a viewport, então só o quadro aparece na tela. */
 export const minScale = (viewport: Size, board: Size) =>
   Math.max(viewport.width / board.width, viewport.height / board.height);
 
-/** Keeps the zoom between the zoomed-out view and {@link MAX_ZOOM}, and the board edges outside the viewport. */
+/** Mantém o zoom entre a visão de zoom mínimo e {@link MAX_ZOOM}, e as bordas do quadro fora da viewport. */
 export function clampView(view: View, viewport: Size, board: Size): View {
   const min = minScale(viewport, board);
   const scale = clamp(view.scale, min, min * MAX_ZOOM);
@@ -236,7 +242,7 @@ export function clampView(view: View, viewport: Size, board: Size): View {
   };
 }
 
-/** Zoomed out as far as allowed, centered on `focus` (a board point), or at the board's start without one. */
+/** Zoom mínimo permitido, centralizado em `focus` (um ponto do quadro), ou no início do quadro sem ele. */
 export function zoomedOutView(
   viewport: Size,
   board: Size,
@@ -248,7 +254,7 @@ export function zoomedOutView(
   return clampView({ scale, x, y }, viewport, board);
 }
 
-/** Zooms by `factor` keeping the board point under `at` (viewport pixels) still, within the limits. */
+/** Aplica o zoom por `factor` mantendo parado o ponto do quadro sob `at` (pixels da viewport), dentro dos limites. */
 export function zoomAt(
   view: View,
   factor: number,

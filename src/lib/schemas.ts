@@ -1,9 +1,9 @@
 /**
- * Front matter schemas, one per content collection. Front matter is hand-written YAML, so every field is validated and
- * normalized here: a typo fails the build with a message naming the file and field, instead of silently leaving a
- * card empty. Error messages are in Portuguese because content editors read them.
+ * Schemas do frontmatter, um por coleção de conteúdo. O frontmatter é YAML escrito à mão, então cada campo é validado e
+ * normalizado aqui: um erro de digitação faz o build falhar com uma mensagem indicando o arquivo e o campo, em vez de
+ * deixar um card vazio sem aviso. As mensagens de erro são em português porque quem edita o conteúdo as lê.
  *
- * Plain Zod with no Astro imports, so the mural scripts (plain Node) and the tests share these schemas.
+ * Zod puro, sem imports do Astro, para que os scripts do mural (Node puro) e os testes compartilhem estes schemas.
  */
 import { z } from "zod";
 
@@ -12,7 +12,7 @@ const text = z
   .nullish()
   .transform((value) => (value ?? "").trim());
 
-/** Normalizes hand-typed dates such as "2027-11-1" so they sort and compare as ISO strings. */
+/** Normaliza datas digitadas à mão, como "2027-11-1", para que sejam ordenadas e comparadas como strings ISO. */
 export function isoDate(value: unknown): string {
   if (value instanceof Date) return value.toISOString().slice(0, 10);
   const date = value == null ? "" : String(value).trim();
@@ -22,7 +22,7 @@ export function isoDate(value: unknown): string {
     : date;
 }
 
-// YAML reads an unquoted date as a Date, a quoted one as a string; both are accepted.
+// O YAML lê uma data sem aspas como Date e uma entre aspas como string; as duas são aceitas.
 const optionalDate = z
   .union([z.string(), z.date()])
   .nullish()
@@ -35,7 +35,10 @@ const requiredDate = optionalDate.refine((date) => date !== "", {
   message: 'Informe a data no formato "AAAA-MM-DD".',
 });
 
-/** A link that leaves the site: empty (no link) or an absolute http(s) URL, so a typo never becomes a relative link. */
+/**
+ * Um link que sai do site: vazio (sem link) ou uma URL http(s) absoluta, para que um erro de digitação nunca vire um
+ * link relativo.
+ */
 const externalUrl = text.refine(
   (url) => url === "" || /^https?:\/\//i.test(url),
   {
@@ -44,7 +47,7 @@ const externalUrl = text.refine(
   },
 );
 
-/** Like `externalUrl`, but also allows e-mail links. */
+/** Como `externalUrl`, mas também aceita links de e-mail. */
 const contactUrl = text.refine(
   (url) => url === "" || /^(https?:\/\/|mailto:)/i.test(url),
   {
@@ -53,7 +56,7 @@ const contactUrl = text.refine(
   },
 );
 
-/** An image in `public/` (starting with "/") or an external one. */
+/** Uma imagem em `public/` (começando com "/") ou externa. */
 const image = text.refine(
   (src) => src === "" || src.startsWith("/") || /^https?:\/\//i.test(src),
   {
@@ -73,13 +76,14 @@ const title = z.string().trim().min(1, "Informe o título.");
 
 const link = z.object({ label: text, url: contactUrl });
 
-/** Every collection can hold a file back with `published: false` or `draft: true`. */
+/** Toda coleção pode segurar um arquivo com `published: false` ou `draft: true`. */
 const publication = {
   published: z.boolean().default(true),
   draft: z.boolean().default(false),
 };
 
-// Event times are typed by hand ("9:00", "09:00h", "08h às 18h"); rewrite every time in them as HH:MM.
+// Os horários dos eventos são digitados à mão ("9:00", "09:00h", "08h às 18h"); reescreve cada horário neles como
+// HH:MM.
 export const clockTime = (value: string): string =>
   value.replace(
     /\b(\d{1,2})\s*(?::|h)\s*(\d{2})?\s*h?\b/gi,
@@ -96,7 +100,7 @@ export const eventoSchema = z.object({
   organizer: text,
   image,
   url: externalUrl,
-  /** "past" or "upcoming" overrides the date; empty lets the date decide. */
+  /** "past" ou "upcoming" sobrepõe a data; vazio deixa a data decidir. */
   status: z
     .enum(["", "upcoming", "past"], {
       message: 'Use "upcoming", "past" ou deixe vazio.',
@@ -245,10 +249,13 @@ export const paginaAcademicaSchema = z.object({
   source_url: externalUrl,
 });
 
-/** An approved mural contribution, written by `scripts/mural-approve.ts`; position and size are in board units. */
+/**
+ * Uma contribuição aprovada do mural, escrita por `scripts/mural-approve.ts`; posição e tamanho estão em unidades do
+ * quadro.
+ */
 export const contribuicaoSchema = z.object({
   name: title,
-  /** Year the author entered the course. */
+  /** Ano em que o autor ingressou no curso. */
   turma: z.string().regex(/^\d{4}$/),
   image: z.string().startsWith("/images/mural/"),
   x: z.number(),
@@ -256,9 +263,12 @@ export const contribuicaoSchema = z.object({
   width: z.number().positive(),
   height: z.number().positive(),
   date: requiredDate,
-  /** Code from the Netlify notification email; with `submission`, it lets a moderator remove the contribution later. */
+  /**
+   * Código do e-mail de aviso do Netlify; junto com `submission`, permite que um moderador remova a contribuição
+   * depois.
+   */
   code: z.string(),
-  /** Netlify submission ID. */
+  /** ID do envio no Netlify. */
   submission: z.string(),
 });
 

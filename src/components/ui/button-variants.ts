@@ -1,6 +1,6 @@
 import { cva } from "class-variance-authority";
 
-/** Shared by the Button component (React islands) and plain links styled as buttons in Astro pages. */
+/** Compartilhado pelo componente Button (ilhas React) e por links comuns estilizados como botões nas páginas Astro. */
 export const buttonVariants = cva(
   "inline-flex cursor-pointer items-center justify-center gap-2 text-sm font-medium whitespace-nowrap transition-colors focus-visible:ring-1 focus-visible:ring-accent focus-visible:outline-none disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {

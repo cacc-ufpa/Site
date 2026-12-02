@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { RevealShape } from "@/scripts/reveal-shape";
 
-/** Deterministic stand-in for Math.random, cycling through a fixed sequence. */
+/** Substituto determinístico de Math.random, que percorre uma sequência fixa. */
 const sequence = (...values: number[]) => {
   let i = 0;
   return () => values[i++ % values.length]!;

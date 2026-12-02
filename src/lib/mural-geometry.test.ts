@@ -31,7 +31,7 @@ const rect = (x: number, y: number, width = 100, height = 100) => ({
 });
 const board = { width: MIN_BOARD_WIDTH, height: BOARD_HEIGHT };
 
-/** Tiles the whole minimum board with 300×300 contributions, leaving no free spot. */
+/** Preenche todo o quadro mínimo com contribuições de 300×300, sem deixar lugar livre. */
 const fullBoard = () => {
   const tiles = [];
   for (let y = 0; y < BOARD_HEIGHT; y += 300) {

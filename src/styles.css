@@ -27,28 +27,30 @@
   --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* Page background and text. */
+  /* Fundo e texto da página. */
   --color-ink: #121212;
   --color-paper: #f2f2f2;
-  /* Reserved for action and highlight (taken from the CACC mascot); labels and secondary text stay gray. */
+  /* Reservada para ação e destaque (tirada do mascote do CACC); rótulos e textos secundários continuam cinza. */
   --color-accent: #c298f0;
-  /* Labels, metadata and secondary messages. */
+  /* Rótulos, metadados e mensagens secundárias. */
   --color-muted: #a3a3a3;
-  /* Solid surfaces one step above the page: notices, image backdrops. */
+  /* Superfícies sólidas um nível acima da página: avisos, fundos de imagem. */
   --color-card: oklch(0.2 0 0);
-  /* A step further: secondary buttons, code blocks, placeholder art. */
+  /* Um nível acima: botões secundários, blocos de código, arte de placeholder. */
   --color-deep: oklch(0.24 0 0);
   --color-border: #ffffff22;
-  /* Rules between content (headings, list rows, footer): kept faint so they separate without drawing the eye. */
+  /* Linhas entre conteúdos (títulos, linhas de lista, rodapé): discretas, para separar sem chamar a atenção. */
   --color-divider: color-mix(in oklab, var(--color-paper) 12%, transparent);
-  /* Invalid form fields. */
+  /* Campos de formulário inválidos. */
   --color-destructive: oklch(0.577 0.245 27.325);
-  /* Whiteboard surface shared by the mural and the drawing tools; it stays light on the dark site. */
+  /*
+   * Superfície de quadro branco compartilhada pelo mural e pelas ferramentas de desenho; continua clara no site escuro.
+   */
   --color-whiteboard: #f6f6f2;
 
   --animate-arrow-through: arrow-through 0.45s ease-in-out;
   --animate-float: float 5s ease-in-out infinite;
-  /* The arrow leaves through its tip and comes back from its tail, as if passing through the button. */
+  /* A seta sai pela ponta e volta pela cauda, como se atravessasse o botão. */
   @keyframes arrow-through {
     45% {
       translate: 0.7em -0.7em;
@@ -82,7 +84,7 @@
     var(--color-ink),
     oklch(0.23 0 0)
   );
-  /* The accent marks highlights, so only the project of the month gets an accent-tinted card. */
+  /* A cor de destaque marca destaques, então só o projeto do mês ganha um card tingido com ela. */
   --project-gradient-featured: linear-gradient(
     135deg,
     var(--color-ink),
@@ -146,11 +148,14 @@
   padding: 0.2rem 0.45rem;
   display: inline-block;
 }
-/* Card body: one gray step above the page background. */
+/* Corpo do card: um tom de cinza acima do fundo da página. */
 @utility card-surface {
   background-color: color-mix(in oklab, var(--color-paper) 5%, transparent);
 }
-/* Scroll-driven, so browsers without support (and reduced-motion users) simply show the content. */
+/*
+ * Guiado pela rolagem, então navegadores sem suporte (e quem prefere movimento reduzido) simplesmente mostram o
+ * conteúdo.
+ */
 @utility reveal {
   @supports (animation-timeline: view()) {
     animation: reveal ease-out both;
@@ -165,8 +170,9 @@
   }
 }
 /*
- * DecodeText: until it decodes, the text is transparent rather than hidden, so it stays in the accessibility tree.
- * The delayed animation shows it anyway when JavaScript never runs. Reduced motion and print show it right away.
+ * DecodeText: até decodificar, o texto fica transparente em vez de oculto, para continuar na árvore de acessibilidade.
+ * A animação com atraso o mostra de qualquer forma quando o JavaScript nunca roda. Movimento reduzido e impressão o
+ * mostram na hora.
  */
 @media screen and (prefers-reduced-motion: no-preference) {
   [data-decode="pending"] {
@@ -183,8 +189,8 @@
   }
 }
 /*
- * A scrambled character keeps the real one's width: the real character is laid out but hidden, and the glyph is drawn
- * over it, centered, so the title never reflows while decoding.
+ * Um caractere embaralhado mantém a largura do real: o caractere real ocupa o layout, mas fica oculto, e o glifo é
+ * desenhado por cima, centralizado, para que o título nunca mude de layout ao decodificar.
  */
 .decode-glyph {
   position: relative;
@@ -200,7 +206,7 @@
   justify-content: center;
   opacity: 0.55;
 }
-/* Page change: the old page fades out quickly and the new one fades in while rising, like the scroll reveal. */
+/* Troca de página: a página antiga some rápido e a nova aparece enquanto sobe, como o reveal da rolagem. */
 ::view-transition-old(root) {
   animation: page-out 150ms ease-in both;
 }
@@ -208,8 +214,8 @@
   animation: page-in 250ms ease-out both;
 }
 /*
- * The home cover is full-bleed from the top of the viewport: rising with the page would open a dark strip above
- * the image that then closes. It gets its own transition, so it only fades in place.
+ * A capa da página inicial ocupa a largura toda a partir do topo da viewport: subir junto com a página abriria uma
+ * faixa escura acima da imagem, que depois se fecharia. Ela tem a sua própria transição, então só aparece no lugar.
  */
 .home-cover {
   view-transition-name: home-cover;
@@ -221,13 +227,17 @@
   animation: page-fade-in 250ms ease-out both;
 }
 /*
- * Transition layers stack old-page names first and new-only names after them, so the cover (new-only when arriving
- * home) would be drawn over the header for the whole transition. Pin the header on top.
+ * As camadas de transição empilham primeiro os nomes da página antiga e depois os que só existem na nova, então a capa
+ * (só na nova ao chegar à página inicial) seria desenhada sobre o cabeçalho durante toda a transição. Fixa o cabeçalho
+ * por cima.
  */
 ::view-transition-group(site-header) {
   z-index: 1;
 }
-/* The active nav link's underline keeps one name across pages, so the transition slides it to the new link. */
+/*
+ * O sublinhado do link ativo da navegação mantém um único nome entre as páginas, para que a transição o deslize até o
+ * novo link.
+ */
 .nav-underline {
   view-transition-name: nav-underline;
 }
@@ -339,7 +349,10 @@
   }
 }
 
-/* Its own view-transition name takes the header out of the page snapshot, so it stays still while pages change. */
+/*
+ * Um nome de view transition próprio tira o cabeçalho do snapshot da página, então ele fica parado enquanto as páginas
+ * mudam.
+ */
 .site-header {
   position: sticky;
   top: 0;
@@ -372,7 +385,10 @@
   border-color: var(--color-border);
   box-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.6);
 }
-/* Slides away while scrolling down; keyboard focus inside the bar brings it back (a clicked link keeps plain focus, so :focus-within would pin it). */
+/*
+ * Desliza para fora ao rolar para baixo; o foco do teclado dentro da barra a traz de volta (um link clicado mantém o
+ * foco simples, então :focus-within a deixaria fixa).
+ */
 .site-header[data-hidden] .site-header-bar:not(:has(:focus-visible)) {
   translate: 0 calc(-100% - var(--header-float));
   box-shadow: none;
@@ -382,8 +398,8 @@
   margin-inline: auto;
   background-color: var(--color-ink);
 }
-/* Lifts the hero mascot off its background image. */
-/* A dark halo hugging each letter, so body text stays legible over the revealed bits. */
+/* Destaca o mascote do hero da imagem de fundo. */
+/* Um halo escuro rente a cada letra, para que o texto continue legível sobre os bits revelados. */
 .hero-text-halo {
   text-shadow:
     0 0 6px var(--color-ink),
@@ -400,7 +416,7 @@
   background: var(--project-gradient-featured);
   --spot-color: var(--color-accent);
 }
-/* Spotlight that follows the pointer; --spot-x/--spot-y are set on pointermove. */
+/* Spotlight que segue o ponteiro; --spot-x/--spot-y são definidos no pointermove. */
 @property --spot-x {
   syntax: "<length-percentage>";
   inherits: true;
@@ -413,17 +429,19 @@
 }
 .card-spotlight {
   position: relative;
-  /* Registered properties can be transitioned, so the glow eases after the pointer. Kept short: a longer trail
-     leaves the circle visibly behind a fast-moving cursor. */
+  /*
+   * Propriedades registradas podem ter transição, então o brilho acompanha o ponteiro com suavidade. Curta de
+   * propósito: um rastro mais longo deixa o círculo visivelmente para trás de um cursor rápido.
+   */
   transition:
     --spot-x 0.15s ease-out,
     --spot-y 0.15s ease-out;
 }
 /*
- * Drawn over the content: card bodies have their own background, which would hide a glow placed behind them.
- * A glow this faint spans only a few 8-bit color levels, so a plain gradient shows rings. Instead, a solid layer
- * with fine noise is cut by a smoothstep-shaped mask: the noise dithers the rings away, and because the mask also
- * scales it, there is no grain where there is no glow.
+ * Desenhado sobre o conteúdo: os corpos dos cards têm fundo próprio, que esconderia um brilho colocado atrás deles. Um
+ * brilho tão fraco abrange só alguns níveis de cor de 8 bits, então um gradiente simples mostra anéis. Em vez disso,
+ * uma camada sólida com ruído fino é recortada por uma máscara em forma de smoothstep: o ruído dilui os anéis, e como a
+ * máscara também o escala, não há granulado onde não há brilho.
  */
 .card-spotlight::after {
   content: "";
@@ -454,19 +472,22 @@
 .card-spotlight:hover::after {
   opacity: 0.075;
 }
-/* Kept faint because it sits behind the footer text. The grid wraps top to bottom, so those edges fade out to hide cells jumping across. */
+/*
+ * Discreto porque fica atrás do texto do rodapé. A grade dá a volta de cima para baixo, então essas bordas se apagam
+ * para esconder células pulando de um lado para o outro.
+ */
 .life-background {
   opacity: 0.22;
   mask-image: linear-gradient(transparent, black 20%, black 80%, transparent);
 }
-/* Both hero bit layers fade out under the header so the nav links stay legible. */
+/* As duas camadas de bits do hero se apagam sob o cabeçalho para que os links da navegação continuem legíveis. */
 .home-cover {
   --below-header-fade: linear-gradient(
     transparent var(--header-h),
     black calc(var(--header-h) * 2.5)
   );
 }
-/* Dimmed toward the center, where the mascot and text sit, so it frames the content instead of running through it. */
+/* Escurecido em direção ao centro, onde ficam o mascote e o texto, para emoldurar o conteúdo em vez de atravessá-lo. */
 .binary-rain-background {
   opacity: 0.45;
   mask-image:
@@ -474,7 +495,7 @@
     var(--below-header-fade);
   mask-composite: intersect;
 }
-/* Not dimmed at the center: the pointer decides where bits show. */
+/* Sem escurecer no centro: o ponteiro decide onde os bits aparecem. */
 .bit-reveal {
   mask-image: var(--below-header-fade);
 }

@@ -9,7 +9,7 @@ import {
   oportunidadeSchema,
 } from "@/lib/schemas";
 
-/** The fields a parse rejected, by path. */
+/** Os campos que uma validação rejeitou, por caminho. */
 const rejected = (result: z.ZodSafeParseResult<unknown>) =>
   result.error?.issues.map((issue) => issue.path.join(".")) ?? [];
 

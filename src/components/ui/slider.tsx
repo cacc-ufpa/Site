@@ -2,7 +2,7 @@ import { Slider as SliderPrimitive } from "@base-ui/react/slider";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
-/** Single-thumb slider; `value` and `onValueChange` take a plain number. */
+/** Slider de um único controle; `value` e `onValueChange` usam um número simples. */
 export function Slider({
   className,
   ...props

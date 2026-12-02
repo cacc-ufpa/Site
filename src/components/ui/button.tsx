@@ -3,7 +3,7 @@ import type { VariantProps } from "class-variance-authority";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { cn } from "@/lib/utils";
 
-/** Button for React islands; Astro pages put `buttonVariants` on their links directly. */
+/** Botão para ilhas React; as páginas Astro aplicam `buttonVariants` direto nos seus links. */
 export function Button({
   className,
   variant,

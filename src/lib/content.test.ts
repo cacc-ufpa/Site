@@ -13,7 +13,7 @@ import {
 
 describe("today", () => {
   it("uses Belém's date even when UTC is already on the next day", () => {
-    // 22:00 in Belém (UTC-3) is 01:00 UTC on the next day.
+    // 22:00 em Belém (UTC-3) é 01:00 UTC do dia seguinte.
     expect(today(new Date("2026-12-02T01:00:00Z"))).toBe("2026-12-01");
   });
 

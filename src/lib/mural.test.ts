@@ -3,7 +3,7 @@ import { boardFor, canPlace } from "@/lib/mural-geometry";
 import { readApproved } from "../../scripts/mural-files";
 
 describe("approved contributions", () => {
-  // Runs in CI on every push, so a commit that makes two contributions collide fails before it goes live.
+  // Roda no CI a cada push, então um commit que faz duas contribuições colidirem falha antes de ir ao ar.
   it("fit the board without overlapping each other", async () => {
     const contributions = await readApproved();
     const board = boardFor(contributions);

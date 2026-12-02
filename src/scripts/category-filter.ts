@@ -1,6 +1,7 @@
 /**
- * Filters for CategoryFilter.astro: chips pick a category, an optional check box keeps only open items, and a notice
- * replaces the list when nothing matches. Every item is in the page already; filtering only shows and hides them.
+ * Filtros do CategoryFilter.astro: os chips escolhem uma categoria, uma caixa de seleção opcional mantém só os itens
+ * abertos e um aviso substitui a lista quando nada corresponde. Todos os itens já estão na página; filtrar só os mostra
+ * e esconde.
  */
 export function initCategoryFilters(): () => void {
   const cleanups = [
@@ -21,7 +22,8 @@ export function initCategoryFilters(): () => void {
         const visible =
           (selected === all || item.dataset["category"] === selected) &&
           (!openOnly?.checked || item.dataset["open"] === "true");
-        // Inline style, because the items are `display: contents` wrappers, which the `hidden` attribute can't hide.
+        // Estilo inline, porque os itens são wrappers com `display: contents`, que o atributo `hidden` não consegue
+        // esconder.
         item.style.display = visible ? "" : "none";
         if (visible) shown++;
       }

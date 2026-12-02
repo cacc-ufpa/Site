@@ -61,8 +61,10 @@ async function readPixels(file: File): Promise<Pixels> {
   };
 }
 
-/** Upload with a live whiteboard-style preview of the converted contribution. Everything runs in the browser. */
-/** `header` sits atop the controls column, level with the top of the board. */
+/**
+ * Envio de imagem com uma prévia ao vivo, no estilo quadro branco, da contribuição convertida. Tudo roda no navegador.
+ */
+/** `header` fica no topo da coluna de controles, alinhado com o topo do quadro. */
 export function WhiteboardConverter({ header }: { header?: ReactNode }) {
   const [image, setImage] = useState<PreparedImage | null>(null);
   const [originalUrl, setOriginalUrl] = useState<string | null>(null);

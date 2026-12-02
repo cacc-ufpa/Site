@@ -15,7 +15,7 @@ type Rgba = [number, number, number, number];
 const WHITE: Rgba = [255, 255, 255, 255];
 const BLACK: Rgba = [0, 0, 0, 255];
 
-/** Square image filled with `background`, with a centered square of `ink`. */
+/** Imagem quadrada preenchida com `background`, com um quadrado central de `ink`. */
 function squareOn(
   size: number,
   inner: number,
@@ -34,7 +34,10 @@ function squareOn(
   return { data, width: size, height: size };
 }
 
-/** Square image of `background` with a centered ring of `ink`, `ring` pixels thick, around a `fill` core. */
+/**
+ * Imagem quadrada de `background` com um anel central de `ink`, com `ring` pixels de espessura, em volta de um miolo de
+ * `fill`.
+ */
 function ringOn(
   size: number,
   ring: number,

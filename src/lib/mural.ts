@@ -1,15 +1,21 @@
 import type { Rect } from "@/lib/mural-geometry";
 
-/** An approved contribution as the board shows it: the converted image and where its author placed it, in board units. */
+/**
+ * Uma contribuição aprovada como o quadro a mostra: a imagem convertida e onde o autor a posicionou, em unidades do
+ * quadro.
+ */
 export interface Contribution extends Rect {
   slug: string;
   name: string;
-  /** Year the author entered the course. */
+  /** Ano em que o autor ingressou no curso. */
   turma: string;
   image: string;
 }
 
-/** Contribution on its way from "Deixar minha marca" to the board. Kept in memory: it survives page changes within the site (ClientRouter), not a reload. */
+/**
+ * Contribuição a caminho de "Deixar minha marca" até o quadro. Guardada na memória: sobrevive a trocas de página dentro
+ * do site (ClientRouter), mas não a um recarregamento.
+ */
 export interface Draft {
   png: Blob;
   url: string;

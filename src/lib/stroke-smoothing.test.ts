@@ -14,7 +14,7 @@ describe("pullBrush", () => {
   });
 
   it("flattens tremor along a straight stroke", () => {
-    // A horizontal mouse stroke with ±3 px of vertical jitter.
+    // Um traço horizontal de mouse com ±3 px de tremor vertical.
     const samples: Point[] = Array.from({ length: 200 }, (_, i) => ({
       x: i * 2,
       y: i % 2 ? 3 : -3,

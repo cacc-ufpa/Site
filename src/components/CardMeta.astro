@@ -5,7 +5,7 @@ import { dataPtBr } from "@/lib/content";
 
 const HIGHLIGHT_LABEL = "font-semibold normal-case text-accent";
 
-// Only the label is highlighted so the date stays gray; list rows light up the whole row on hover instead.
+// Só o rótulo é destacado, para que a data continue cinza; as linhas de lista destacam a linha inteira no hover.
 const STYLES = {
   none: { row: "text-xs", label: "" },
   hover: {
@@ -15,7 +15,7 @@ const STYLES = {
   always: { row: "text-sm", label: HIGHLIGHT_LABEL },
 };
 
-/** Line above a title: icon and label on the left, DD/MM/YYYY date on the right. */
+/** Linha acima de um título: ícone e rótulo à esquerda, data DD/MM/AAAA à direita. */
 interface Props {
   label: string;
   icon?: LucideIcon;
@@ -44,7 +44,7 @@ const {
       STYLES[highlight].label,
     ]}
   >
-    {/* Sized in em so icons follow the row, which is larger on cards than on detail pages. */}
+    {/* Dimensionado em em para que os ícones acompanhem a linha, que é maior nos cards do que nas páginas de detalhe. */}
     <Icon aria-hidden="true" className="size-[1.15em] shrink-0" />
     {label}
   </span>

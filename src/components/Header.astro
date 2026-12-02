@@ -29,7 +29,8 @@ const isActive = (href: string) =>
           >
             <span class="relative">
               {label}
-              {/* Keeps one view-transition name across pages, so the page change slides it to the new link. */}
+              {/* Mantém um único nome de view transition entre as páginas, para que a troca de página o deslize até o
+                  novo link. */}
               {isActive(href) && (
                 <span
                   aria-hidden="true"

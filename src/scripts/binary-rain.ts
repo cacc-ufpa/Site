@@ -1,20 +1,29 @@
-/** A cell's brightness is multiplied by this every step, so each drop leaves a fading trail. */
+/** O brilho de uma célula é multiplicado por este valor a cada passo, então cada gota deixa um rastro que se apaga. */
 const TRAIL_DECAY = 0.88;
-/** Chance per step that a lit cell flips its digit, so trails flicker like live data instead of standing still. */
+/**
+ * Chance, por passo, de uma célula acesa trocar o dígito, para que os rastros pisquem como dados ao vivo em vez de
+ * ficarem parados.
+ */
 const FLIP_CHANCE = 0.03;
-/** Rows a drop falls per step; each column gets its own speed so they don't march in lockstep. */
+/** Linhas que uma gota cai por passo; cada coluna tem a sua velocidade para que não marchem em sincronia. */
 const MIN_SPEED = 0.25;
 const MAX_SPEED = 0.8;
-/** Longest wait above the top before a column falls again, as a share of the grid height; shorter means denser rain. */
+/**
+ * Maior espera acima do topo antes de uma coluna cair de novo, como fração da altura da grade; menor significa chuva
+ * mais densa.
+ */
 const MAX_WAIT = 0.3;
 
-/** Columns of 0s and 1s falling down a grid, each drop leaving a fading trail. */
+/** Colunas de 0s e 1s caindo por uma grade, cada gota deixando um rastro que se apaga. */
 export class BinaryRain {
-  /** 1 where a drop just passed, decaying toward 0 behind it. */
+  /** 1 onde uma gota acabou de passar, decaindo para 0 atrás dela. */
   readonly brightness: Float32Array;
-  /** Every cell keeps the last digit that fell through it (random at first), so dark cells still hold hidden bits. */
+  /**
+   * Cada célula guarda o último dígito que caiu por ela (aleatório no início), então células escuras ainda guardam bits
+   * ocultos.
+   */
   readonly digits: Uint8Array;
-  /** Row of each column's drop; negative while the column waits above the top to fall again. */
+  /** Linha da gota de cada coluna; negativa enquanto a coluna espera acima do topo para cair de novo. */
   readonly heads: Float32Array;
   readonly speeds: Float32Array;
 
@@ -30,7 +39,8 @@ export class BinaryRain {
     for (let i = 0; i < this.digits.length; i++)
       this.digits[i] = random() < 0.5 ? 0 : 1;
     for (let col = 0; col < cols; col++) {
-      // Spread over twice the height so drops start at different points instead of all entering at the top.
+      // Espalhadas pelo dobro da altura para que as gotas comecem em pontos diferentes em vez de todas entrarem pelo
+      // topo.
       this.heads[col] = random() * rows * 2 - rows;
       this.speeds[col] = this.randomSpeed();
     }

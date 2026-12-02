@@ -1,4 +1,4 @@
-/** RGBA pixels laid out like the Canvas API's ImageData, without depending on the DOM. */
+/** Pixels RGBA organizados como o ImageData da Canvas API, sem depender do DOM. */
 export interface Pixels {
   data: Uint8ClampedArray;
   width: number;
@@ -12,7 +12,7 @@ export interface Marker {
   rgb: readonly [number, number, number];
 }
 
-/** Whiteboard marker colors every contribution is reduced to, so the mural reads as one board. */
+/** Cores de marcador de quadro branco às quais toda contribuição é reduzida, para que o mural pareça um só quadro. */
 export const MARKERS: readonly Marker[] = [
   { name: "Preto", rgb: [31, 31, 36] },
   { name: "Azul", rgb: [30, 91, 214] },
@@ -26,15 +26,21 @@ export const MARKERS: readonly Marker[] = [
 
 export const markerColor = (marker: Marker) => `rgb(${marker.rgb.join(" ")})`;
 
-/** `drawing`: keep the artwork, drop its background and snap colors to markers. `outline`: trace edges, for photos and ready-made images. */
+/**
+ * `drawing`: mantém o desenho, remove o fundo e ajusta as cores aos marcadores. `outline`: traça as bordas, para fotos
+ * e imagens prontas.
+ */
 export type ConversionMode = "drawing" | "outline";
 
-/** `palette` picks the closest marker per pixel; a number paints every stroke with that index of {@link MARKERS}. */
+/**
+ * `palette` escolhe o marcador mais próximo para cada pixel; um número pinta todos os traços com esse índice de {@link
+ * MARKERS}.
+ */
 export type Ink = "palette" | number;
 
 export interface ConversionOptions {
   mode: ConversionMode;
-  /** 0–100. Drawing: how aggressively the background is removed. Outline: how much detail becomes a line. */
+  /** 0–100. Desenho: quão agressivamente o fundo é removido. Contorno: quanto detalhe vira linha. */
   level: number;
   ink: Ink;
 }
@@ -44,17 +50,17 @@ export const DEFAULT_LEVEL: Record<ConversionMode, number> = {
   outline: 50,
 };
 
-/** Longest side, in pixels, an upload is scaled down to before conversion. */
+/** Maior lado, em pixels, para o qual uma imagem enviada é reduzida antes da conversão. */
 export const MAX_SIDE = 1024;
 export const MAX_UPLOAD_BYTES = 8 * 1024 * 1024;
-/** SVG is left out on purpose: it can carry scripts. */
+/** SVG fica de fora de propósito: ele pode conter scripts. */
 export const ACCEPTED_UPLOAD_TYPES = [
   "image/png",
   "image/jpeg",
   "image/webp",
 ] as const;
 
-/** Error message to show the student, or null when the file can be converted. */
+/** Mensagem de erro para mostrar ao estudante, ou null quando o arquivo pode ser convertido. */
 export function validateUpload(file: {
   type: string;
   size: number;
@@ -86,7 +92,7 @@ const SRGB_TO_LINEAR = Float32Array.from({ length: 256 }, (_, i) => {
 const labF = (t: number) =>
   t > 216 / 24389 ? Math.cbrt(t) : ((24389 / 27) * t + 16) / 116;
 
-/** CIELAB (D65), so color distances follow what the eye sees rather than raw RGB. */
+/** CIELAB (D65), para que as distâncias de cor sigam o que o olho vê, e não o RGB cru. */
 export function rgbToLab(r: number, g: number, b: number): Lab {
   const R = SRGB_TO_LINEAR[Math.round(r)]!;
   const G = SRGB_TO_LINEAR[Math.round(g)]!;
@@ -111,9 +117,12 @@ const toOklab = (r: number, g: number, b: number) => {
   };
 };
 
-/** OKLab chroma below which a pixel reads as gray (pencil, anti-aliased black, paper shadow) and takes the black marker. */
+/**
+ * Croma OKLab abaixo do qual um pixel parece cinza (lápis, preto com antialiasing, sombra do papel) e recebe o marcador
+ * preto.
+ */
 const MIN_HUE_CHROMA = 0.04;
-/** Lightness only separates markers of similar hue (brown from orange), so it must not outweigh the hue. */
+/** A luminosidade só separa marcadores de matiz parecida (marrom de laranja), então não pode pesar mais que a matiz. */
 const LIGHTNESS_WEIGHT = 0.3;
 
 const BLACK_MARKER = MARKERS.findIndex((m) => m.name === "Preto");
@@ -125,9 +134,9 @@ const HUED_MARKERS = MARKERS.flatMap((m, index) => {
 });
 
 /**
- * Colored pixels pick their marker by hue, whatever their chroma or lightness, so muted and pastel tones keep their color
- * instead of collapsing into black. OKLab rather than CIELAB because CIELAB's hue bends blues toward purple, which put
- * the CACC mascot's purples halfway between the blue and purple markers.
+ * Pixels coloridos escolhem o marcador pela matiz, qualquer que seja o croma ou a luminosidade, para que tons apagados
+ * e pastéis mantenham a cor em vez de virar preto. OKLab em vez de CIELAB porque a matiz em CIELAB puxa azuis para o
+ * roxo, o que deixava os roxos do mascote do CACC no meio do caminho entre os marcadores azul e roxo.
  */
 export function nearestMarker(r: number, g: number, b: number): number {
   const color = toOklab(r, g, b);
@@ -149,16 +158,16 @@ export function nearestMarker(r: number, g: number, b: number): number {
   return best;
 }
 
-/** Per-image work that doesn't depend on the options, done once so slider changes stay fast. */
+/** Trabalho por imagem que não depende das opções, feito uma vez para que as mudanças no slider continuem rápidas. */
 export interface PreparedImage {
   width: number;
   height: number;
-  /** L, a, b per pixel, composited over white. */
+  /** L, a, b por pixel, compostos sobre branco. */
   lab: Float32Array;
   alpha: Uint8Array;
-  /** Index into {@link MARKERS} closest to each pixel. */
+  /** Índice em {@link MARKERS} mais próximo de cada pixel. */
   marker: Uint8Array;
-  /** Dominant border color, or null when the border is already transparent (a cut-out PNG). */
+  /** Cor dominante da borda, ou null quando a borda já é transparente (um PNG recortado). */
   background: Lab | null;
 }
 
@@ -193,7 +202,7 @@ export function prepareImage({ data, width, height }: Pixels): PreparedImage {
   };
 }
 
-/** Median of the opaque border pixels: paper of a scan, or the flat canvas color of digital art. */
+/** Mediana dos pixels opacos da borda: o papel de um scan ou a cor lisa do canvas de uma arte digital. */
 function estimateBackground(
   lab: Float32Array,
   alpha: Uint8Array,
@@ -215,13 +224,16 @@ function estimateBackground(
   return [median(0), median(1), median(2)];
 }
 
-/** Width, in color-distance units, of the soft edge between removed and kept pixels, so strokes don't look jagged. */
+/**
+ * Largura, em unidades de distância de cor, da borda suave entre pixels removidos e mantidos, para que os traços não
+ * fiquem serrilhados.
+ */
 const FEATHER = 8;
 const OUTLINE_FEATHER = 12;
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
-/** RGBA result with a transparent background, ready to be drawn on the board. */
+/** Resultado RGBA com fundo transparente, pronto para ser desenhado no quadro. */
 export function convertToWhiteboard(
   image: PreparedImage,
   { mode, level, ink }: ConversionOptions,
@@ -242,13 +254,16 @@ export function convertToWhiteboard(
 }
 
 /**
- * Background-like pixels enclosed by strokes are only removed this close to the background: paper showing through a
- * closed stroke (inside an "o", a face) goes, a light fill stays. Fixed rather than tied to the level so pastel fills
- * survive however aggressive the removal is.
+ * Pixels parecidos com o fundo cercados por traços só são removidos quando estão bem próximos do fundo: o papel
+ * aparecendo dentro de um traço fechado (dentro de um "o", de um rosto) sai, um preenchimento claro fica. Fixo em vez
+ * de ligado ao nível, para que preenchimentos pastéis sobrevivam por mais agressiva que seja a remoção.
  */
 const PAPER_TOLERANCE = 12;
 
-/** Only background reachable from the image border follows the level, so light fills inside a closed outline stay. */
+/**
+ * Só o fundo alcançável a partir da borda da imagem segue o nível, para que preenchimentos claros dentro de um contorno
+ * fechado fiquem.
+ */
 function drawingCoverage(
   { lab, alpha, background, width, height }: PreparedImage,
   level: number,
@@ -299,7 +314,10 @@ function drawingCoverage(
   return coverage;
 }
 
-/** Sobel edges on a slightly blurred lightness channel; the blur keeps photo noise and JPEG artifacts from becoming lines. */
+/**
+ * Bordas de Sobel em um canal de luminosidade levemente desfocado; o desfoque impede que ruído de foto e artefatos de
+ * JPEG virem linhas.
+ */
 function outlineCoverage(
   { lab, width, height }: PreparedImage,
   level: number,
@@ -349,7 +367,7 @@ function outlineCoverage(
   return coverage;
 }
 
-/** An edge pixel sits between two regions; the darker side is the stroke whose color the line should take. */
+/** Um pixel de borda fica entre duas regiões; o lado mais escuro é o traço cuja cor a linha deve receber. */
 function darkestNeighbor(
   { lab, width, height }: PreparedImage,
   index: number,
@@ -369,7 +387,7 @@ function darkestNeighbor(
   return darkest;
 }
 
-/** Bounding box of the visible pixels, so a contribution takes only the room it needs on the mural. */
+/** Caixa delimitadora dos pixels visíveis, para que uma contribuição ocupe só o espaço de que precisa no mural. */
 export function trimBounds({
   data,
   width,

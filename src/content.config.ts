@@ -16,8 +16,8 @@ import {
 } from "@/lib/schemas";
 
 /**
- * Reads `content/<folder>/*.md`. Templates end in `.md.example`, so they never match. The id is the file name as
- * written, which keeps the URLs of articles (`/noticias/<file>`) unchanged.
+ * Lê `content/<pasta>/*.md`. Os modelos terminam em `.md.example`, então nunca entram. O id é o nome do arquivo como
+ * foi escrito, o que mantém as URLs dos artigos (`/noticias/<arquivo>`) inalteradas.
  */
 const markdown = (folder: string, pattern = "*.md") =>
   glob({

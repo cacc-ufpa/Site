@@ -1,8 +1,8 @@
-// Approves one mural submission from Netlify Forms: downloads it, re-encodes the image, places it (moving it to the
-// nearest free spot if another approved contribution took the area first) and writes the files the site reads.
-// Run by .github/workflows/mural-approve.yml; plain Node runs this TypeScript directly (Node 24+).
+// Aprova um envio do mural no Netlify Forms: baixa o envio, recodifica a imagem, posiciona a contribuição (movendo-a
+// para o lugar livre mais próximo se outra contribuição aprovada ocupou a área antes) e escreve os arquivos que o site
+// lê. Executado por .github/workflows/mural-approve.yml; o Node puro roda este TypeScript diretamente (Node 24+).
 //
-//   NETLIFY_AUTH_TOKEN=… NETLIFY_SITE_ID=… node scripts/mural-approve.ts <code-or-submission-id>
+//   NETLIFY_AUTH_TOKEN=… NETLIFY_SITE_ID=… node scripts/mural-approve.ts <código-ou-id-do-envio>
 
 import { existsSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
@@ -64,7 +64,7 @@ async function findSubmission(reference: string): Promise<NetlifySubmission> {
   }
 }
 
-/** File fields arrive as an object with a temporary download URL. */
+/** Campos de arquivo chegam como um objeto com uma URL de download temporária. */
 function fileUrl(field: unknown): string {
   if (field && typeof field === "object" && "url" in field)
     return String(field.url);
@@ -73,7 +73,7 @@ function fileUrl(field: unknown): string {
 
 async function download(url: string): Promise<Buffer> {
   let response = await fetch(url);
-  // Signed storage URLs reject an Authorization header; Netlify-hosted ones need it.
+  // URLs assinadas de armazenamento rejeitam o cabeçalho Authorization; as hospedadas no Netlify precisam dele.
   if (response.status === 401 || response.status === 403) {
     response = await fetch(url, {
       headers: { Authorization: `Bearer ${requireEnv("NETLIFY_AUTH_TOKEN")}` },
@@ -98,7 +98,7 @@ export interface Approval {
   moved: boolean;
 }
 
-/** Turns a submission into content/mural/<slug>.md and public/images/mural/<slug>.png. */
+/** Transforma um envio em content/mural/<slug>.md e public/images/mural/<slug>.png. */
 export async function approve(
   submission: NetlifySubmission,
   image: Buffer,
@@ -128,7 +128,7 @@ export async function approve(
   const mdPath = contentPath(slug);
   if (existsSync(mdPath)) throw new Error(`Already approved: ${slug}`);
 
-  // Re-encoding drops whatever the browser sent besides pixels (metadata, extra chunks) and caps the size.
+  // A recodificação descarta o que o navegador enviou além dos pixels (metadados, chunks extras) e limita o tamanho.
   const { data: png, info } = await sharp(image)
     .resize({
       width: MAX_SIDE,
@@ -145,7 +145,7 @@ export async function approve(
   await mkdir(IMAGE_DIR, { recursive: true });
   await mkdir(CONTENT_DIR, { recursive: true });
   await writeFile(imagePath(slug), png);
-  // JSON strings are valid YAML double-quoted scalars, which keeps names with quotes or colons safe.
+  // Strings JSON são escalares YAML válidos entre aspas duplas, o que mantém seguros nomes com aspas ou dois-pontos.
   const frontmatter = [
     `name: ${JSON.stringify(name)}`,
     `turma: ${JSON.stringify(turma)}`,
@@ -155,8 +155,8 @@ export async function approve(
     `width: ${rect.width}`,
     `height: ${rect.height}`,
     `date: ${date}`,
-    // Both let a moderator remove the contribution later by the same reference they approved it with, and the
-    // removal workflow deletes the Netlify submission by its ID.
+    // Os dois permitem que um moderador remova a contribuição depois pela mesma referência com que a aprovou, e o
+    // workflow de remoção apaga o envio no Netlify pelo seu ID.
     `code: ${JSON.stringify(String(data["code"] ?? ""))}`,
     `submission: ${JSON.stringify(submission.id)}`,
   ].join("\n");

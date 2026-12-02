@@ -1,9 +1,10 @@
-/** Rules the pages apply to content: what counts as past, open or on sale, and how dates read. */
+/** Regras que as páginas aplicam ao conteúdo: o que conta como passado, aberto ou à venda, e como as datas aparecem. */
 import type { Evento, Oportunidade, Produto } from "@/lib/schemas";
 
 /**
- * Today's date as YYYY-MM-DD in Belém, where the students are. UTC would already be tomorrow from 9 p.m. local time.
- * Pages are built once a day at midnight in Belém (see docs/PERFORMANCE.md), so this is the day the visitor sees.
+ * A data de hoje como AAAA-MM-DD em Belém, onde estão os estudantes. Em UTC já seria amanhã a partir das 21h no horário
+ * local. As páginas são geradas uma vez por dia à meia-noite em Belém (veja docs/ARCHITECTURE.md), então este é o dia
+ * que o visitante vê.
  */
 export const today = (now = new Date()) =>
   new Intl.DateTimeFormat("sv-SE", { timeZone: "America/Belem" }).format(now);
@@ -13,7 +14,7 @@ export const eventoPassado = (
   hoje = today(),
 ) => e.status === "past" || (e.status !== "upcoming" && e.date < hoje);
 
-/** An opportunity without a deadline or an explicit status is NOT assumed to be open. */
+/** Uma oportunidade sem prazo ou status explícito NÃO é considerada aberta. */
 export function oportunidadeAberta(
   o: Pick<Oportunidade, "deadline" | "status">,
   hoje = today(),
@@ -45,10 +46,12 @@ export function dataPtBr(value: string): string {
   return `${dia}/${mes}/${ano}`;
 }
 
-/** Only a price with an amount can be ordered; text such as "Em breve" marks a product that isn't on sale yet. */
+/** Só um preço com valor pode ser pedido; um texto como "Em breve" marca um produto que ainda não está à venda. */
 export const produtoAVenda = (p: Pick<Produto, "price">) => /\d/.test(p.price);
 
-/** WhatsApp link with the product in the message; the product's own number wins over the site's default one. */
+/**
+ * Link do WhatsApp com o produto na mensagem; o número do próprio produto tem prioridade sobre o número padrão do site.
+ */
 export const whatsappLink = (
   p: Pick<Produto, "title" | "whatsapp">,
   defaultNumber: string,
@@ -57,7 +60,7 @@ export const whatsappLink = (
   return `https://wa.me/${n}?text=${encodeURIComponent(`Olá! Tenho interesse em: ${p.title}`)}`;
 };
 
-/** The first real paragraph of an event's Markdown body, as plain text, for its card. */
+/** O primeiro parágrafo de verdade do corpo em Markdown de um evento, como texto simples, para o card. */
 export function eventSummary(body: string): string {
   const paragraph = body
     .split(/\r?\n\s*\r?\n/)

@@ -1,11 +1,11 @@
 import type { Rect } from "@/lib/mural-geometry";
 
-/** Form name in Netlify Forms; the approval script looks submissions up by it. */
+/** Nome do formulário no Netlify Forms; o script de aprovação busca os envios por ele. */
 export const MURAL_FORM = "mural";
 
 /**
- * Fields of the mural form, besides the honeypot. Netlify Forms only accepts fields it found in the form's static HTML
- * at deploy time, so /mural/enviar renders a hidden copy of the form from this list.
+ * Campos do formulário do mural, além do honeypot. O Netlify Forms só aceita campos que encontrou no HTML estático do
+ * formulário no deploy, então /mural/enviar renderiza uma cópia oculta do formulário a partir desta lista.
  */
 export const MURAL_FIELDS = [
   "code",
@@ -25,17 +25,20 @@ const FIRST_TURMA = 1970;
 
 export interface Submission {
   name: string;
-  /** Year the author entered the course. */
+  /** Ano em que o autor ingressou no curso. */
   turma: string;
   rect: Rect;
   png: Blob;
 }
 
-/** No 0/O or 1/I/L: moderators copy the code by hand from the notification email into the approval workflow. */
+/** Sem 0/O nem 1/I/L: os moderadores copiam o código à mão do e-mail de aviso para o workflow de aprovação. */
 const CODE_ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
 const CODE_LENGTH = 6;
 
-/** Short code shown in the Netlify notification email, so moderators without Netlify access can name a submission. */
+/**
+ * Código curto exibido no e-mail de aviso do Netlify, para que moderadores sem acesso ao Netlify consigam identificar
+ * um envio.
+ */
 export function newSubmissionCode(): string {
   return Array.from(
     crypto.getRandomValues(new Uint8Array(CODE_LENGTH)),
@@ -43,7 +46,7 @@ export function newSubmissionCode(): string {
   ).join("");
 }
 
-/** Whether a moderator's reference, the code from the email or the Netlify submission ID, names this submission. */
+/** Se a referência de um moderador, o código do e-mail ou o ID do envio no Netlify, identifica este envio. */
 export function matchesSubmission(
   reference: string,
   submission: { id: string; code: string },
@@ -53,7 +56,10 @@ export function matchesSubmission(
   return submission.id === wanted || submission.code === wanted.toUpperCase();
 }
 
-/** Whether a moderator's reference names this approved contribution: its slug, or the code or Netlify ID that approved it. */
+/**
+ * Se a referência de um moderador identifica esta contribuição aprovada: o slug dela, ou o código ou o ID do Netlify
+ * que a aprovou.
+ */
 export function matchesContribution(
   reference: string,
   contribution: { slug: string; code: string; submission: string },
@@ -70,8 +76,8 @@ export function matchesContribution(
 export type SubmissionField = "name" | "turma";
 
 /**
- * Fields that break the submission rules; empty when it can go. The form checks them before sending and the approval
- * script again, since anyone can post to the form directly.
+ * Campos que violam as regras de envio; vazio quando ele pode seguir. O formulário os verifica antes de enviar, e o
+ * script de aprovação de novo, já que qualquer pessoa pode enviar direto para o formulário.
  */
 export function invalidFields(
   { name, turma }: Pick<Submission, SubmissionField>,
@@ -91,7 +97,10 @@ export function invalidFields(
   ];
 }
 
-/** Sends the contribution for moderation. Resolves to `simulated` in local development, where Netlify Forms doesn't exist. */
+/**
+ * Envia a contribuição para moderação. Resolve para `simulated` no desenvolvimento local, onde o Netlify Forms não
+ * existe.
+ */
 export async function submitContribution({
   name,
   turma,
@@ -111,7 +120,7 @@ export async function submitContribution({
   body.set("consent", "sim");
   body.set("image", png, "contribuicao.png");
   if (import.meta.env.DEV) return "simulated";
-  // Netlify Forms takes the post on any static path; the page holding the form is the natural one.
+  // O Netlify Forms aceita o post em qualquer caminho estático; a página que contém o formulário é o caminho natural.
   const response = await fetch("/mural/enviar", { method: "POST", body });
   if (!response.ok)
     throw new Error(`Netlify Forms answered ${response.status}`);

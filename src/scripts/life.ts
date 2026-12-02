@@ -1,7 +1,10 @@
-/** A dead cell's brightness is multiplied by this every step, so cells fade out instead of blinking off. */
+/**
+ * O brilho de uma célula morta é multiplicado por este valor a cada passo, então as células se apagam aos poucos em vez
+ * de sumir de uma vez.
+ */
 const AFTERGLOW = 0.55;
 
-/** Moves down and to the right; mirrored copies travel the other diagonals. */
+/** Move-se para baixo e para a direita; cópias espelhadas seguem as outras diagonais. */
 const GLIDER = [
   [1, 0],
   [2, 1],
@@ -10,14 +13,19 @@ const GLIDER = [
   [2, 2],
 ] as const;
 
-/** Conway's Game of Life on a grid that wraps at the edges, so a pattern leaving one side comes back on the other. */
+/**
+ * O Jogo da Vida de Conway em uma grade que dá a volta nas bordas, então um padrão que sai por um lado volta pelo
+ * outro.
+ */
 export class Life {
   private alive: Uint8Array;
   private next: Uint8Array;
-  /** 1 for live cells, decaying toward 0 after they die. */
+  /** 1 para células vivas, decaindo para 0 depois que morrem. */
   readonly brightness: Float32Array;
   population = 0;
-  /** Consecutive steps without a change in population: the grid has settled into still lifes or small oscillators. */
+  /**
+   * Passos consecutivos sem mudança na população: a grade se estabilizou em padrões parados ou pequenos osciladores.
+   */
   quietSteps = 0;
 
   constructor(
