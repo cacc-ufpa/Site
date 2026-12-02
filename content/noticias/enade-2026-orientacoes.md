@@ -3,7 +3,7 @@ title: "ENADE 2026: confira a data da prova e as orientações"
 description: "A prova prevista para bacharelados e cursos superiores de tecnologia participantes será em 29 de novembro de 2026. Saiba onde conferir seu enquadramento."
 date: "2026-11-09"
 category: "Vida acadêmica"
-author: "CACC/UFPA"
+author: "CACC"
 image: "https://www.institutodeletras.uerj.br/wp-content/uploads/2026/05/enade.jpg"
 source_url: "https://www.gov.br/inep/pt-br/acesso-a-informacao/perguntas-frequentes/exame-nacional-de-desempenho-dos-estudantes-enade"
 ---
