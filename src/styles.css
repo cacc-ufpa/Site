@@ -32,11 +32,11 @@
   --color-paper: #f2f2f2;
   /* Reservada para ação e destaque (tirada do mascote do CACC); rótulos e textos secundários continuam cinza. */
   --color-accent: #c298f0;
-  /* Hover dos botões de destaque: escurece o lilás em vez de deixá-lo translúcido sobre o fundo. */
+  /* Hover dos botões de destaque: clareia o lilás em vez de deixá-lo translúcido sobre o fundo. */
   --color-accent-hover: color-mix(
     in oklab,
-    var(--color-accent) 85%,
-    var(--color-ink)
+    var(--color-accent) 70%,
+    var(--color-paper)
   );
   /* Rótulos, metadados e mensagens secundárias. */
   --color-muted: #a3a3a3;
