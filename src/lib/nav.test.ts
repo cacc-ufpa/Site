@@ -1,4 +1,4 @@
-import { isNavActive } from "@/lib/nav";
+import { isCurrentPage, isNavActive } from "@/lib/nav";
 
 describe("isNavActive", () => {
   it("ativa o início só na página inicial", () => {
@@ -22,5 +22,17 @@ describe("isNavActive", () => {
   it("reconhece a página inicial gerada como /index.html", () => {
     expect(isNavActive("/", "/index.html")).toBe(true);
     expect(isNavActive("/eventos", "/index.html")).toBe(false);
+  });
+});
+
+describe("isCurrentPage", () => {
+  it("reconhece o link da página aberta, com ou sem a extensão do build", () => {
+    expect(isCurrentPage("/eventos", "/eventos")).toBe(true);
+    expect(isCurrentPage("/eventos", "/eventos.html")).toBe(true);
+    expect(isCurrentPage("/", "/index.html")).toBe(true);
+  });
+
+  it("não considera a seção a página atual quando uma subpágina está aberta", () => {
+    expect(isCurrentPage("/eventos", "/eventos/semana-academica")).toBe(false);
   });
 });
