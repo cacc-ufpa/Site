@@ -20,10 +20,10 @@ const { name, bio, photo, work, links, highlight } = Astro.props.contributor;
 
 <article
   class:list={[
-    "reveal card-spotlight grid min-w-0 overflow-hidden",
+    "reveal card-spotlight contributor-card grid min-w-0 overflow-hidden",
     highlight
       ? "card-featured grid-cols-[7rem_1fr] sm:grid-cols-[16rem_1fr]"
-      : "card-surface grid-cols-[7rem_1fr] sm:grid-cols-[10rem_1fr]",
+      : "grid-cols-[7rem_1fr] sm:grid-cols-[10rem_1fr]",
   ]}
 >
   <div

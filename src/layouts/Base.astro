@@ -22,6 +22,8 @@ interface Props {
   canonical?: string;
   /** Mantém a página fora dos resultados de busca. */
   noindex?: boolean;
+  /** A página tem o próprio fundo animado, que continua atrás do rodapé no lugar do Jogo da Vida. */
+  animatedBackground?: boolean;
 }
 const {
   title,
@@ -29,6 +31,7 @@ const {
   og = {},
   canonical,
   noindex = false,
+  animatedBackground = false,
 } = Astro.props;
 const documentTitle = title ? `CACC/UFPA – ${title}` : "CACC/UFPA";
 ---
@@ -95,7 +98,7 @@ const documentTitle = title ? `CACC/UFPA – ${title}` : "CACC/UFPA";
     <main id="main" class="min-h-[calc(100lvh-var(--header-h))]">
       <slot />
     </main>
-    <Footer />
+    <Footer transparent={animatedBackground} />
     <script>
       import "@/scripts/site";
     </script>

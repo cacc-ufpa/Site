@@ -14,12 +14,18 @@ const demais = todos.filter((c) => !c.highlight);
 
 <Base
   title="Contribuidores"
+  animatedBackground
   description="Quem constrói o site do Centro Acadêmico de Ciência da Computação."
   og={{
     title: "Contribuidores — CACC",
     description: "O site do CACC é feito pela comunidade.",
   }}
 >
+  {/* Fixo atrás de tudo (src/scripts/swarm-background.ts): o enxame fica parado na janela enquanto a página rola. */}
+  <canvas
+    aria-hidden="true"
+    class="swarm-background pointer-events-none fixed inset-0 -z-10 size-full"
+  ></canvas>
   <PageHead title="Contribuidores">
     <a
       href="https://github.com/cacc-ufpa/site"

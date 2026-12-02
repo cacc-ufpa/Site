@@ -78,12 +78,6 @@
     var(--color-ink),
     oklch(0.23 0 0)
   );
-  /* A cor de destaque marca destaques, então só os cards em destaque são tingidos com ela. */
-  --featured-gradient: linear-gradient(
-    135deg,
-    var(--color-ink),
-    color-mix(in oklab, var(--color-accent) 35%, var(--color-ink))
-  );
 }
 
 @layer base {
@@ -410,9 +404,53 @@
 .project-card-alt {
   background: var(--project-gradient-alt);
 }
+/*
+ * A cor de destaque marca destaques, então só os cards em destaque (projeto do mês, contribuidores principais) são
+ * tingidos com ela. --card-opacity deixa o card translúcido onde há um fundo animado atrás dele.
+ */
 .card-featured {
-  background: var(--featured-gradient);
+  background: linear-gradient(
+    135deg,
+    color-mix(
+      in oklab,
+      var(--color-ink) var(--card-opacity, 100%),
+      transparent
+    ),
+    color-mix(
+      in oklab,
+      color-mix(in oklab, var(--color-accent) 35%, var(--color-ink))
+        var(--card-opacity, 100%),
+      transparent
+    )
+  );
   --spot-color: var(--color-accent);
+}
+/*
+ * Na página de contribuidores o enxame passa atrás dos cards. O fundo do card comum (card-surface) é quase todo
+ * transparente e deixaria o enxame competir com o texto, então ele ganha a mesma cor, mas quase opaca; o de destaque
+ * fica um pouco translúcido.
+ */
+.contributor-card {
+  --card-opacity: 85%;
+}
+.contributor-card:not(.card-featured) {
+  background-color: color-mix(
+    in oklab,
+    color-mix(in oklab, var(--color-paper) 5%, var(--color-ink)) 80%,
+    transparent
+  );
+}
+/*
+ * O enxame atrás da página de contribuidores fica mais apagado no centro, onde estão os cards, e mais visível nas
+ * bordas, como a chuva binária da página inicial. O desfoque leve o deixa fora de foco, atrás do conteúdo.
+ */
+.swarm-background {
+  filter: blur(2px);
+  mask-image: radial-gradient(
+    ellipse at center,
+    rgb(0 0 0 / 0.4) 30%,
+    black 85%
+  );
 }
 /* Spotlight que segue o ponteiro; --spot-x/--spot-y são definidos no pointermove. */
 @property --spot-x {

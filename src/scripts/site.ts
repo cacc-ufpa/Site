@@ -5,6 +5,7 @@ import { initDialogs } from "@/scripts/dialogs";
 import { initActiveNavOnNavigation, initHeader } from "@/scripts/header";
 import { initLifeBackground } from "@/scripts/life-background";
 import { initSpotlight } from "@/scripts/spotlight";
+import { initSwarmBackground } from "@/scripts/swarm-background";
 
 /**
  * Os pequenos comportamentos do site. As trocas de página substituem o documento sem recarregar (ClientRouter), então
@@ -20,6 +21,7 @@ document.addEventListener("astro:page-load", () => {
     initDialogs(),
     initBinaryRain(),
     initLifeBackground(),
+    initSwarmBackground(),
   ];
 });
 
