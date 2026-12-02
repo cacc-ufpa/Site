@@ -76,11 +76,8 @@ const title = z.string().trim().min(1, "Informe o título.");
 
 const link = z.object({ label: text, url: contactUrl });
 
-/** Toda coleção pode segurar um arquivo com `published: false` ou `draft: true`. */
-const publication = {
-  published: z.boolean().default(true),
-  draft: z.boolean().default(false),
-};
+/** Toda coleção pode segurar um arquivo com `draft: true`. */
+const publication = { draft: z.boolean().default(false) };
 
 // Os horários dos eventos são digitados à mão ("9:00", "09:00h", "08h às 18h"); reescreve cada horário neles como
 // HH:MM.
@@ -173,7 +170,6 @@ export const produtoSchema = z.object({
 export const gestaoSchema = z.object({
   demo: z.boolean().default(false),
   intro: text,
-  photo: image,
   members: z
     .array(
       z.object({
@@ -194,8 +190,6 @@ export const gestaoSchema = z.object({
 export const siteSchema = z.object({
   whatsapp: text,
   vote_url: externalUrl,
-  instagram: externalUrl,
-  email: contactUrl,
   gestao_periodo: text,
 });
 
@@ -204,7 +198,6 @@ export const noticiaSchema = z.object({
   title,
   description: text,
   date: requiredDate,
-  updated: optionalDate,
   category: text.transform((category) => category || "Notícias"),
   author: text,
   image,
@@ -216,7 +209,6 @@ export const OPORTUNIDADE_STATUS = [
   "aberta",
   "encerrada",
   "cancelada",
-  "fechada",
   "sem_prazo",
   "consulta",
 ] as const;
@@ -237,16 +229,6 @@ export const oportunidadeSchema = z.object({
       }),
     ),
   url: externalUrl,
-  tags: strings,
-});
-
-export const paginaAcademicaSchema = z.object({
-  ...publication,
-  title,
-  description: text,
-  category: text.transform((category) => category || "Vida Acadêmica"),
-  updated: optionalDate,
-  source_url: externalUrl,
 });
 
 /**
@@ -282,5 +264,4 @@ export type Integrante = z.infer<typeof gestaoSchema>["members"][number];
 export type Site = z.infer<typeof siteSchema>;
 export type Noticia = z.infer<typeof noticiaSchema>;
 export type Oportunidade = z.infer<typeof oportunidadeSchema>;
-export type PaginaAcademica = z.infer<typeof paginaAcademicaSchema>;
 export type Contribuicao = z.infer<typeof contribuicaoSchema>;

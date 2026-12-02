@@ -1,6 +1,6 @@
 ---
 title: "TryHackMe"
-type: "PRATICA"
+type: "Prática"
 category: "Cibersegurança"
 description: "Plataforma de aprendizado interativo em cibersegurança, com trilhas guiadas e laboratórios práticos sobre redes, Linux, segurança ofensiva e defensiva, do nível iniciante ao avançado."
 url: "https://tryhackme.com/"

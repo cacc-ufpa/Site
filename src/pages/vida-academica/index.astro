@@ -3,14 +3,12 @@ import CategoryFilter from "@/components/CategoryFilter.astro";
 import FilterItem from "@/components/FilterItem.astro";
 import Notice from "@/components/Notice.astro";
 import SectionHeader from "@/components/SectionHeader.astro";
-import AcademicPageCard from "@/components/cards/AcademicPageCard.astro";
 import ManualListItem from "@/components/cards/ManualListItem.astro";
 import MaterialCard from "@/components/cards/MaterialCard.astro";
 import Base from "@/layouts/Base.astro";
-import { acervo, manuais, paginasAcademicas } from "@/lib/collections";
+import { acervo, manuais } from "@/lib/collections";
 import { ACERVO_CATEGORIAS } from "@/lib/schemas";
 
-const paginas = await paginasAcademicas();
 const listaManuais = await manuais();
 const recursos = await acervo();
 const categorias = ACERVO_CATEGORIAS.filter((c) =>
@@ -20,28 +18,12 @@ const categorias = ACERVO_CATEGORIAS.filter((c) =>
 
 <Base
   title="Vida Acadêmica — CACC/UFPA"
-  description="Informações acadêmicas, manuais e materiais de estudo para estudantes de Ciência da Computação."
+  description="Manuais e materiais de estudo para estudantes de Ciência da Computação."
 >
   {/* Sem título de página visível: o título da primeira seção abre a página, então recebe o espaçamento superior do
       PageHead. */}
   <h1 class="sr-only">Vida Acadêmica</h1>
   <section class="mx-auto max-w-7xl px-4 pt-12 pb-(--section-y) md:px-8 md:pt-20">
-    <SectionHeader title="Informações acadêmicas" />
-    {paginas.length ? (
-      <div class="grid gap-4 sm:grid-cols-2">
-        {paginas.map((item) => (
-          <AcademicPageCard pagina={item} />
-        ))}
-      </div>
-    ) : (
-      <Notice>
-        Páginas sobre PPCs, estágio, TCC, calendário e outros procedimentos
-        serão adicionadas após conferência das informações oficiais.
-      </Notice>
-    )}
-  </section>
-
-  <section class="mx-auto max-w-7xl px-4 pb-(--section-y) md:px-8">
     <SectionHeader title="Manuais" />
     {listaManuais.length ? (
       <ul class="[&>li:first-child]:border-t-0 [&>li:first-child>a]:pt-0">

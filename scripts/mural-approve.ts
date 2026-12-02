@@ -148,6 +148,7 @@ export async function approve(
   await mkdir(CONTENT_DIR, { recursive: true });
   await writeFile(imagePath(slug), png);
   // Strings JSON são escalares YAML válidos entre aspas duplas, o que mantém seguros nomes com aspas ou dois-pontos.
+  // A saída precisa continuar formatada pelo Prettier: o workflow commita direto na `main`, e o CI roda `format:check`.
   const frontmatter = [
     `name: ${JSON.stringify(name)}`,
     `turma: ${JSON.stringify(turma)}`,

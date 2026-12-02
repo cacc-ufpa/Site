@@ -23,7 +23,7 @@ npm run dev        # http://localhost:4321
 ## Documentação
 
 - [Arquitetura](docs/ARCHITECTURE.md): stack, organização do projeto e como uma página é gerada.
-- [Guia de conteúdo](docs/GUIA-DE-CONTEUDO.md), para quem publica conteúdo: cada coleção e campo.
+- [Guia de conteúdo](docs/CONTENT.md), para quem publica conteúdo: cada coleção e campo.
 - [Mural](docs/MURAL.md): fluxo de contribuição, moderação e regras do quadro.
-- [Desempenho](docs/PERFORMANCE.md) e [qualidade de código](docs/CODE-QUALITY.md).
+- [Desempenho](docs/PERFORMANCE.md): como as páginas ficam leves e rápidas.
 - [CLAUDE.md](CLAUDE.md): convenções do projeto (idioma, commits, branches, código e documentação), lidas também pelo Claude Code.

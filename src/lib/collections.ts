@@ -7,8 +7,7 @@ import { getCollection, render, type CollectionEntry } from "astro:content";
 import { eventoPassado, oportunidadeAberta } from "@/lib/content";
 import type { Contribution } from "@/lib/mural";
 
-type Publishable = { data: { published: boolean; draft: boolean } };
-const isPublished = ({ data }: Publishable) => data.published && !data.draft;
+const isPublished = ({ data }: { data: { draft: boolean } }) => !data.draft;
 
 const withSlug = <T extends object>(entry: { id: string; data: T }) => ({
   slug: entry.id,
@@ -103,15 +102,6 @@ export type OportunidadeItem = Awaited<
 export const oportunidadesAbertas = async () =>
   (await oportunidades()).filter((o) => oportunidadeAberta(o));
 
-export async function paginasAcademicas() {
-  return (await getCollection("vidaAcademica", isPublished))
-    .map(withSlug)
-    .sort((a, b) => a.title.localeCompare(b.title));
-}
-export type PaginaAcademicaItem = Awaited<
-  ReturnType<typeof paginasAcademicas>
->[number];
-
 /** Só o que o quadro mostra: as props da ilha vão parar no HTML da página, e os códigos de moderação ficam de fora. */
 export const contribuicoes = async (): Promise<Contribution[]> =>
   (await getCollection("mural")).map(({ id, data }) => ({
@@ -126,9 +116,7 @@ export const contribuicoes = async (): Promise<Contribution[]> =>
   }));
 
 /** Páginas de artigo: os dados da entrada, mais o corpo renderizado e os títulos `##` para o sumário. */
-export async function article<
-  C extends "noticias" | "manuais" | "vidaAcademica",
->(collection: C) {
+export async function article<C extends "noticias" | "manuais">(collection: C) {
   const entries: CollectionEntry<C>[] = await getCollection(
     collection,
     isPublished,

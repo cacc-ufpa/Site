@@ -1,16 +1,13 @@
 ---
-title: "Título da oportunidade"
-description: "Descrição breve da bolsa, vaga, estágio ou evento."
-category: "Estágio"
+title: "TÍTULO DA OPORTUNIDADE — SUBSTITUIR"
+description: "Resumo curto do que está sendo oferecido."
+category: "Estágio" # Ex.: Bolsa, IC, Monitoria, Hackathon, Emprego, Seleção, Edital
 organization: "Instituição responsável"
-date: "2026-11-03"
-deadline: "2026-12-10"
-status: "aberta"
-url: "https://www.computacao.ufpa.br/" # Página oficial da oportunidade (https://...); vazio deixa o cartão sem link. Não invente editais.
-tags:
-  - "Computação"
-  - "Seleção"
-published: false
+date: "AAAA-MM-DD" # Data da publicação deste item.
+deadline: "" # YYYY-MM-DD; vazio se não houver prazo confirmado.
+status: "" # aberta | encerrada | cancelada | sem_prazo | consulta; vazio = confirmar.
+url: "" # Página oficial da oportunidade (https://...); vazio deixa o cartão sem link. Não invente editais.
+draft: true # Apague esta linha para publicar.
 ---
 
-> Modelo de preenchimento. O corpo deste arquivo não é exibido: o cartão leva ao link em `url`.
+> MODELO. Confirme o edital, requisitos, status e prazo antes de publicar. O corpo deste arquivo não é exibido: o cartão leva ao link em `url`.

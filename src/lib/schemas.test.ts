@@ -52,7 +52,6 @@ describe("eventoSchema", () => {
       time: "09:00",
       status: "",
       url: "",
-      published: true,
       draft: false,
     });
   });
@@ -77,16 +76,14 @@ describe("eventoSchema", () => {
 });
 
 describe("oportunidadeSchema", () => {
-  it("aceita o status em maiúsculas ou minúsculas e descarta tags vazias", () => {
+  it("aceita o status em maiúsculas ou minúsculas e preenche os valores padrão", () => {
     expect(
       oportunidadeSchema.parse({
         title: "Vaga",
         status: "Aberta",
-        tags: ["", "IA"],
       }),
     ).toMatchObject({
       status: "aberta",
-      tags: ["IA"],
       category: "Outras",
       deadline: "",
     });
