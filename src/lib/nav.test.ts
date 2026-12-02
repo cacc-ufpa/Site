@@ -18,4 +18,9 @@ describe("isNavActive", () => {
   it("ignora a extensão .html das páginas geradas no build", () => {
     expect(isNavActive("/eventos", "/eventos.html")).toBe(true);
   });
+
+  it("reconhece a página inicial gerada como /index.html", () => {
+    expect(isNavActive("/", "/index.html")).toBe(true);
+    expect(isNavActive("/eventos", "/index.html")).toBe(false);
+  });
 });
