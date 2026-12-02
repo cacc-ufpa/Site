@@ -19,15 +19,11 @@ const { item, Content, headings } = Astro.props as Props;
     label={item.category}
     title={item.title}
     description={item.description}
+    author={item.author}
     date={item.date}
     sourceUrl={item.source_url}
     headings={headings}
   >
-    {item.author && (
-      <span class="text-xs text-paper/60" slot="extra">
-        Publicado por: {item.author}
-      </span>
-    )}
     <Content />
   </Article>
 </Base>

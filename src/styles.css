@@ -32,6 +32,12 @@
   --color-paper: #f2f2f2;
   /* Reservada para ação e destaque (tirada do mascote do CACC); rótulos e textos secundários continuam cinza. */
   --color-accent: #c298f0;
+  /* Hover dos botões de destaque: clareia o lilás em vez de deixá-lo translúcido sobre o fundo. */
+  --color-accent-hover: color-mix(
+    in oklab,
+    var(--color-accent) 70%,
+    var(--color-paper)
+  );
   /* Rótulos, metadados e mensagens secundárias. */
   --color-muted: #a3a3a3;
   /* Superfícies sólidas um nível acima da página: avisos, fundos de imagem. */
@@ -48,19 +54,7 @@
    */
   --color-whiteboard: #f6f6f2;
 
-  --animate-arrow-through: arrow-through 0.45s ease-in-out;
   --animate-float: float 5s ease-in-out infinite;
-  /* A seta sai pela ponta e volta pela cauda, como se atravessasse o botão. */
-  @keyframes arrow-through {
-    45% {
-      translate: 0.7em -0.7em;
-      opacity: 0;
-    }
-    55% {
-      translate: -0.7em 0.7em;
-      opacity: 0;
-    }
-  }
   @keyframes float {
     50% {
       translate: 0 -10px;
@@ -276,6 +270,10 @@
   background-size: 24px 24px;
 }
 @utility prose-cacc {
+  /* O espaço acima do corpo vem da página; a margem de um título de abertura o dobraria. */
+  & > :first-child {
+    margin-top: 0;
+  }
   & h2 {
     font-family: var(--font-display);
     font-weight: 800;
