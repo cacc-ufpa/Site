@@ -12,7 +12,7 @@ const liveCells = (life: Life) => {
 };
 
 describe("Life", () => {
-  it("flips a blinker between horizontal and vertical", () => {
+  it("alterna um blinker entre horizontal e vertical", () => {
     const life = new Life(5, 5);
     [1, 2, 3].forEach((col) => life.revive(col, 2));
 
@@ -23,7 +23,7 @@ describe("Life", () => {
     expect(life.quietSteps).toBe(2);
   });
 
-  it("moves a glider one cell diagonally every four steps, wrapping at the edges", () => {
+  it("move um glider uma célula na diagonal a cada quatro passos, dando a volta nas bordas", () => {
     const life = new Life(6, 6);
     life.addGlider(3, 3);
     const start = liveCells(life);
@@ -34,7 +34,7 @@ describe("Life", () => {
     expect(life.population).toBe(5);
   });
 
-  it("fades dead cells instead of clearing them", () => {
+  it("apaga as células mortas aos poucos em vez de zerá-las", () => {
     const life = new Life(5, 5);
     life.revive(2, 2);
 

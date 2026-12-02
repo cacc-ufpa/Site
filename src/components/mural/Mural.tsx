@@ -24,10 +24,10 @@ import {
   type View,
 } from "@/lib/mural-geometry";
 
-/** Hover only darkens, with no movement: the buttons sit right next to the selection being edited. */
+/** O hover só escurece, sem movimento: os botões ficam logo ao lado da seleção sendo editada. */
 const PLACEMENT_BUTTON_CLASS = "size-8 shadow-none hover:brightness-90";
 
-/** Pointer travel, in pixels, under which a press counts as a click instead of a pan. */
+/** Deslocamento do ponteiro, em pixels, abaixo do qual um toque conta como clique em vez de arrasto do quadro. */
 const CLICK_SLOP = 6;
 
 const CORNERS: { corner: Corner; cursor: string }[] = [
@@ -45,17 +45,18 @@ const toBoard = (view: View, p: Point): Point => ({
 const contains = (r: Rect, p: Point) =>
   p.x >= r.x && p.x <= r.x + r.width && p.y >= r.y && p.y <= r.y + r.height;
 
-/** What dragging the draft's selection box is doing: moving it, or resizing it from a corner. */
+/** O que arrastar a caixa de seleção do rascunho está fazendo: movendo-o ou redimensionando-o por um canto. */
 type Gesture =
   | { kind: "move"; start: Point; origin: Rect }
   | { kind: "resize"; corner: Corner; origin: Rect };
 
 /**
- * The whole board, with zoom and a filter by turma. When a contribution is waiting (see `setDraft`), it arrives
- * selected on a free spot, and its author moves and resizes it like a layer in an image editor before confirming.
+ * O quadro inteiro, com zoom e filtro por turma. Quando há uma contribuição esperando (veja `setDraft`), ela chega
+ * selecionada em um lugar livre, e o autor a move e redimensiona como uma camada em um editor de imagens antes de
+ * confirmar.
  */
 export function Mural({ contributions }: { contributions: Contribution[] }) {
-  // The board widens on its own as approved contributions fill it.
+  // O quadro se alarga sozinho conforme as contribuições aprovadas o preenchem.
   const board = useMemo(() => boardFor(contributions), [contributions]);
   const turmas = useMemo(
     () => [...new Set(contributions.map((c) => c.turma))].sort(),
@@ -71,8 +72,8 @@ export function Mural({ contributions }: { contributions: Contribution[] }) {
   const [placed, setPlaced] = useState<Rect | null>(() => {
     if (!draft) return null;
     const size = contributionSize(draft.width, draft.height);
-    // A random free spot rather than the most central one: people who confirm without moving their contribution
-    // would otherwise all ask for the same area.
+    // Um lugar livre aleatório em vez do mais central: senão, quem confirma sem mover a contribuição pediria sempre a
+    // mesma área.
     const spots = freeSpots(size, contributions, board);
     return (
       spots[Math.floor(Math.random() * spots.length)] ?? { x: 0, y: 0, ...size }
@@ -101,7 +102,7 @@ export function Mural({ contributions }: { contributions: Contribution[] }) {
     setView(
       zoomedOutView(viewportSize(), board, initialFocus.current ?? undefined),
     );
-    // The zoom limits depend on the viewport size, so a resize re-applies them.
+    // Os limites de zoom dependem do tamanho da viewport, então um redimensionamento os reaplica.
     const resize = new ResizeObserver(() =>
       setView((v) => v && clampView(v, viewportSize(), board)),
     );
@@ -140,7 +141,8 @@ export function Mural({ contributions }: { contributions: Contribution[] }) {
       ([id]) => id !== event.pointerId,
     );
     if (other) {
-      // Pinch: scale by the change in finger distance, around the midpoint, and follow the midpoint as it moves.
+      // Pinça: escala pela mudança na distância entre os dedos, em torno do ponto médio, e acompanha o ponto médio
+      // quando ele se move.
       const [, o] = other;
       const factor =
         Math.hypot(p.x - o.x, p.y - o.y) /
@@ -178,7 +180,7 @@ export function Mural({ contributions }: { contributions: Contribution[] }) {
   }
 
   function startGesture(event: PointerEvent, next: Gesture) {
-    // The selection box sits inside the board viewport: keep its drags from also panning the board.
+    // A caixa de seleção fica dentro da viewport do quadro: impede que os arrastos dela também movam o quadro.
     event.stopPropagation();
     event.currentTarget.setPointerCapture(event.pointerId);
     gesture.current = next;
@@ -230,7 +232,7 @@ export function Mural({ contributions }: { contributions: Contribution[] }) {
 
   const placedValid = !!placed && canPlace(placed, contributions, board);
   const editing = !!draft && !!placed && !sent;
-  // The selection box, handles and button live in screen space, so they keep their size at any zoom.
+  // A caixa de seleção, as alças e o botão ficam no espaço da tela, então mantêm o tamanho em qualquer zoom.
   const screen =
     view && placed
       ? {
@@ -271,7 +273,7 @@ export function Mural({ contributions }: { contributions: Contribution[] }) {
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={(event) => pointers.current.delete(event.pointerId)}
-        // Touch fires a leave after every tap, which would erase the name the tap just showed.
+        // O toque dispara um leave depois de cada toque, o que apagaria o nome que o toque acabou de mostrar.
         onPointerLeave={(event) =>
           event.pointerType === "mouse" && setInspected(null)
         }

@@ -1,7 +1,8 @@
 /// <reference types="vitest/config" />
 import { getViteConfig } from "astro/config";
 
-// Reuses the site's own Vite setup (aliases, React), so tests import modules exactly as the pages do.
+// Reaproveita a configuração do Vite do próprio site (aliases, React), para que os testes importem os módulos
+// exatamente como as páginas.
 export default getViteConfig({
   test: {
     environment: "jsdom",

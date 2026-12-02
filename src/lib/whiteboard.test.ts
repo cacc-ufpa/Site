@@ -15,7 +15,7 @@ type Rgba = [number, number, number, number];
 const WHITE: Rgba = [255, 255, 255, 255];
 const BLACK: Rgba = [0, 0, 0, 255];
 
-/** Square image filled with `background`, with a centered square of `ink`. */
+/** Imagem quadrada preenchida com `background`, com um quadrado central de `ink`. */
 function squareOn(
   size: number,
   inner: number,
@@ -34,7 +34,10 @@ function squareOn(
   return { data, width: size, height: size };
 }
 
-/** Square image of `background` with a centered ring of `ink`, `ring` pixels thick, around a `fill` core. */
+/**
+ * Imagem quadrada de `background` com um anel central de `ink`, com `ring` pixels de espessura, em volta de um miolo de
+ * `fill`.
+ */
 function ringOn(
   size: number,
   ring: number,
@@ -63,13 +66,13 @@ const markerIndex = (name: string) => MARKERS.findIndex((m) => m.name === name);
 const rgbOf = (name: string) => [...MARKERS[markerIndex(name)]!.rgb];
 
 describe("validateUpload", () => {
-  it("accepts PNG, JPG and WebP within the size limit", () => {
+  it("aceita PNG, JPG e WebP dentro do limite de tamanho", () => {
     expect(validateUpload({ type: "image/png", size: 1000 })).toBeNull();
     expect(validateUpload({ type: "image/jpeg", size: 1000 })).toBeNull();
     expect(validateUpload({ type: "image/webp", size: 1000 })).toBeNull();
   });
 
-  it("rejects SVG, GIF and oversized files", () => {
+  it("rejeita SVG, GIF e arquivos grandes demais", () => {
     expect(
       validateUpload({ type: "image/svg+xml", size: 1000 }),
     ).not.toBeNull();
@@ -81,17 +84,17 @@ describe("validateUpload", () => {
 });
 
 describe("fitWithin", () => {
-  it("scales the longest side down and keeps the aspect ratio", () => {
+  it("reduz o maior lado e mantém a proporção", () => {
     expect(fitWithin(2048, 1024, 1024)).toEqual({ width: 1024, height: 512 });
   });
 
-  it("never scales up", () => {
+  it("nunca amplia", () => {
     expect(fitWithin(300, 200, 1024)).toEqual({ width: 300, height: 200 });
   });
 });
 
-describe("convertToWhiteboard in drawing mode", () => {
-  it("drops a white background and keeps a black stroke as the black marker", () => {
+describe("convertToWhiteboard no modo desenho", () => {
+  it("remove um fundo branco e mantém um traço preto como o marcador preto", () => {
     const out = convertToWhiteboard(
       prepareImage(squareOn(10, 4, WHITE, BLACK)),
       {
@@ -104,7 +107,7 @@ describe("convertToWhiteboard in drawing mode", () => {
     expect(pixelAt(out, 10, 5, 5)).toEqual([...rgbOf("Preto"), 255]);
   });
 
-  it("drops an off-white paper background from a scan", () => {
+  it("remove o fundo de papel amarelado de um scan", () => {
     const paper: Rgba = [236, 232, 218, 255];
     const out = convertToWhiteboard(
       prepareImage(squareOn(10, 4, paper, BLACK)),
@@ -118,7 +121,7 @@ describe("convertToWhiteboard in drawing mode", () => {
     expect(pixelAt(out, 10, 5, 5)[3]).toBe(255);
   });
 
-  it("snaps colored ink to the closest marker", () => {
+  it("ajusta a tinta colorida ao marcador mais próximo", () => {
     const out = convertToWhiteboard(
       prepareImage(squareOn(10, 4, WHITE, [200, 30, 40, 255])),
       {
@@ -130,7 +133,7 @@ describe("convertToWhiteboard in drawing mode", () => {
     expect(pixelAt(out, 10, 5, 5)).toEqual([...rgbOf("Vermelho"), 255]);
   });
 
-  it("paints every stroke with the chosen marker in single-color mode", () => {
+  it("pinta todos os traços com o marcador escolhido no modo de cor única", () => {
     const out = convertToWhiteboard(
       prepareImage(squareOn(10, 4, WHITE, [200, 30, 40, 255])),
       {
@@ -142,7 +145,7 @@ describe("convertToWhiteboard in drawing mode", () => {
     expect(pixelAt(out, 10, 5, 5)).toEqual([...rgbOf("Azul"), 255]);
   });
 
-  it("keeps a pastel fill enclosed by a stroke even at a high level", () => {
+  it("mantém um preenchimento pastel cercado por um traço mesmo com nível alto", () => {
     const lilac: Rgba = [200, 185, 235, 255];
     const out = convertToWhiteboard(
       prepareImage(ringOn(20, 2, WHITE, BLACK, lilac)),
@@ -156,7 +159,7 @@ describe("convertToWhiteboard in drawing mode", () => {
     expect(pixelAt(out, 20, 10, 10)).toEqual([...rgbOf("Roxo"), 255]);
   });
 
-  it("drops paper showing through a closed stroke", () => {
+  it("remove o papel que aparece dentro de um traço fechado", () => {
     const out = convertToWhiteboard(
       prepareImage(ringOn(20, 2, WHITE, BLACK, WHITE)),
       {
@@ -169,7 +172,7 @@ describe("convertToWhiteboard in drawing mode", () => {
     expect(pixelAt(out, 20, 6, 10)[3]).toBe(255);
   });
 
-  it("keeps the background when the level is zero", () => {
+  it("mantém o fundo quando o nível é zero", () => {
     const out = convertToWhiteboard(
       prepareImage(squareOn(10, 4, WHITE, BLACK)),
       {
@@ -181,7 +184,7 @@ describe("convertToWhiteboard in drawing mode", () => {
     expect(pixelAt(out, 10, 0, 0)[3]).toBe(255);
   });
 
-  it("keeps an already transparent background transparent", () => {
+  it("mantém transparente um fundo que já é transparente", () => {
     const out = convertToWhiteboard(
       prepareImage(squareOn(10, 4, [0, 0, 0, 0], BLACK)),
       {
@@ -199,27 +202,27 @@ describe("nearestMarker", () => {
   const nameOf = (rgb: [number, number, number]) =>
     MARKERS[nearestMarker(...rgb)]!.name;
 
-  it("keeps muted and dark purples purple instead of black", () => {
+  it("mantém roxos apagados e escuros como roxo em vez de preto", () => {
     expect(nameOf([96, 86, 139])).toBe("Roxo");
     expect(nameOf([120, 106, 159])).toBe("Roxo");
     expect(nameOf([172, 149, 201])).toBe("Roxo");
   });
 
-  it("sends grays and near-black strokes to the black marker", () => {
+  it("manda cinzas e traços quase pretos para o marcador preto", () => {
     expect(nameOf([0, 0, 0])).toBe("Preto");
     expect(nameOf([140, 140, 140])).toBe("Preto");
     expect(nameOf([40, 35, 30])).toBe("Preto");
   });
 
-  it("tells a navy pen from purple, and brown from orange", () => {
+  it("distingue caneta azul-marinho de roxo, e marrom de laranja", () => {
     expect(nameOf([20, 30, 110])).toBe("Azul");
     expect(nameOf([120, 75, 35])).toBe("Marrom");
     expect(nameOf([245, 150, 50])).toBe("Laranja");
   });
 });
 
-describe("convertToWhiteboard in outline mode", () => {
-  it("draws the edges of a filled shape and leaves its inside empty", () => {
+describe("convertToWhiteboard no modo contorno", () => {
+  it("desenha as bordas de uma forma preenchida e deixa o interior vazio", () => {
     const out = convertToWhiteboard(
       prepareImage(squareOn(20, 10, WHITE, BLACK)),
       {
@@ -235,7 +238,7 @@ describe("convertToWhiteboard in outline mode", () => {
 });
 
 describe("trimBounds", () => {
-  it("returns the box around the visible pixels", () => {
+  it("retorna a caixa em volta dos pixels visíveis", () => {
     const out = convertToWhiteboard(
       prepareImage(squareOn(10, 4, WHITE, BLACK)),
       {
@@ -252,7 +255,7 @@ describe("trimBounds", () => {
     });
   });
 
-  it("returns null for an empty result", () => {
+  it("retorna null para um resultado vazio", () => {
     expect(
       trimBounds({
         data: new Uint8ClampedArray(4 * 4 * 4),

@@ -1,4 +1,6 @@
-/** Waves that bend the outline: how many lobes each adds around the circle, and its largest share of the radius. */
+/**
+ * Ondas que curvam o contorno: quantos lóbulos cada uma acrescenta em volta do círculo e a sua maior fração do raio.
+ */
 const WAVES = [
   { lobes: 2, maxAmplitude: 0.22 },
   { lobes: 3, maxAmplitude: 0.15 },
@@ -12,10 +14,10 @@ type Wave = {
   phase: number;
 };
 
-/** A blob whose outline is a circle bent by a few sine waves; drifting the waves reshapes it. */
+/** Uma mancha cujo contorno é um círculo curvado por algumas ondas senoidais; deslocar as ondas a remodela. */
 export class RevealShape {
   private readonly waves: Wave[];
-  /** Largest value `scaleAt` can return, for bounding the area to check. */
+  /** Maior valor que `scaleAt` pode retornar, para limitar a área a verificar. */
   readonly maxScale =
     1 + WAVES.reduce((sum, wave) => sum + wave.maxAmplitude, 0);
 
@@ -27,7 +29,7 @@ export class RevealShape {
     }));
   }
 
-  /** Multiplier of the base radius in the direction of `angle` (radians). */
+  /** Multiplicador do raio base na direção de `angle` (radianos). */
   scaleAt(angle: number): number {
     return this.waves.reduce(
       (scale, { lobes, amplitude, phase }) =>
@@ -36,7 +38,7 @@ export class RevealShape {
     );
   }
 
-  /** Randomly reshapes the outline; `amount` 0 leaves it as is, 1 is a strong change. */
+  /** Remodela o contorno aleatoriamente; `amount` 0 o deixa como está, 1 é uma mudança forte. */
   drift(amount: number) {
     for (const wave of this.waves) {
       wave.phase += (this.random() - 0.5) * 2 * amount;

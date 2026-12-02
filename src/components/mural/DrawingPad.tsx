@@ -20,14 +20,20 @@ interface Stroke {
   color: string;
   width: number;
   erase: boolean;
-  /** Mouse strokes go through the stabilizer; pen and touch are already steady, and lag under a finger feels broken. */
+  /** Traços do mouse passam pelo estabilizador; caneta e toque já são estáveis, e atraso sob o dedo parece defeito. */
   stabilized: boolean;
 }
 
-/** Drawing resolution; the canvas scales to the screen, and pointer positions are mapped back to these pixels. */
+/**
+ * Resolução do desenho; o canvas se ajusta à tela, e as posições do ponteiro são convertidas de volta para esses
+ * pixels.
+ */
 const CANVAS = { width: 800, height: 500 };
 
-/** Stabilizer string length, in canvas pixels: long enough to swallow mouse tremor, short enough to keep small loops. */
+/**
+ * Comprimento da corda do estabilizador, em pixels do canvas: longo o bastante para absorver o tremor do mouse, curto o
+ * bastante para manter laços pequenos.
+ */
 const STABILIZER_RADIUS = 6;
 
 const THICKNESSES = [
@@ -39,7 +45,10 @@ const THICKNESSES = [
 const TOOL_BUTTON_CLASS =
   "inline-flex items-center gap-2 border border-paper/30 px-3 py-2 text-xs uppercase hover:border-accent disabled:pointer-events-none disabled:opacity-40";
 
-/** Strokes run through the midpoints between samples, so a fast hand draws curves instead of straight segments. */
+/**
+ * Os traços passam pelos pontos médios entre as amostras, então uma mão rápida desenha curvas em vez de segmentos
+ * retos.
+ */
 function drawStroke(
   context: CanvasRenderingContext2D,
   { points, color, width, erase }: Stroke,
@@ -76,8 +85,8 @@ function drawStroke(
 }
 
 /**
- * Free drawing with the whiteboard markers; the result leaves through the same actions as a converted image.
- * `header` sits atop the controls column, level with the top of the board.
+ * Desenho livre com os marcadores de quadro branco; o resultado sai pelas mesmas ações de uma imagem convertida.
+ * `header` fica no topo da coluna de controles, alinhado com o topo do quadro.
  */
 export function DrawingPad({ header }: { header?: ReactNode }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -110,7 +119,7 @@ export function DrawingPad({ header }: { header?: ReactNode }) {
     current.current = {
       points: [toCanvas(event)],
       color: markerColor(MARKERS[marker]!),
-      // The eraser is wider than the marker so cleaning up doesn't take many passes.
+      // A borracha é mais larga que o marcador para que limpar não exija muitas passadas.
       width: erasing ? thickness * 2.5 : thickness,
       erase: erasing,
       stabilized: event.pointerType === "mouse",
@@ -121,7 +130,8 @@ export function DrawingPad({ header }: { header?: ReactNode }) {
   function onPointerMove(event: PointerEvent<HTMLCanvasElement>) {
     const stroke = current.current;
     if (!stroke) return;
-    // Coalesced events carry the samples the browser merged between frames, which keeps fast strokes smooth.
+    // Eventos coalescidos trazem as amostras que o navegador juntou entre frames, o que mantém suaves os traços
+    // rápidos.
     for (const sample of event.nativeEvent.getCoalescedEvents?.() ?? [
       event.nativeEvent,
     ]) {

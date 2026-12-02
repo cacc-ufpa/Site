@@ -1,9 +1,12 @@
 const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*+=<>/?";
-/** How often scrambled characters change: slow enough to read as flicker, not noise. */
+/** Com que frequência os caracteres embaralhados mudam: devagar o bastante para parecer cintilação, não ruído. */
 const FRAME_MS = 35;
-/** Time with every character scrambled before the first one settles. */
+/** Tempo com todos os caracteres embaralhados antes que o primeiro se assente. */
 const HOLD_MS = 80;
-/** Characters settle left to right within this time, so long titles take as long as short ones at most. */
+/**
+ * Os caracteres se assentam da esquerda para a direita dentro deste tempo, então títulos longos levam no máximo o mesmo
+ * tempo que os curtos.
+ */
 const SPREAD_MS = 300;
 const MAX_STAGGER_MS = 20;
 
@@ -18,8 +21,9 @@ function canAnimate(): boolean {
 }
 
 /**
- * Replaces the title's text with one span per character, keeping a screen-reader copy of the real text. Each word is
- * kept on one line: scrambled characters are inline-blocks, which would otherwise allow breaks inside the word.
+ * Substitui o texto do título por um span por caractere, mantendo uma cópia do texto real para leitores de tela. Cada
+ * palavra fica em uma única linha: os caracteres embaralhados são inline-blocks, que senão permitiriam quebras no meio
+ * da palavra.
  */
 function splitIntoCharacters(element: HTMLElement, text: string) {
   const reader = document.createElement("span");
@@ -48,9 +52,9 @@ function splitIntoCharacters(element: HTMLElement, text: string) {
 }
 
 /**
- * Titles marked `data-decode` (see DecodeText.astro) scramble and settle left to right the first time they show up on
- * screen. Until then they stay transparent (styles.css), so they keep their place in the layout and the
- * accessibility tree.
+ * Títulos marcados com `data-decode` (veja DecodeText.astro) se embaralham e se assentam da esquerda para a direita na
+ * primeira vez que aparecem na tela. Até lá eles ficam transparentes (styles.css), então mantêm o lugar no layout e na
+ * árvore de acessibilidade.
  */
 export function initDecodeText(): () => void {
   const elements = document.querySelectorAll<HTMLElement>("[data-decode]");

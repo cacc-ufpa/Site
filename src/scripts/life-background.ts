@@ -1,17 +1,20 @@
 import { Life } from "@/scripts/life";
 
 const CELL_PX = 16;
-/** Drawn square inside each cell; the rest is the gap that makes the grid read as pixels. */
+/** Quadrado desenhado dentro de cada célula; o resto é o espaço que faz a grade parecer de pixels. */
 const DOT_PX = 13;
 const STEP_MS = 120;
 const DENSITY = 0.22;
-/** Below this share of live cells, or after this many steps without change, a glider is dropped in to stir it up. */
+/**
+ * Abaixo desta fração de células vivas, ou depois deste número de passos sem mudança, um glider é inserido para agitar
+ * a grade.
+ */
 const MIN_POPULATION = 0.04;
 const MAX_QUIET_STEPS = 10;
 
 /**
- * Conway's Game of Life in the accent color on the `canvas.life-background` behind the footer. It runs only while
- * on screen.
+ * O Jogo da Vida de Conway na cor de destaque, no `canvas.life-background` atrás do rodapé. Só roda enquanto está na
+ * tela.
  */
 export function initLifeBackground(): () => void {
   const canvas = document.querySelector<HTMLCanvasElement>(
@@ -85,7 +88,7 @@ export function initLifeBackground(): () => void {
 
   const resizeObserver = new ResizeObserver(resize);
   resizeObserver.observe(canvas);
-  // With reduced motion, the first random generation stays as a still pattern.
+  // Com movimento reduzido, a primeira geração aleatória fica como um padrão parado.
   const visibility = new IntersectionObserver(([entry]) => {
     cancelAnimationFrame(frame);
     if (entry?.isIntersecting && !reducedMotion)

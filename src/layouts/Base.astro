@@ -4,7 +4,10 @@ import Footer from "@/components/Footer.astro";
 import Header from "@/components/Header.astro";
 import "@/styles.css";
 
-/** Every page: head tags, header, main content and footer. `og` adds Open Graph tags for sharing. */
+/**
+ * Toda página: tags do head, cabeçalho, conteúdo principal e rodapé. `og` adiciona tags Open Graph para
+ * compartilhamento.
+ */
 interface Props {
   title: string;
   description?: string;
@@ -16,7 +19,7 @@ interface Props {
     image?: string;
   };
   canonical?: string;
-  /** Keeps the page out of search results. */
+  /** Mantém a página fora dos resultados de busca. */
   noindex?: boolean;
 }
 const {
@@ -84,8 +87,9 @@ const {
       Pular para o conteúdo
     </a>
     <Header />
-    {/* At least one screen tall (minus the sticky header), so the footer only shows after scrolling, even on short
-        pages. lvh, not svh: on mobile the footer must stay below the fold even when the browser bar collapses. */}
+    {/* Pelo menos uma tela de altura (menos o cabeçalho fixo), para que o rodapé só apareça depois de rolar, mesmo em
+        páginas curtas. lvh, não svh: no celular o rodapé precisa ficar abaixo da dobra mesmo quando a barra do
+        navegador se recolhe. */}
     <main id="main" class="min-h-[calc(100lvh-var(--header-h))]">
       <slot />
     </main>

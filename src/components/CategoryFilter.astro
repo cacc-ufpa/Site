@@ -4,18 +4,18 @@ import Notice from "@/components/Notice.astro";
 import { FILTER_CHIP_CLASS } from "@/components/styles";
 
 /**
- * Category chips (and an optional "open only" check box) over a list. The slot holds the list, with each item wrapped
- * in a `FilterItem`; src/scripts/category-filter.ts shows and hides them.
+ * Chips de categoria (e uma caixa de seleção opcional "só abertas") sobre uma lista. O slot recebe a lista, com cada
+ * item dentro de um `FilterItem`; src/scripts/category-filter.ts os mostra e esconde.
  */
 interface Props {
-  /** Accessible name of the chip group. */
+  /** Nome acessível do grupo de chips. */
   label: string;
-  /** Text of the chip that shows everything. */
+  /** Texto do chip que mostra tudo. */
   all: string;
   categories: string[];
-  /** Shown when no item matches the chosen filters. */
+  /** Exibido quando nenhum item corresponde aos filtros escolhidos. */
   empty: string;
-  /** Label of the check box that keeps only items marked open. */
+  /** Rótulo da caixa de seleção que mantém só os itens marcados como abertos. */
   openOnly?: string;
 }
 const { label, all, categories, empty, openOnly } = Astro.props;

@@ -10,7 +10,7 @@ const WAYS = [
 
 type Way = (typeof WAYS)[number]["value"];
 
-/** The two ways to make a contribution: drawing on the page, or converting an image into whiteboard strokes. */
+/** As duas formas de criar uma contribuição: desenhar na página ou converter uma imagem em traços de quadro branco. */
 export function ContributionEditor() {
   const [way, setWay] = useState<Way>("draw");
   const waySwitch = (
@@ -28,7 +28,7 @@ export function ContributionEditor() {
   );
   return (
     <>
-      {/* Both stay mounted so switching back keeps the drawing or the uploaded image. */}
+      {/* Os dois continuam montados para que voltar a um deles mantenha o desenho ou a imagem enviada. */}
       <div hidden={way !== "draw"}>
         <DrawingPad header={waySwitch} />
       </div>

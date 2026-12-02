@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 export const Dialog = DialogPrimitive.Root;
 
-/** Centered modal box over a dimmed page, with a close button in the corner. */
+/** Caixa modal centralizada sobre a página escurecida, com um botão de fechar no canto. */
 export function DialogContent({
   className,
   children,

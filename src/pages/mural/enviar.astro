@@ -14,8 +14,8 @@ import {
   <section class="mx-auto max-w-7xl px-4 py-(--section-y) md:px-8">
     <ContributionEditor client:load />
   </section>
-  {/* Never shown or submitted: Netlify Forms registers the form, and the fields it accepts, from this static HTML at
-      deploy time. The island posts its own FormData (src/lib/mural-submission.ts). */}
+  {/* Nunca é exibido nem enviado: o Netlify Forms registra o formulário, e os campos que ele aceita, a partir deste
+      HTML estático no deploy. A ilha envia o seu próprio FormData (src/lib/mural-submission.ts). */}
   <form
     name={MURAL_FORM}
     data-netlify="true"

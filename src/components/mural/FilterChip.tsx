@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { FILTER_CHIP_CLASS } from "@/components/styles";
 
-/** React twin of the chips in CategoryFilter.astro, for choices made inside the mural islands. */
+/** Versão React dos chips do CategoryFilter.astro, para escolhas feitas dentro das ilhas do mural. */
 export function FilterChip({
   active,
   onClick,

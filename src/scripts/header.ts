@@ -1,4 +1,7 @@
-/** Scroll position past which the bar may slide away: below the page hero (marked `data-hero`), or one screen down on pages without one. */
+/**
+ * Posição de rolagem a partir da qual a barra pode deslizar para fora: abaixo do hero da página (marcado com
+ * `data-hero`), ou uma tela abaixo nas páginas sem hero.
+ */
 function hideBarAfter(): number {
   const hero = document.querySelector<HTMLElement>("[data-hero]");
   return hero
@@ -7,8 +10,8 @@ function hideBarAfter(): number {
 }
 
 /**
- * The site header (Header.astro) floats once the page scrolls, slides away while scrolling down past the hero and
- * opens the mobile menu.
+ * O cabeçalho do site (Header.astro) flutua quando a página rola, desliza para fora ao rolar para baixo depois do hero
+ * e abre o menu mobile.
  */
 export function initHeader(): () => void {
   const header = document.querySelector<HTMLElement>(".site-header");
@@ -32,7 +35,7 @@ export function initHeader(): () => void {
   const onScroll = () => {
     const y = window.scrollY;
     flag("data-floating", y > 8);
-    // Ignore tiny deltas so trackpad jitter doesn't flicker the bar.
+    // Ignora deslocamentos muito pequenos para que o tremor do trackpad não faça a barra piscar.
     if (Math.abs(y - lastY) < 6) return;
     hidden = y > lastY && y >= hideBarAfter();
     lastY = y;

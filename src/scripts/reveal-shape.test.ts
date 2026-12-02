@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { RevealShape } from "@/scripts/reveal-shape";
 
-/** Deterministic stand-in for Math.random, cycling through a fixed sequence. */
+/** Substituto determinístico de Math.random, que percorre uma sequência fixa. */
 const sequence = (...values: number[]) => {
   let i = 0;
   return () => values[i++ % values.length]!;
@@ -10,7 +10,7 @@ const sequence = (...values: number[]) => {
 const angles = Array.from({ length: 36 }, (_, i) => (i / 36) * 2 * Math.PI);
 
 describe("RevealShape", () => {
-  it("stays between the circle shrunk and grown by its waves", () => {
+  it("fica entre o círculo encolhido e o ampliado pelas suas ondas", () => {
     const shape = new RevealShape(sequence(0.9, 0.1, 0.7, 0.4, 0.99, 0.6));
     const minScale = 2 - shape.maxScale;
 
@@ -20,14 +20,14 @@ describe("RevealShape", () => {
     }
   });
 
-  it("is not a circle", () => {
+  it("não é um círculo", () => {
     const shape = new RevealShape(sequence(0.9, 0.1, 0.7, 0.4, 0.99, 0.6));
     const scales = angles.map((angle) => shape.scaleAt(angle));
 
     expect(Math.max(...scales) - Math.min(...scales)).toBeGreaterThan(0.1);
   });
 
-  it("keeps its outline when drifting by 0 and changes it when drifting by 1", () => {
+  it("mantém o contorno ao deslocar 0 e o muda ao deslocar 1", () => {
     const shape = new RevealShape(
       sequence(0.9, 0.1, 0.7, 0.4, 0.99, 0.6, 0.2, 0.8),
     );

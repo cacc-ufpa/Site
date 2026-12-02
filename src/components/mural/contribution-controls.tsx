@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { setDraft } from "@/lib/mural";
 import { MARKERS, markerColor, trimBounds } from "@/lib/whiteboard";
 
-/** The canvas content cropped to its visible pixels, as a PNG; null when nothing is drawn. */
+/** O conteúdo do canvas recortado nos pixels visíveis, como PNG; null quando nada foi desenhado. */
 async function trimmedPng(
   canvas: HTMLCanvasElement,
 ): Promise<{ blob: Blob; width: number; height: number } | null> {
@@ -36,7 +36,7 @@ async function trimmedPng(
   return blob && { blob, width: bounds.width, height: bounds.height };
 }
 
-/** Sends a finished contribution on: to the mural to pick its spot, or to the student's disk. */
+/** Envia uma contribuição pronta adiante: para o mural, para escolher o lugar, ou para o disco do estudante. */
 export function ContributionActions({
   canvas,
   disabled,

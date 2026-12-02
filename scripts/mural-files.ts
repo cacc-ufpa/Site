@@ -1,5 +1,5 @@
-// What the mural approval and removal scripts share: where approved contributions live and how a run reports back to
-// the GitHub workflow that started it.
+// O que os scripts de aprovação e remoção do mural compartilham: onde ficam as contribuições aprovadas e como uma
+// execução informa o workflow do GitHub que a iniciou.
 
 import { existsSync } from "node:fs";
 import { appendFile, readFile, readdir } from "node:fs/promises";
@@ -18,7 +18,7 @@ export const imagePath = (slug: string) => path.join(IMAGE_DIR, `${slug}.png`);
 
 export type ApprovedContribution = Contribuicao & { slug: string };
 
-/** Reads content/mural with the same schema the site builds with, so a broken file fails here too. */
+/** Lê content/mural com o mesmo schema usado no build do site, então um arquivo quebrado falha aqui também. */
 export async function readApproved(): Promise<ApprovedContribution[]> {
   if (!existsSync(CONTENT_DIR)) return [];
   const files = (await readdir(CONTENT_DIR)).filter((f) => f.endsWith(".md"));
@@ -34,7 +34,7 @@ export async function readApproved(): Promise<ApprovedContribution[]> {
   );
 }
 
-/** Prints the summary and hands it, plus the step outputs, to the workflow. */
+/** Imprime o resumo e o entrega, junto com as saídas do step, ao workflow. */
 export async function report(
   summary: string,
   outputs: Record<string, string>,
@@ -51,7 +51,10 @@ export async function report(
     );
 }
 
-/** Runs `main` when the file is executed directly (not imported), failing the workflow step with a readable message. */
+/**
+ * Roda `main` quando o arquivo é executado diretamente (não importado), fazendo o step do workflow falhar com uma
+ * mensagem legível.
+ */
 export function runAsScript(
   moduleUrl: string,
   main: () => Promise<void>,

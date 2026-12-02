@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import type { AstroIntegration } from "astro";
 import sharp, { type Sharp } from "sharp";
 
-/** Longest side kept: cards and photos never show wider than ~600 CSS pixels, so this covers screens up to 2.5x. */
+/** Maior lado mantido: cards e fotos nunca aparecem com mais de ~600 pixels CSS, então isso cobre telas de até 2,5x. */
 const MAX_SIDE = 1600;
 
 const encoders: Record<string, (image: Sharp) => Sharp> = {
@@ -25,9 +25,10 @@ async function listFiles(dir: string): Promise<string[]> {
 }
 
 /**
- * Shrinks the images under `public/<dir>` in the build output only. Content authors add photos and posters straight
- * from a phone or a design tool, often several megabytes each; the repo keeps those originals and every path stays the
- * same, so content files need no change. (Astro's own image optimization only covers images imported from `src/`.)
+ * Reduz as imagens em `public/<dir>` só na saída do build. Quem cria conteúdo adiciona fotos e cartazes direto do
+ * celular ou de uma ferramenta de design, muitas vezes com vários megabytes cada; o repositório mantém esses originais
+ * e todos os caminhos continuam iguais, então os arquivos de conteúdo não mudam. (A otimização de imagens do próprio
+ * Astro só cobre imagens importadas de `src/`.)
  */
 export function optimizeImages(dir = "images"): AstroIntegration {
   return {
@@ -42,7 +43,7 @@ export function optimizeImages(dir = "images"): AstroIntegration {
           const encode = encoders[path.extname(file).toLowerCase()];
           if (!encode) continue;
           const original = await readFile(file);
-          // rotate() bakes in the EXIF orientation, which re-encoding would otherwise drop with the rest of the metadata.
+          // rotate() aplica a orientação do EXIF, que a recodificação descartaria junto com o resto dos metadados.
           const image = sharp(original).rotate().resize({
             width: MAX_SIDE,
             height: MAX_SIDE,
@@ -60,7 +61,7 @@ export function optimizeImages(dir = "images"): AstroIntegration {
         }
         if (before > 0) {
           const mb = (bytes: number) => (bytes / 1024 / 1024).toFixed(1);
-          logger.info(`Images in /${dir}: ${mb(before)} MB → ${mb(after)} MB`);
+          logger.info(`Imagens em /${dir}: ${mb(before)} MB → ${mb(after)} MB`);
         }
       },
     },

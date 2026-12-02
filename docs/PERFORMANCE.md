@@ -1,26 +1,26 @@
-# Performance
+# Desempenho
 
-How the site stays fast on a first visit, when nothing is in the browser cache yet.
+Como o site continua rápido na primeira visita, quando ainda não há nada no cache do navegador.
 
-## Static HTML
+## HTML estático
 
-Every page is built to an HTML file (see [ARCHITECTURE.md](ARCHITECTURE.md)), which Netlify serves from its CDN. Markdown, YAML and the content schemas run only at build time; the browser downloads none of them.
+Cada página é gerada como um arquivo HTML (veja [ARCHITECTURE.md](ARCHITECTURE.md)), que o Netlify serve pela sua CDN. Markdown, YAML e os schemas de conteúdo rodam só no build; o navegador não baixa nenhum deles.
 
-## JavaScript only where needed
+## JavaScript só onde é preciso
 
-Pages ship one small bundle with the scripts in `src/scripts/` and Astro's page-change router. React loads only on the home page (the mural board) and on `/mural/enviar` (the drawing tools); the board loads after the rest of the page, since it is `client:only`.
+As páginas enviam um bundle pequeno com os scripts de `src/scripts/` e o roteador de troca de página do Astro. O React só carrega na página inicial (o quadro do mural) e em `/mural/enviar` (as ferramentas de desenho); o quadro carrega depois do resto da página, já que é `client:only`.
 
-## Images
+## Imagens
 
-- `integrations/optimize-images.ts` runs after the build and recompresses every image under `public/images` in `dist/`: at most 1600 px on the longest side (cards never show wider than ~600 CSS px), PNG as palette PNG, JPEG with mozjpeg. A file is only replaced when the result is smaller. The repository keeps the originals and every path stays the same, so content files need no change. The build log prints the total before and after (about 20 MB down to about 5 MB).
-- The home hero photo goes through `astro:assets`, which writes WebP versions in four widths with `srcset`, so phones don't download the desktop size.
-- Card images load lazily.
+- `integrations/optimize-images.ts` roda depois do build e recomprime em `dist/` cada imagem de `public/images`: no máximo 1600 px no lado maior (os cards nunca aparecem com mais de ~600 px CSS), PNG como PNG com paleta, JPEG com mozjpeg. Um arquivo só é substituído quando o resultado é menor. O repositório mantém os originais e todos os caminhos continuam iguais, então os arquivos de conteúdo não mudam. O log do build mostra o total antes e depois (de cerca de 20 MB para cerca de 5 MB).
+- A foto do hero da página inicial passa pelo `astro:assets`, que gera versões WebP em quatro larguras com `srcset`, para que celulares não baixem o tamanho de desktop.
+- As imagens dos cards carregam sob demanda (lazy loading).
 
-## Links preload their page
+## Links pré-carregam a página
 
-Every internal link prefetches its page on hover (`prefetch` in `astro.config.ts`), so the page change after a click usually needs no network.
+Todo link interno pré-carrega a sua página quando o cursor passa sobre ele (`prefetch` em `astro.config.ts`), então a troca de página depois do clique normalmente não precisa de rede.
 
-## Decisions
+## Decisões
 
-- **Same format and path for content images instead of WebP.** Converting to WebP would cut the posters further but would change every image path in the content; recompressing in place already gets most of the gain.
-- **Prefetch on hover instead of on viewport.** Prefetching every visible link would download most of the site on the home page, which links to everything.
+- **Mesmo formato e caminho para as imagens de conteúdo em vez de WebP.** Converter para WebP reduziria ainda mais os cartazes, mas mudaria o caminho de cada imagem no conteúdo; recomprimir no lugar já traz a maior parte do ganho.
+- **Pré-carregar ao passar o cursor em vez de ao aparecer na tela.** Pré-carregar todo link visível baixaria a maior parte do site na página inicial, que aponta para tudo.

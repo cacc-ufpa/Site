@@ -7,8 +7,8 @@ import { initLifeBackground } from "@/scripts/life-background";
 import { initSpotlight } from "@/scripts/spotlight";
 
 /**
- * The site's small behaviors. Page changes swap the document without reloading (ClientRouter), so each one starts on
- * every page load and stops before the next swap.
+ * Os pequenos comportamentos do site. As trocas de página substituem o documento sem recarregar (ClientRouter), então
+ * cada um começa a cada carregamento de página e para antes da próxima troca.
  */
 let cleanups: (() => void)[] = [];
 

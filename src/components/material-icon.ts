@@ -24,7 +24,8 @@ const MATERIAL_ICONS: Record<string, LucideIcon> = {
   trilha: RouteIcon,
 };
 
-// Content editors type the material type by hand ("Prática", "PRATICA"), so match it without case or accents.
+// Quem edita o conteúdo digita o tipo de material à mão ("Prática", "PRATICA"), então a comparação ignora maiúsculas e
+// acentos.
 export function materialIcon(type: string): LucideIcon {
   const key = type
     .normalize("NFD")

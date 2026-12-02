@@ -1,96 +1,96 @@
 # Mural
 
-A shared whiteboard on the home page (`/#mural`) where students leave a drawing or signature. Contributions are never edited by others, every one is moderated before it shows up, and moderators can remove one later.
+Um quadro branco compartilhado na página inicial (`/#mural`) onde os estudantes deixam um desenho ou uma assinatura. Ninguém edita a contribuição de outra pessoa, cada uma é moderada antes de aparecer e os moderadores podem removê-la depois.
 
-## Contribution flow
+## Fluxo de contribuição
 
-1. **Make it** at `/mural/enviar`: draw on the page (`DrawingPad`) or upload an image (`WhiteboardConverter`), which is converted to the whiteboard style (background removed, colors snapped to the marker palette). Both produce a PNG cropped to its visible pixels.
-2. **Place it** on the home board: "Colocar no mural" keeps the PNG in memory and changes page without reloading (`navigate` from `astro:transitions/client`), so it survives the trip; a reload drops it. It arrives selected on a random free spot; the author drags it and resizes it from the corners.
-3. **Send it**: "Confirmar" asks for name, entry year and consent, checks them (`invalidFields` in `src/lib/mural-submission.ts`) and posts the PNG plus its position to Netlify Forms (form `mural`). Nothing reaches the repository yet.
-4. **Moderate it** (see below). Once approved, it is a commit and appears after the next deploy.
+1. **Criar** em `/mural/enviar`: desenhar na página (`DrawingPad`) ou enviar uma imagem (`WhiteboardConverter`), que é convertida para o estilo de quadro branco (fundo removido, cores ajustadas à paleta de marcadores). Os dois produzem um PNG recortado nos pixels visíveis.
+2. **Posicionar** no quadro da página inicial: "Colocar no mural" guarda o PNG na memória e troca de página sem recarregar (`navigate` de `astro:transitions/client`), para que ele sobreviva à viagem; recarregar a página o descarta. Ele chega selecionado em um lugar livre aleatório; o autor o arrasta e o redimensiona pelos cantos.
+3. **Enviar**: "Confirmar" pede nome, ano de ingresso e consentimento, os valida (`invalidFields` em `src/lib/mural-submission.ts`) e envia o PNG com a sua posição para o Netlify Forms (formulário `mural`). Nada chega ao repositório ainda.
+4. **Moderar** (veja abaixo). Depois de aprovada, a contribuição vira um commit e aparece no próximo deploy.
 
-## Whiteboard conversion
+## Conversão para quadro branco
 
-Uploads run through `src/lib/whiteboard.ts` in the browser, in one of two modes:
+As imagens enviadas passam por `src/lib/whiteboard.ts` no navegador, em um de dois modos:
 
-- **Desenho** keeps the artwork. The background is the median color of the image border. Background-like pixels connected to the border are removed according to the level slider. Pixels enclosed by strokes are only removed when they nearly match the paper (inside an "o", for example), so light fills inside an outline stay.
-- **Imagem pronta** traces edges, for photos and ready-made images.
+- **Desenho** mantém o traço. O fundo é a cor mediana da borda da imagem. Pixels parecidos com o fundo ligados à borda são removidos conforme o controle de nível. Pixels cercados por traços só são removidos quando quase coincidem com o papel (dentro de um "o", por exemplo), então preenchimentos claros dentro de um contorno ficam.
+- **Imagem pronta** traça as bordas, para fotos e imagens prontas.
 
-Each kept pixel takes a marker color. Grays go to black. Any other color picks the marker with the closest hue, with lightness only separating similar hues (brown from orange). Muted and pastel tones therefore keep their color instead of turning black.
+Cada pixel mantido recebe uma cor de marcador. Cinzas viram preto. Qualquer outra cor fica com o marcador de matiz mais próximo, e a luminosidade só separa matizes parecidos (marrom de laranja). Assim, tons apagados e pastéis mantêm a cor em vez de virar preto.
 
-## Data model
+## Modelo de dados
 
-Each approved contribution is two files:
+Cada contribuição aprovada são dois arquivos:
 
-- `public/images/mural/<slug>.png`, the image.
-- `content/mural/<slug>.md`, frontmatter only:
+- `public/images/mural/<slug>.png`, a imagem.
+- `content/mural/<slug>.md`, só com frontmatter:
 
 ```yaml
 name: "Ana Silva"
-turma: "2023" # year the author entered the course
+turma: "2023" # ano de ingresso do autor no curso
 image: "/images/mural/<slug>.png"
-x: 1600 # position and size in board units
+x: 1600 # posição e tamanho em unidades do quadro
 y: 900
 width: 200
 height: 200
 date: 2026-11-30
-code: "K7P2QX" # code from the notification email
-submission: "65a1f0c2e4b0d1a2b3c4d5e6" # Netlify submission ID
+code: "K7P2QX" # código do e-mail de aviso
+submission: "65a1f0c2e4b0d1a2b3c4d5e6" # ID do envio no Netlify
 ```
 
-The slug is `<approval date>-<name>-<last 6 characters of the submission ID>`. Every field is required: the site, the tests and both scripts read these files with `contribuicaoSchema` (`src/lib/schemas.ts`), so a broken file fails the build, the tests and the next moderation run alike. The home page passes the board only the fields it shows, so `code` and `submission` never reach the page HTML.
+O slug é `<data de aprovação>-<nome>-<últimos 6 caracteres do ID do envio>`. Todos os campos são obrigatórios: o site, os testes e os dois scripts leem esses arquivos com `contribuicaoSchema` (`src/lib/schemas.ts`), então um arquivo quebrado faz falhar igualmente o build, os testes e a próxima moderação. A página inicial passa ao quadro só os campos que ele mostra, então `code` e `submission` nunca chegam ao HTML da página.
 
-## Board rules
+## Regras do quadro
 
-All geometry lives in `src/lib/mural-geometry.ts`, shared by the site, the tests and the approval script.
+Toda a geometria fica em `src/lib/mural-geometry.ts`, compartilhada pelo site, pelos testes e pelo script de aprovação.
 
-- The board is 1200 units tall and at least 2400 wide. When a 320×320 contribution no longer fits anywhere, it grows sideways in steps of 600 (`boardFor`).
-- A contribution takes at most 320×320 units of area, has sides of at least 40 and keeps 12 units of space from its neighbors.
-- The view opens zoomed out as far as allowed (the board covers the frame, with no empty area around it) and zooms in up to 6×. There is no mouse-wheel zoom; the wheel scrolls the page.
+- O quadro tem 1200 unidades de altura e pelo menos 2400 de largura. Quando uma contribuição de 320×320 não cabe mais em lugar nenhum, ele cresce para os lados em passos de 600 (`boardFor`).
+- Uma contribuição ocupa no máximo uma área de 320×320 unidades, tem lados de pelo menos 40 e mantém 12 unidades de distância das vizinhas.
+- A visualização abre com o menor zoom permitido (o quadro cobre o quadro de exibição, sem área vazia em volta) e aproxima até 6×. Não há zoom pela roda do mouse; a roda rola a página.
 
-## Moderation
+## Moderação
 
-Moderators are the people with write access to the GitHub repository. None of them needs a Netlify account: they see submissions in the notification email and approve through GitHub, which reads Netlify with one shared token.
+Os moderadores são as pessoas com acesso de escrita ao repositório no GitHub. Nenhuma delas precisa de conta no Netlify: elas veem os envios no e-mail de aviso e aprovam pelo GitHub, que lê o Netlify com um único token compartilhado.
 
-1. Netlify emails each moderator a notice for every new submission, with the name, the entry year, a link to the image and a six-character code.
-2. **Approve**: in GitHub go to **Actions → Aprovar contribuição do mural → Run workflow** and paste the code (the submission ID from Netlify → Forms → mural works too). The workflow (`scripts/mural-approve.ts`):
-   - checks the name and entry year with the same rules as the form, since anyone can post to Netlify Forms directly;
-   - re-encodes the image (drops anything besides pixels, caps it at 1024 px);
-   - corrects the size to the image's proportions and the limits;
-   - if another approved contribution already took that area, moves it to the nearest free spot and says so in the run summary;
-   - commits the two files to `main`, which triggers the deploy.
-3. **Reject**: do nothing, or ask someone with Netlify access to delete the submission. Nothing was ever public.
-4. **Remove** (an author's request under the LGPD, or something that slipped past moderation): in GitHub go to **Actions → Remover contribuição do mural → Run workflow** and paste the email code or the slug (the file name in `content/mural/` without `.md`). The workflow (`scripts/mural-remove.ts`):
-   - stops without changes if the reference matches no contribution or more than one;
-   - deletes the two files, runs the tests and commits to `main`, which triggers the deploy;
-   - then deletes the submission from Netlify Forms, which still holds the image, name and entry year.
+1. O Netlify envia a cada moderador um e-mail de aviso para cada novo envio, com o nome, o ano de ingresso, um link para a imagem e um código de seis caracteres.
+2. **Aprovar**: no GitHub, vá em **Actions → Aprovar contribuição do mural → Run workflow** e cole o código (o ID do envio em Netlify → Forms → mural também funciona). O workflow (`scripts/mural-approve.ts`):
+   - valida o nome e o ano de ingresso com as mesmas regras do formulário, já que qualquer pessoa pode enviar direto para o Netlify Forms;
+   - recodifica a imagem (descarta tudo além dos pixels e limita a 1024 px);
+   - corrige o tamanho para as proporções da imagem e os limites;
+   - se outra contribuição aprovada já ocupou aquela área, move a nova para o lugar livre mais próximo e avisa no resumo da execução;
+   - commita os dois arquivos na `main`, o que dispara o deploy.
+3. **Rejeitar**: não faça nada, ou peça a alguém com acesso ao Netlify para apagar o envio. Nada chegou a ficar público.
+4. **Remover** (pedido do autor pela LGPD, ou algo que passou pela moderação): no GitHub, vá em **Actions → Remover contribuição do mural → Run workflow** e cole o código do e-mail ou o slug (o nome do arquivo em `content/mural/` sem o `.md`). O workflow (`scripts/mural-remove.ts`):
+   - para sem mudanças se a referência não corresponder a nenhuma contribuição ou corresponder a mais de uma;
+   - apaga os dois arquivos, roda os testes e commita na `main`, o que dispara o deploy;
+   - depois apaga o envio do Netlify Forms, que ainda guarda a imagem, o nome e o ano de ingresso.
 
-   The workflow has no field for a reason: its logs and commits are public.
+   O workflow não tem campo para o motivo: os logs e commits dele são públicos.
 
-Approval and removal share one `concurrency` group, so they run one at a time: two approvals can't take the same spot, and no run has its push rejected by another.
+A aprovação e a remoção compartilham um mesmo grupo de `concurrency`, então rodam uma de cada vez: duas aprovações não ocupam o mesmo lugar e nenhuma execução tem o push rejeitado por outra.
 
-### Setup
+### Configuração
 
-- Netlify: form detection enabled. It finds the hidden form that `/mural/enviar` renders from `MURAL_FIELDS` (`src/lib/mural-submission.ts`), so the form and what the page posts can't drift apart.
-- Netlify: one form submission email notification for the `mural` form per moderator. Addresses outside the Netlify team work for free once their owner confirms them.
-- GitHub repository secret `NETLIFY_AUTH_TOKEN`: a Netlify personal access token that can read and delete the site's form submissions.
-- GitHub repository variable `NETLIFY_SITE_ID`: the site ID from Netlify (Site configuration → Site details).
-- Each moderator is a GitHub collaborator with write access.
+- Netlify: detecção de formulários ativada. Ela encontra o formulário oculto que `/mural/enviar` renderiza a partir de `MURAL_FIELDS` (`src/lib/mural-submission.ts`), então o formulário e o que a página envia não divergem.
+- Netlify: uma notificação por e-mail de envio do formulário `mural` para cada moderador. Endereços fora da equipe do Netlify funcionam de graça depois que o dono os confirma.
+- Secret `NETLIFY_AUTH_TOKEN` do repositório no GitHub: um token de acesso pessoal do Netlify que consegue ler e apagar os envios de formulário do site.
+- Variável `NETLIFY_SITE_ID` do repositório no GitHub: o ID do site no Netlify (Site configuration → Site details).
+- Cada moderador é colaborador no GitHub com acesso de escrita.
 
-In local development there is no Netlify Forms, so sending is simulated and the page says so.
+No desenvolvimento local não há Netlify Forms, então o envio é simulado e a página avisa isso.
 
-## Checks
+## Verificações
 
-CI (`.github/workflows/ci.yml`) runs the tests on every push, including one that reads `content/mural` with the schema and fails if any two contributions overlap or leave the board. Both moderation workflows run the same tests before committing.
+O CI (`.github/workflows/ci.yml`) roda os testes a cada push, incluindo um que lê `content/mural` com o schema e falha se duas contribuições se sobrepuserem ou saírem do quadro. Os dois workflows de moderação rodam os mesmos testes antes de commitar.
 
-## Decisions
+## Decisões
 
-- **Moderation happens before anything reaches GitHub.** The repository is public, so a pull request per submission would expose unmoderated images. Submissions wait privately in Netlify Forms; approval is a GitHub Action, which keeps "has write access" as the moderator rule and leaves an audit trail.
-- **Collisions are resolved at approval.** Two pending submissions can ask for the same area. Instead of reserving spots (which needs shared server state), the first approved keeps its place and the next moves to the nearest free spot. New contributions start on a random free spot, so collisions stay rare.
-- **One board that grows sideways.** The CACC wants a single board for everyone (about 30 students per year). It grows horizontally, not downward, because on a phone a vertical drag scrolls the page.
-- **Markers are matched by hue in OKLab.** Matching by full color distance turned muted purples black. CIELAB hue bends blues toward purple and left the CACC mascot halfway between the blue and purple markers. Background distance stays in CIELAB, where the level slider was tuned.
-- **Drawings and uploads are both PNG.** Storing strokes as vectors would add a second format with no gain on the board.
-- **Moderators work from email and GitHub, not the Netlify dashboard.** Netlify charges per team member and GitHub collaborators are free, so any number of moderators can approve. The submission code exists because the notification email may not show Netlify's submission ID.
-- **Removal deletes the files instead of hiding them.** A hidden contribution would keep the image public in the repository, which doesn't answer an LGPD request. The image still stays in git history; erasing it from there would mean rewriting `main`, which is left for a concrete request that needs it.
-- **Removal also deletes the Netlify submission, after the push.** Otherwise the author's data would outlive the removal. It runs last so that a Netlify failure never leaves the contribution on the site.
-- **Netlify Forms instead of a backend.** The site has no database or login; Netlify Forms gives private storage, spam filtering and email notices for free. Identity is self-declared (name and entry year), checked by moderation.
+- **A moderação acontece antes de qualquer coisa chegar ao GitHub.** O repositório é público, então um pull request por envio exporia imagens não moderadas. Os envios esperam em privado no Netlify Forms; a aprovação é uma GitHub Action, o que mantém "ter acesso de escrita" como regra para ser moderador e deixa um registro de auditoria.
+- **Colisões são resolvidas na aprovação.** Dois envios pendentes podem pedir a mesma área. Em vez de reservar lugares (o que exige estado compartilhado em um servidor), o primeiro aprovado mantém o lugar e o seguinte vai para o lugar livre mais próximo. Novas contribuições começam em um lugar livre aleatório, então colisões são raras.
+- **Um quadro que cresce para os lados.** O CACC quer um quadro único para todos (cerca de 30 estudantes por ano). Ele cresce na horizontal, não para baixo, porque no celular arrastar na vertical rola a página.
+- **Os marcadores são escolhidos pela matiz em OKLab.** Escolher pela distância total de cor deixava roxos apagados pretos. A matiz em CIELAB puxa azuis para o roxo e deixava o mascote do CACC no meio do caminho entre os marcadores azul e roxo. A distância do fundo continua em CIELAB, onde o controle de nível foi calibrado.
+- **Desenhos e imagens enviadas são PNG.** Guardar traços como vetores criaria um segundo formato sem ganho no quadro.
+- **Os moderadores trabalham pelo e-mail e pelo GitHub, não pelo painel do Netlify.** O Netlify cobra por membro da equipe e colaboradores no GitHub são gratuitos, então qualquer número de moderadores pode aprovar. O código do envio existe porque o e-mail de aviso pode não mostrar o ID do envio no Netlify.
+- **A remoção apaga os arquivos em vez de escondê-los.** Uma contribuição escondida manteria a imagem pública no repositório, o que não atende a um pedido pela LGPD. A imagem continua no histórico do git; apagá-la de lá exigiria reescrever a `main`, o que fica para quando um pedido concreto precisar.
+- **A remoção também apaga o envio no Netlify, depois do push.** Caso contrário, os dados do autor sobreviveriam à remoção. Ela roda por último para que uma falha no Netlify nunca deixe a contribuição no site.
+- **Netlify Forms em vez de um backend.** O site não tem banco de dados nem login; o Netlify Forms oferece armazenamento privado, filtro de spam e avisos por e-mail de graça. A identidade é autodeclarada (nome e ano de ingresso) e conferida pela moderação.

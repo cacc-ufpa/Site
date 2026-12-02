@@ -1,8 +1,8 @@
-// Approves one mural submission from Netlify Forms: downloads it, re-encodes the image, places it (moving it to the
-// nearest free spot if another approved contribution took the area first) and writes the files the site reads.
-// Run by .github/workflows/mural-approve.yml; plain Node runs this TypeScript directly (Node 24+).
+// Aprova um envio do mural no Netlify Forms: baixa o envio, recodifica a imagem, posiciona a contribuição (movendo-a
+// para o lugar livre mais próximo se outra contribuição aprovada ocupou a área antes) e escreve os arquivos que o site
+// lê. Executado por .github/workflows/mural-approve.yml; o Node puro roda este TypeScript diretamente (Node 24+).
 //
-//   NETLIFY_AUTH_TOKEN=… NETLIFY_SITE_ID=… node scripts/mural-approve.ts <code-or-submission-id>
+//   NETLIFY_AUTH_TOKEN=… NETLIFY_SITE_ID=… node scripts/mural-approve.ts <código-ou-id-do-envio>
 
 import { existsSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
@@ -36,13 +36,13 @@ async function netlify<T>(endpoint: string): Promise<T> {
     headers: { Authorization: `Bearer ${requireEnv("NETLIFY_AUTH_TOKEN")}` },
   });
   if (!response.ok)
-    throw new Error(`Netlify API ${endpoint}: ${response.status}`);
+    throw new Error(`API do Netlify ${endpoint}: ${response.status}`);
   return (await response.json()) as T;
 }
 
 function requireEnv(name: string): string {
   const value = process.env[name];
-  if (!value) throw new Error(`Missing environment variable ${name}`);
+  if (!value) throw new Error(`Variável de ambiente ausente: ${name}`);
   return value;
 }
 
@@ -60,27 +60,27 @@ async function findSubmission(reference: string): Promise<NetlifySubmission> {
     );
     if (found) return found;
     if (batch.length < 100)
-      throw new Error(`Submission ${reference} not found on Netlify`);
+      throw new Error(`Envio ${reference} não encontrado no Netlify`);
   }
 }
 
-/** File fields arrive as an object with a temporary download URL. */
+/** Campos de arquivo chegam como um objeto com uma URL de download temporária. */
 function fileUrl(field: unknown): string {
   if (field && typeof field === "object" && "url" in field)
     return String(field.url);
-  throw new Error("Submission has no image");
+  throw new Error("O envio não tem imagem");
 }
 
 async function download(url: string): Promise<Buffer> {
   let response = await fetch(url);
-  // Signed storage URLs reject an Authorization header; Netlify-hosted ones need it.
+  // URLs assinadas de armazenamento rejeitam o cabeçalho Authorization; as hospedadas no Netlify precisam dele.
   if (response.status === 401 || response.status === 403) {
     response = await fetch(url, {
       headers: { Authorization: `Bearer ${requireEnv("NETLIFY_AUTH_TOKEN")}` },
     });
   }
   if (!response.ok)
-    throw new Error(`Image download failed: ${response.status}`);
+    throw new Error(`Falha ao baixar a imagem: ${response.status}`);
   return Buffer.from(await response.arrayBuffer());
 }
 
@@ -98,13 +98,13 @@ export interface Approval {
   moved: boolean;
 }
 
-/** Turns a submission into content/mural/<slug>.md and public/images/mural/<slug>.png. */
+/** Transforma um envio em content/mural/<slug>.md e public/images/mural/<slug>.png. */
 export async function approve(
   submission: NetlifySubmission,
   image: Buffer,
 ): Promise<Approval> {
   if (submission.form_name !== MURAL_FORM)
-    throw new Error(`Submission is from form "${submission.form_name}"`);
+    throw new Error(`O envio é do formulário "${submission.form_name}"`);
   const { data } = submission;
   const name = String(data["name"] ?? "").trim();
   const turma = String(data["turma"] ?? "").trim();
@@ -113,7 +113,9 @@ export async function approve(
     new Date(submission.created_at),
   );
   if (invalid.length > 0)
-    throw new Error(`Invalid ${invalid.join(" and ")}: "${name}", "${turma}"`);
+    throw new Error(
+      `Campos inválidos (${invalid.join(", ")}): "${name}", "${turma}"`,
+    );
   const requested = {
     x: Number(data["x"]),
     y: Number(data["y"]),
@@ -121,14 +123,14 @@ export async function approve(
     height: Number(data["height"]),
   };
   if (!Object.values(requested).every(Number.isFinite))
-    throw new Error("Invalid position");
+    throw new Error("Posição inválida");
 
   const date = submission.created_at.slice(0, 10);
   const slug = `${date}-${slugify(name) || "contribuicao"}-${submission.id.slice(-6)}`;
   const mdPath = contentPath(slug);
-  if (existsSync(mdPath)) throw new Error(`Already approved: ${slug}`);
+  if (existsSync(mdPath)) throw new Error(`Já aprovada: ${slug}`);
 
-  // Re-encoding drops whatever the browser sent besides pixels (metadata, extra chunks) and caps the size.
+  // A recodificação descarta o que o navegador enviou além dos pixels (metadados, chunks extras) e limita o tamanho.
   const { data: png, info } = await sharp(image)
     .resize({
       width: MAX_SIDE,
@@ -145,7 +147,7 @@ export async function approve(
   await mkdir(IMAGE_DIR, { recursive: true });
   await mkdir(CONTENT_DIR, { recursive: true });
   await writeFile(imagePath(slug), png);
-  // JSON strings are valid YAML double-quoted scalars, which keeps names with quotes or colons safe.
+  // Strings JSON são escalares YAML válidos entre aspas duplas, o que mantém seguros nomes com aspas ou dois-pontos.
   const frontmatter = [
     `name: ${JSON.stringify(name)}`,
     `turma: ${JSON.stringify(turma)}`,
@@ -155,8 +157,8 @@ export async function approve(
     `width: ${rect.width}`,
     `height: ${rect.height}`,
     `date: ${date}`,
-    // Both let a moderator remove the contribution later by the same reference they approved it with, and the
-    // removal workflow deletes the Netlify submission by its ID.
+    // Os dois permitem que um moderador remova a contribuição depois pela mesma referência com que a aprovou, e o
+    // workflow de remoção apaga o envio no Netlify pelo seu ID.
     `code: ${JSON.stringify(String(data["code"] ?? ""))}`,
     `submission: ${JSON.stringify(submission.id)}`,
   ].join("\n");
@@ -168,7 +170,7 @@ async function main() {
   const reference = process.argv[2]?.trim();
   if (!reference)
     throw new Error(
-      "Usage: node scripts/mural-approve.ts <code-or-submission-id>",
+      "Uso: node scripts/mural-approve.ts <código-ou-id-do-envio>",
     );
   const submission = await findSubmission(reference);
   const { slug, rect, moved } = await approve(

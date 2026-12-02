@@ -15,7 +15,7 @@ dist
 .astro
 *.local
 
-# Editor directories and files
+# Diretórios e arquivos de editores
 .vscode/*
 !.vscode/extensions.json
 .idea

@@ -8,15 +8,15 @@ import {
 } from "@/lib/mural-submission";
 
 describe("invalidFields", () => {
-  it("accepts a name and an entry year", () => {
+  it("aceita um nome e um ano de ingresso", () => {
     expect(invalidFields({ name: "Ana", turma: "2023" })).toEqual([]);
   });
 
-  it("flags a missing name", () => {
+  it("aponta a falta do nome", () => {
     expect(invalidFields({ name: "   ", turma: "2023" })).toEqual(["name"]);
   });
 
-  it("flags an entry year that isn't a plausible four-digit year", () => {
+  it("aponta um ano de ingresso que não é um ano plausível de quatro dígitos", () => {
     expect(invalidFields({ name: "Ana", turma: "23" })).toEqual(["turma"]);
     expect(invalidFields({ name: "Ana", turma: "1900" })).toEqual(["turma"]);
     expect(
@@ -27,19 +27,19 @@ describe("invalidFields", () => {
     ).toEqual(["turma"]);
   });
 
-  it("flags a name longer than the form allows", () => {
+  it("aponta um nome mais longo do que o formulário permite", () => {
     expect(
       invalidFields({ name: "a".repeat(MAX_NAME_LENGTH + 1), turma: "2023" }),
     ).toEqual(["name"]);
   });
 
-  it("flags every empty field at once", () => {
+  it("aponta todos os campos vazios de uma vez", () => {
     expect(invalidFields({ name: "", turma: "" })).toEqual(["name", "turma"]);
   });
 });
 
 describe("newSubmissionCode", () => {
-  it("makes six characters a moderator can't misread", () => {
+  it("gera seis caracteres que um moderador não tem como confundir", () => {
     expect(newSubmissionCode()).toMatch(/^[2-9A-HJKMNP-Z]{6}$/);
   });
 });
@@ -50,18 +50,18 @@ describe("matchesSubmission", () => {
     code: "K7P2QX",
   };
 
-  it("finds a submission by the code from the email, however it was typed", () => {
+  it("encontra um envio pelo código do e-mail, como quer que tenha sido digitado", () => {
     expect(matchesSubmission("K7P2QX", submission)).toBe(true);
     expect(matchesSubmission(" k7p2qx ", submission)).toBe(true);
   });
 
-  it("finds a submission by its Netlify ID", () => {
+  it("encontra um envio pelo seu ID no Netlify", () => {
     expect(matchesSubmission("65a1f0c2e4b0d1a2b3c4d5e6", submission)).toBe(
       true,
     );
   });
 
-  it("doesn't match another code, or a submission sent without one", () => {
+  it("não corresponde a outro código nem a um envio feito sem código", () => {
     expect(matchesSubmission("K7P2QY", submission)).toBe(false);
     expect(matchesSubmission("", { id: "abc", code: "" })).toBe(false);
   });
@@ -74,20 +74,20 @@ describe("matchesContribution", () => {
     submission: "65a1f0c2e4b0d1a2b3c4d5e6",
   };
 
-  it("finds a contribution by its slug", () => {
+  it("encontra uma contribuição pelo slug", () => {
     expect(matchesContribution(" 2026-12-01-ana-c4d5e6 ", contribution)).toBe(
       true,
     );
   });
 
-  it("finds a contribution by the code or Netlify ID it was approved with", () => {
+  it("encontra uma contribuição pelo código ou pelo ID do Netlify com que foi aprovada", () => {
     expect(matchesContribution("k7p2qx", contribution)).toBe(true);
     expect(matchesContribution("65a1f0c2e4b0d1a2b3c4d5e6", contribution)).toBe(
       true,
     );
   });
 
-  it("doesn't match by name or part of the slug", () => {
+  it("não corresponde pelo nome nem por parte do slug", () => {
     expect(matchesContribution("Ana", contribution)).toBe(false);
     expect(matchesContribution("2026-12-01-ana", contribution)).toBe(false);
   });

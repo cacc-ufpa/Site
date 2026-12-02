@@ -5,19 +5,26 @@ const COL_PX = 18;
 const ROW_PX = 20;
 const FONT_PX = 14;
 const STEP_MS = 70;
-/** Steps run before the first paint, so the rain is already falling instead of starting from an empty screen. */
+/**
+ * Passos executados antes da primeira pintura, para que a chuva já esteja caindo em vez de começar de uma tela vazia.
+ */
 const WARMUP_STEPS = 60;
 const REVEAL_RADIUS_PX = 110;
-/** Time for the reveal to grow in when the pointer enters. */
+/** Tempo para a revelação crescer quando o ponteiro entra. */
 const REVEAL_GROW_MS = 400;
-/** Time for a fully revealed cell the pointer has left to fade out completely, leaving a trail. */
+/** Tempo para uma célula totalmente revelada, que o ponteiro deixou, desaparecer por completo, deixando um rastro. */
 const TRAIL_FADE_MS = 1000;
-/** Chance per step that a bit under the pointer flips, so the patch under a still pointer keeps changing. The trail
- * behind it is left alone, so it keeps showing the bits that were revealed there. */
+/**
+ * Chance, por passo, de um bit sob o ponteiro se inverter, para que a área sob um ponteiro parado continue mudando. O
+ * rastro atrás dele não é alterado, então continua mostrando os bits revelados ali.
+ */
 const REVEAL_FLIP_CHANCE = 0.08;
-/** Pointer travel that reshapes the reveal outline fully; shorter moves bend it proportionally less. */
+/**
+ * Deslocamento do ponteiro que remodela completamente o contorno da revelação; movimentos menores o curvam
+ * proporcionalmente menos.
+ */
 const RESHAPE_DISTANCE_PX = 60;
-/** Below this, a revealed cell counts as gone. */
+/** Abaixo disto, uma célula revelada conta como apagada. */
 const MIN_REVEAL = 0.02;
 
 type Point = { x: number; y: number };
@@ -25,9 +32,9 @@ type Point = { x: number; y: number };
 const easeOutCubic = (t: number) => 1 - (1 - t) ** 3;
 
 /**
- * Falling 0s and 1s in the accent color, each drop's leading digit in the text color, on the two canvases of
- * BinaryRainBackground.astro. The rain runs only while on screen. Moving a mouse over the parent reveals the hidden
- * bits the grid holds around the pointer, leaving a trail that fades.
+ * 0s e 1s caindo na cor de destaque, com o dígito na frente de cada gota na cor do texto, nos dois canvas de
+ * BinaryRainBackground.astro. A chuva só roda enquanto está na tela. Mover o mouse sobre o elemento pai revela os bits
+ * ocultos que a grade guarda em volta do ponteiro, deixando um rastro que se apaga.
  */
 export function initBinaryRain(): () => void {
   const canvas = document.querySelector<HTMLCanvasElement>(
@@ -48,12 +55,14 @@ export function initBinaryRain(): () => void {
     "(prefers-reduced-motion: reduce)",
   ).matches;
   let rain = new BinaryRain(1, 1);
-  /** How revealed each cell is, from 0 to 1: set by the pointer, then fading over time into a trail. */
+  /**
+   * Quanto cada célula está revelada, de 0 a 1: definido pelo ponteiro, depois se apagando com o tempo em um rastro.
+   */
   let revealed = new Float32Array(1);
   let pointer: Point | null = null;
   const shape = new RevealShape();
   let hovering = false;
-  /** Grows from 0 to 1 after the pointer enters, scaling the reveal radius and opacity. */
+  /** Cresce de 0 a 1 depois que o ponteiro entra, escalando o raio e a opacidade da revelação. */
   let strength = 0;
   let frame = 0;
   let revealFrame = 0;
@@ -96,7 +105,10 @@ export function initBinaryRain(): () => void {
     });
   };
 
-  /** Calls `visit` for every cell under the pointer's reveal blob, with its distance from 0 (center) to 1 (edge). */
+  /**
+   * Chama `visit` para cada célula sob a mancha de revelação do ponteiro, com a sua distância de 0 (centro) a 1
+   * (borda).
+   */
   const forEachCellUnderPointer = (
     visit: (col: number, row: number, distance: number) => void,
   ) => {
@@ -119,19 +131,22 @@ export function initBinaryRain(): () => void {
     }
   };
 
-  /** Raises cells under the pointer to their reveal level; cells already brighter from the trail keep theirs. */
+  /**
+   * Eleva as células sob o ponteiro ao seu nível de revelação; células já mais brilhantes por causa do rastro mantêm o
+   * delas.
+   */
   const stamp = () =>
     forEachCellUnderPointer((col, row, distance) => {
       const i = row * rain.cols + col;
       revealed[i] = Math.max(revealed[i]!, (1 - distance) * strength);
     });
 
-  /** Runs every frame while hovering or while a trail is still fading, then stops. */
+  /** Roda a cada frame enquanto há hover ou enquanto um rastro ainda está se apagando, e depois para. */
   const animateReveal = (now: number) => {
     revealFrame = 0;
     const elapsed = lastRevealFrame ? now - lastRevealFrame : 0;
     lastRevealFrame = now;
-    // With reduced motion, nothing grows or lingers: the reveal just follows the pointer.
+    // Com movimento reduzido, nada cresce nem permanece: a revelação só acompanha o ponteiro.
     const fade = reducedMotion ? 1 : elapsed / TRAIL_FADE_MS;
     let lit = false;
     for (let i = 0; i < revealed.length; i++) {
@@ -185,7 +200,7 @@ export function initBinaryRain(): () => void {
     drawReveal();
   };
 
-  // Touch has no hover: a finger only drags across while scrolling, so the reveal would just flash.
+  // O toque não tem hover: um dedo só passa arrastando ao rolar, então a revelação só piscaria.
   const onPointerMove = (event: PointerEvent) => {
     if (event.pointerType === "touch") return;
     const bounds = canvas.getBoundingClientRect();
@@ -203,7 +218,7 @@ export function initBinaryRain(): () => void {
   };
   const onPointerLeave = () => {
     hovering = false;
-    // The next entry grows in again; what is already revealed fades out as a trail.
+    // A próxima entrada cresce de novo; o que já está revelado se apaga como rastro.
     strength = 0;
   };
   host.addEventListener("pointermove", onPointerMove);
@@ -211,7 +226,7 @@ export function initBinaryRain(): () => void {
 
   const resizeObserver = new ResizeObserver(resize);
   resizeObserver.observe(canvas);
-  // With reduced motion, the warmed-up frame stays as a still pattern; the reveal still follows the pointer.
+  // Com movimento reduzido, o frame pré-aquecido fica como um padrão parado; a revelação ainda acompanha o ponteiro.
   const visibility = new IntersectionObserver(([entry]) => {
     cancelAnimationFrame(frame);
     if (entry?.isIntersecting && !reducedMotion)

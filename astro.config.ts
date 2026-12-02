@@ -6,10 +6,12 @@ import { optimizeImages } from "./integrations/optimize-images.ts";
 
 export default defineConfig({
   site: "https://ufpacacc.com",
-  // Pages build to `eventos.html` and links carry no trailing slash, so every URL stays as it was (`/eventos`).
+  // As páginas são geradas como `eventos.html` e os links não têm barra no final, então toda URL continua como era
+  // (`/eventos`).
   build: { format: "file" },
   trailingSlash: "never",
-  // Starts fetching a page when its link is hovered or touched, so it's usually ready by the time the click lands.
+  // Começa a buscar uma página quando o cursor passa sobre o link ou ele é tocado, então ela costuma estar pronta
+  // quando o clique acontece.
   prefetch: { prefetchAll: true, defaultStrategy: "hover" },
   integrations: [
     react(),

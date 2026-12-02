@@ -6,7 +6,7 @@ const column = (rain: BinaryRain) =>
   Array.from(rain.brightness, (value) => Number(value.toFixed(2)));
 
 describe("BinaryRain", () => {
-  it("lights each cell a drop passes and fades the trail behind it", () => {
+  it("acende cada célula por onde a gota passa e apaga o rastro atrás dela", () => {
     const rain = new BinaryRain(1, 4, () => 0.99);
     rain.heads[0] = 0;
     rain.speeds[0] = 1;
@@ -17,7 +17,7 @@ describe("BinaryRain", () => {
     expect(column(rain)).toEqual([0, 0.88, 1, 0]);
   });
 
-  it("lights every row it skips when falling more than one row per step", () => {
+  it("acende cada linha que pula ao cair mais de uma linha por passo", () => {
     const rain = new BinaryRain(1, 4, () => 0.99);
     rain.heads[0] = -0.5;
     rain.speeds[0] = 2.5;
@@ -26,14 +26,14 @@ describe("BinaryRain", () => {
     expect(column(rain)).toEqual([1, 1, 1, 0]);
   });
 
-  it("flips a single cell's digit", () => {
+  it("troca o dígito de uma única célula", () => {
     const rain = new BinaryRain(2, 2, () => 0.99);
     rain.flip(1, 0);
 
     expect(Array.from(rain.digits)).toEqual([1, 0, 1, 1]);
   });
 
-  it("sends a drop back above the top once it leaves the bottom", () => {
+  it("manda a gota de volta para cima do topo quando ela sai por baixo", () => {
     const rain = new BinaryRain(1, 4, () => 0.5);
     rain.heads[0] = 3.5;
     rain.speeds[0] = 1;

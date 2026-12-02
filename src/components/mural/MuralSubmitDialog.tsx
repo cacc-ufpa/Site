@@ -18,7 +18,7 @@ import {
   type SubmissionField,
 } from "@/lib/mural-submission";
 
-/** A text field that turns red with an alert icon on its right when `invalid`. */
+/** Um campo de texto que fica vermelho, com um ícone de alerta à direita, quando `invalid`. */
 function Field({
   invalid,
   className,
@@ -41,7 +41,7 @@ function Field({
   );
 }
 
-/** Asks who is leaving the contribution and sends it, with its spot, for moderation. */
+/** Pergunta quem está deixando a contribuição e a envia, com o seu lugar, para moderação. */
 export function MuralSubmitDialog({
   open,
   onOpenChange,
