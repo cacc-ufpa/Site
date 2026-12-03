@@ -48,8 +48,8 @@ function loadRecaptcha(): Promise<Grecaptcha> {
 
 /**
  * A caixa "Não sou um robô" do reCAPTCHA v2. Informa o token quando a pessoa passa na verificação e `null` quando ele
- * expira, já que o Netlify Forms recusa o envio sem um token válido. Cada token vale para um envio só: para pedir outro,
- * monte o componente de novo (com outra `key`).
+ * expira ou o widget sai da tela, já que o Netlify Forms descarta o envio sem um token válido e só o widget sabe quando
+ * o token expira. Cada token vale para um envio só: para pedir outro, monte o componente de novo (com outra `key`).
  */
 export function Recaptcha({
   onTokenChange,
@@ -83,6 +83,7 @@ export function Recaptcha({
     );
     return () => {
       mounted = false;
+      onTokenChange(null);
     };
   }, [onTokenChange]);
 

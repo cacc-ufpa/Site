@@ -54,7 +54,7 @@ Toda a geometria fica em `src/lib/mural-geometry.ts`, compartilhada pelo site, p
 
 O formulário estático tem `data-netlify-recaptcha="true"`, então o Netlify Forms confere o campo `g-recaptcha-response` de cada envio com a chave secreta e descarta, sem aviso por e-mail e sem contar como spam, os que não trazem um token válido. Isso vale também para um `POST` feito direto no formulário, sem passar pela página. O honeypot (`bot-field`) continua como uma primeira barreira.
 
-O widget (`src/components/mural/Recaptcha.tsx`) só carrega o script do Google quando o diálogo de envio abre. Cada token vale para um envio e expira em dois minutos; enquanto não houver um token válido, "Enviar" fica desabilitado, e depois de um envio que falhou o diálogo monta um widget novo.
+O widget (`src/components/mural/Recaptcha.tsx`) só carrega o script do Google quando o diálogo de envio abre. Cada token vale para um envio e expira em dois minutos, e só o widget que o emitiu avisa a expiração. Por isso o token é descartado junto com o widget: fechar o diálogo exige a verificação de novo ao reabrir, e depois de um envio que falhou o diálogo monta um widget novo. Enquanto não houver um token válido, "Enviar" fica desabilitado.
 
 O alvo são bots enviando em massa, que esgotariam a cota do Netlify Forms e lotariam o e-mail dos moderadores. Uma pessoa que envia várias contribuições à mão não é um problema: a moderação cuida disso.
 

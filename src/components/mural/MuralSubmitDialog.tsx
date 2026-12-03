@@ -80,7 +80,6 @@ export function MuralSubmitDialog({
       );
     } catch {
       setError("Não deu para enviar agora. Tente de novo em alguns minutos.");
-      setRecaptchaToken(null);
       setAttempt((n) => n + 1);
     } finally {
       setSending(false);
