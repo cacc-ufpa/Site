@@ -21,10 +21,14 @@ const demais = todos.filter((c) => !c.highlight);
     description: "O site do CACC é feito pela comunidade.",
   }}
 >
-  {/* Fixo atrás de tudo (src/scripts/swarm-background.ts): o enxame fica parado na janela enquanto a página rola. */}
+  {/*
+    Fixo atrás de tudo (src/scripts/swarm-background.ts): o enxame fica parado na janela enquanto a página rola. A altura
+    é a da janela com a barra de endereço do celular recolhida (lvh), e não a atual: assim ela não muda quando a barra
+    aparece ou some ao rolar, o que recriaria o canvas no meio da rolagem.
+  */}
   <canvas
     aria-hidden="true"
-    class="swarm-background pointer-events-none fixed inset-0 -z-10 size-full"
+    class="swarm-background pointer-events-none fixed inset-x-0 top-0 -z-10 h-lvh w-full"
   ></canvas>
   <PageHead title="Contribuidores">
     <a

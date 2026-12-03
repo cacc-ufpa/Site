@@ -118,7 +118,7 @@ Modelo: `content/manuais/modelo.md.example`.
       url: "https://exemplo.org"
   ```
 
-- O corpo do Markdown é convertido em HTML na compilação. Quando houver **mais de dois títulos `##`** (três ou mais), o site mostra um **sumário lateral no desktop e expansível no celular**.
+- O corpo do Markdown é convertido em HTML na compilação. Quando houver **mais de dois títulos `##`** (três ou mais), o site mostra um **sumário lateral no desktop e acima do texto no celular**.
 - Todos os manuais aparecem na seção **Manuais** de `/vida-academica`; cada um abre sua página em `/manuais/:slug`. Não há página que liste só os manuais.
 
 ## 9. Acervo — `content/acervo/`
