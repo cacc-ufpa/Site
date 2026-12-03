@@ -254,6 +254,34 @@ export function zoomedOutView(
   return clampView({ scale, x, y }, viewport, board);
 }
 
+/**
+ * Adapta a visualização a uma viewport que mudou de tamanho, como ao entrar e sair da tela cheia: mantém o zoom relativo
+ * ao mínimo e o ponto do quadro que estava no centro. Só limitar a escala deixaria o quadro aproximado ao sair da tela
+ * cheia, porque o zoom mínimo da tela cheia é maior.
+ */
+export function resizeView(
+  view: View,
+  from: Size,
+  to: Size,
+  board: Size,
+): View {
+  if (from.width === 0 || from.height === 0) return clampView(view, to, board);
+  const scale = (view.scale / minScale(from, board)) * minScale(to, board);
+  const center = {
+    x: (from.width / 2 - view.x) / view.scale,
+    y: (from.height / 2 - view.y) / view.scale,
+  };
+  return clampView(
+    {
+      scale,
+      x: to.width / 2 - center.x * scale,
+      y: to.height / 2 - center.y * scale,
+    },
+    to,
+    board,
+  );
+}
+
 /** Aplica o zoom por `factor` mantendo parado o ponto do quadro sob `at` (pixels da viewport), dentro dos limites. */
 export function zoomAt(
   view: View,

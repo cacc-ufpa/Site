@@ -18,6 +18,7 @@ import {
   overlaps,
   placeApproved,
   resizeFromCorner,
+  resizeView,
   zoomAt,
   zoomedOutView,
   type View,
@@ -262,5 +263,48 @@ describe("visualização do quadro", () => {
     const farEnd = clampView({ ...zoomed, x: -1e6, y: -1e6 }, viewport, board);
     expect(farEnd.x).toBeCloseTo(viewport.width - board.width * zoomed.scale);
     expect(farEnd.y).toBeCloseTo(viewport.height - board.height * zoomed.scale);
+  });
+
+  describe("ao mudar o tamanho da viewport", () => {
+    const portrait = { width: 390, height: 780 };
+    const center = (v: View, size: typeof viewport) => ({
+      x: (size.width / 2 - v.x) / v.scale,
+      y: (size.height / 2 - v.y) / v.scale,
+    });
+
+    it("continua no zoom mínimo ao entrar e sair da tela cheia", () => {
+      const full = resizeView(
+        zoomedOutView(viewport, board),
+        viewport,
+        portrait,
+        board,
+      );
+      expect(full.scale).toBeCloseTo(minScale(portrait, board));
+      const back = resizeView(full, portrait, viewport, board);
+      expect(back.scale).toBeCloseTo(minScale(viewport, board));
+    });
+
+    it("mantém o zoom relativo ao mínimo e o ponto do quadro no centro", () => {
+      const zoomed = zoomAt(
+        zoomedOutView(viewport, board),
+        2,
+        { x: 600, y: 300 },
+        viewport,
+        board,
+      );
+      const full = resizeView(zoomed, viewport, portrait, board);
+      expect(full.scale / minScale(portrait, board)).toBeCloseTo(
+        zoomed.scale / minScale(viewport, board),
+      );
+      expect(center(full, portrait).x).toBeCloseTo(center(zoomed, viewport).x);
+      expect(center(full, portrait).y).toBeCloseTo(center(zoomed, viewport).y);
+    });
+
+    it("só limita a visualização quando a viewport estava sem tamanho", () => {
+      const view = zoomedOutView(viewport, board);
+      expect(
+        resizeView(view, { width: 0, height: 0 }, viewport, board),
+      ).toEqual(view);
+    });
   });
 });
