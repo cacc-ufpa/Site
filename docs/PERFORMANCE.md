@@ -22,7 +22,8 @@ Os fundos de canvas (veja [ARCHITECTURE.md](ARCHITECTURE.md)) não podem pesar n
 
 - desenha no máximo a 30 quadros por segundo, mesmo em telas de 60 ou 120 Hz;
 - o canvas usa no máximo 1,5 pixel físico por pixel CSS, em vez dos 3 de muitos celulares;
-- a altura é `100lvh`, a da janela com a barra de endereço recolhida, para que a barra aparecendo e sumindo ao rolar não redimensione (e recrie) o canvas.
+- a altura é `100lvh`, a da janela com a barra de endereço recolhida, para que a barra aparecendo e sumindo ao rolar não redimensione (e recrie) o canvas;
+- o aquecimento que organiza os bandos antes da primeira pintura (240 passos da simulação, uns 180 ms com 600 boids no desktop) roda em fatias de 4 ms por quadro, e o canvas só aparece, num fade, quando ele termina. Feito de uma vez no `astro:page-load`, ele travava a transição da troca de página no meio.
 
 ## Links pré-carregam a página
 
@@ -34,6 +35,7 @@ O `ClientRouter` busca a página nova com um `fetch` comum, então a troca só d
 ## Decisões
 
 - **Limitar o enxame em vez de desligá-lo no celular.** Quadros a 30 por segundo e escala de 1,5 cortam a maior parte do custo sem mudança visível em linhas finas e lentas, e a página continua igual em todos os aparelhos.
+- **Aquecer o enxame em fatias na thread principal em vez de num Web Worker.** As fatias tiram o aquecimento da transição com poucas linhas no mesmo arquivo; o worker o tiraria da thread principal de vez, mas exigiria outro arquivo e serializar o estado do enxame. O custo é o fundo surgir cerca de 1 s depois do clique no desktop, já com a página na tela.
 - **Mesmo formato e caminho para as imagens de conteúdo em vez de WebP.** Converter para WebP reduziria ainda mais os cartazes, mas mudaria o caminho de cada imagem no conteúdo; recomprimir no lugar já traz a maior parte do ganho.
 - **Pré-carregar ao aparecer na tela só as abas do cabeçalho.** Pré-carregar todo link visível baixaria a maior parte do site na página inicial, que aponta para tudo; as abas são 8 páginas de HTML de poucas dezenas de KB, e sem isso o celular, que não tem cursor, só pré-carregaria no toque.
 - **Cache de 5 minutos no navegador em vez de `stale-while-revalidate` ou de guardar as páginas em memória.** Quem visitou há pouco pode ver uma página com até 5 minutos de atraso depois de um deploy, o que não importa para um rebuild diário ou para a aprovação de uma contribuição no mural. O `stale-while-revalidate` mostraria por mais tempo um HTML que pode apontar para um JavaScript que o deploy seguinte removeu; guardar o HTML em memória e entregá-lo ao `ClientRouter` funcionaria, mas substituiria o pré-carregamento do Astro por código próprio.
