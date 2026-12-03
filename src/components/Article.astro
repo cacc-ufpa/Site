@@ -86,32 +86,16 @@ const withContents = headings.length > 2;
       </a>
     )}
   </header>
-  <div class="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_15rem]">
+  <div class="mt-10 grid gap-x-10 gap-y-7 lg:grid-cols-[minmax(0,1fr)_15rem]">
     <div class="min-w-0">
-      {withContents && (
-        <details class="mb-7 border border-paper/30 p-4 lg:hidden">
-          <summary class="cursor-pointer text-xs text-muted uppercase">
-            Nesta página
-          </summary>
-          <ol class="mt-3 space-y-2 text-sm text-paper/70">
-            {headings.map((h) => (
-              <li>
-                <a href={`#${h.slug}`} class="hover:text-accent">
-                  {h.text}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </details>
-      )}
       <div class="prose-cacc min-w-0">
         <slot />
       </div>
       <slot name="after" />
     </div>
     {withContents && (
-      <nav aria-label="Sumário do artigo" class="hidden lg:block">
-        <div class="sticky top-24 border-l-2 border-accent pl-4">
+      <nav aria-label="Sumário do artigo" class="order-first lg:order-none">
+        <div class="border-l-2 border-accent pl-4 lg:sticky lg:top-24">
           <p class="text-xs text-muted uppercase">Nesta página</p>
           <ol class="mt-3 space-y-2 text-sm text-paper/70">
             {headings.map((h) => (
