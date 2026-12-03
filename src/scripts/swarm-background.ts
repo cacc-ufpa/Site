@@ -33,10 +33,18 @@ const MIN_FRAME_MS = 30;
 const MAX_SCALE = 1.5;
 /** Passos simulados antes da primeira pintura, para o enxame já aparecer organizado em bandos. */
 const WARMUP_STEPS = 240;
+const WARMUP_STEP_S = 1 / 30;
+/**
+ * Tempo de aquecimento por quadro. De uma vez só, os 240 passos levam uns 180 ms com 600 boids no desktop (mais no
+ * celular) e travariam a transição da troca de página no meio; em fatias de 4 ms, sobra a maior parte de cada quadro
+ * para a animação.
+ */
+const WARMUP_BUDGET_MS = 4;
 
 /**
  * Um enxame de boids na cor de destaque, no `canvas.swarm-background` fixo atrás da página de contribuidores. Os boids
- * fogem do ponteiro do mouse. Com movimento reduzido, mostra um quadro parado.
+ * fogem do ponteiro do mouse. Com movimento reduzido, mostra um quadro parado. O canvas só recebe `data-ready`, que o
+ * faz aparecer, depois do aquecimento.
  */
 export function initSwarmBackground(): () => void {
   const canvas = document.querySelector<HTMLCanvasElement>(
@@ -54,6 +62,7 @@ export function initSwarmBackground(): () => void {
   let pointer: { x: number; y: number } | null = null;
   let frame = 0;
   let last = 0;
+  let warmupLeft = WARMUP_STEPS;
 
   const drawLinks = (current: Swarm) => {
     const bands = Array.from({ length: LINK_BANDS }, () => new Path2D());
@@ -105,6 +114,22 @@ export function initSwarmBackground(): () => void {
     draw();
   };
 
+  const warmUp = () => {
+    if (!swarm) return;
+    const deadline = performance.now() + WARMUP_BUDGET_MS;
+    while (warmupLeft > 0 && performance.now() < deadline) {
+      swarm.step(WARMUP_STEP_S);
+      warmupLeft--;
+    }
+    if (warmupLeft > 0) {
+      frame = requestAnimationFrame(warmUp);
+      return;
+    }
+    draw();
+    canvas.dataset.ready = "";
+    if (!reducedMotion) frame = requestAnimationFrame(tick);
+  };
+
   const resize = () => {
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
@@ -114,6 +139,7 @@ export function initSwarmBackground(): () => void {
     context.setTransform(scale, 0, 0, scale, 0, 0);
     if (swarm) {
       swarm.resize(width, height);
+      draw();
     } else {
       const count = Math.round((width * height) / AREA_PER_BOID_PX);
       swarm = new Swarm(
@@ -121,9 +147,8 @@ export function initSwarmBackground(): () => void {
         height,
         Math.min(MAX_BOIDS, Math.max(MIN_BOIDS, count)),
       );
-      for (let i = 0; i < WARMUP_STEPS; i++) swarm.step(1 / 30);
+      frame = requestAnimationFrame(warmUp);
     }
-    draw();
   };
 
   const onPointerMove = (event: PointerEvent) => {
@@ -142,7 +167,6 @@ export function initSwarmBackground(): () => void {
   if (!reducedMotion) {
     window.addEventListener("pointermove", onPointerMove);
     document.documentElement.addEventListener("pointerleave", onPointerLeave);
-    frame = requestAnimationFrame(tick);
   }
   return () => {
     resizeObserver.disconnect();

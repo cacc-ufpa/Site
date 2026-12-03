@@ -448,15 +448,21 @@
 }
 /*
  * O enxame atrás da página de contribuidores fica mais apagado no centro, onde estão os cards, e mais visível nas
- * bordas, como a chuva binária da página inicial. O desfoque leve o deixa fora de foco, atrás do conteúdo.
+ * bordas, como a chuva binária da página inicial. O desfoque leve o deixa fora de foco, atrás do conteúdo. Ele surge
+ * aos poucos quando termina o aquecimento, que fica para depois da troca de página.
  */
 .swarm-background {
+  opacity: 0;
+  transition: opacity 600ms ease-out;
   filter: blur(2px);
   mask-image: radial-gradient(
     ellipse at center,
     rgb(0 0 0 / 0.4) 30%,
     black 85%
   );
+}
+.swarm-background[data-ready] {
+  opacity: 1;
 }
 /* Spotlight que segue o ponteiro; --spot-x/--spot-y são definidos no pointermove. */
 @property --spot-x {
