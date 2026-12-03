@@ -69,7 +69,7 @@ Modelo: `content/projetos/modelo.md.example`.
 - `featured: true` coloca o projeto à frente na ordenação; não garante sozinho o título **Projeto do Mês**.
 - `month_project: true` faz o projeto aparecer como **Projeto do Mês**. Use em **um único arquivo**. O site pega o primeiro que encontrar depois da ordenação, se houver mais de um.
 - O corpo Markdown não é exibido.
-- A home mostra o projeto do mês em largura total, como em `/projetos`, seguido dos três primeiros projetos da lista ordenada. Sem projeto do mês, mostra os quatro primeiros.
+- A home mostra quatro projetos: o projeto do mês primeiro, no card comum com o tom de destaque e o rótulo **Projeto do Mês**, seguido dos primeiros da lista ordenada.
 - `content/site.md` tem `vote_url`, usado no botão de votação do projeto do mês.
 
 ## 5. Gestão — `content/gestao/integrantes.md`

@@ -8,12 +8,10 @@ import DecodeText from "@/components/DecodeText.astro";
 import ExternalLink from "@/components/ExternalLink.astro";
 import type { ProjetoItem } from "@/lib/collections";
 
-/** `as` é `h3` quando o card fica dentro de uma seção com título próprio, como na página inicial. */
 interface Props {
   project: ProjetoItem;
-  as?: "h2" | "h3";
 }
-const { project, as: Heading = "h2" } = Astro.props;
+const { project } = Astro.props;
 ---
 
 <ExternalLink
@@ -35,9 +33,9 @@ const { project, as: Heading = "h2" } = Astro.props;
       <CardMeta label="Projeto do mês" icon={Trophy} highlight="always" />
       <CardMeta label={project.author} icon={UserRound} highlight="always" />
     </div>
-    <Heading class="display mt-3 text-display-md">
+    <h2 class="display mt-3 text-display-md">
       <DecodeText text={project.title} />
-    </Heading>
+    </h2>
     <p class="mt-2 max-w-xl text-sm text-paper/70">{project.description}</p>
     {project.url && <CardArrow placement="below" />}
   </div>

@@ -12,7 +12,6 @@ import EventListItem from "@/components/cards/EventListItem.astro";
 import FeaturedEvent from "@/components/cards/FeaturedEvent.astro";
 import NewsCard from "@/components/cards/NewsCard.astro";
 import OpportunityCard from "@/components/cards/OpportunityCard.astro";
-import FeaturedProjectCard from "@/components/cards/FeaturedProjectCard.astro";
 import ProjectCard from "@/components/cards/ProjectCard.astro";
 import { materialIcon } from "@/components/material-icon";
 import { Mural } from "@/components/mural/Mural";
@@ -40,8 +39,9 @@ const destaquesOportunidades = (
 ).slice(0, 3);
 const { doMes: projetoDoMes, outros: outrosProjetos } =
   await projetoDoMesEOutros();
-// Com o projeto do mês em cima, três projetos completam a fileira de três colunas.
-const destaquesProjetos = outrosProjetos.slice(0, projetoDoMes ? 3 : 4);
+const destaquesProjetos = (
+  projetoDoMes ? [projetoDoMes, ...outrosProjetos] : outrosProjetos
+).slice(0, 4);
 const materiais = [
   ...(await manuais()).map((m) => ({
     key: `m${m.slug}`,
@@ -210,14 +210,13 @@ const home = new URL("/", Astro.site).href;
   <section class="bg-ink">
     <div class="mx-auto max-w-7xl px-4 py-(--section-y) md:px-8">
       <SectionHeader title="Feito por aqui" href="/projetos" />
-      {projetoDoMes && (
-        <div class="mb-5">
-          <FeaturedProjectCard project={projetoDoMes} as="h3" />
-        </div>
-      )}
       <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {destaquesProjetos.map((p, i) => (
-          <ProjectCard project={p} alt={i % 2 === 1} />
+          <ProjectCard
+            project={p}
+            alt={i % 2 === 1}
+            monthProject={p === projetoDoMes}
+          />
         ))}
       </div>
     </div>
