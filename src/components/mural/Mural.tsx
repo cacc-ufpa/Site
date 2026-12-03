@@ -141,10 +141,14 @@ export function Mural({ contributions }: { contributions: Contribution[] }) {
     document.addEventListener("fullscreenchange", onFullscreenChange);
     return () => {
       root.style.overflow = overflow;
-      window.scrollTo(0, scrollBeforeFullscreen.current);
       window.removeEventListener("keydown", onKey);
       document.removeEventListener("fullscreenchange", onFullscreenChange);
-      if (document.fullscreenElement) void document.exitFullscreen();
+      const restoreScroll = () =>
+        window.scrollTo(0, scrollBeforeFullscreen.current);
+      // Ao sair da tela cheia, o navegador restaura a rolagem dele, que passaria por cima desta.
+      if (document.fullscreenElement)
+        void document.exitFullscreen().then(restoreScroll);
+      else restoreScroll();
     };
   }, [fullscreen]);
 
