@@ -372,6 +372,9 @@
 }
 .site-header[data-floating] .site-header-bar {
   translate: 0 var(--header-float);
+}
+/* O menu aberto no topo da página tem o visual da barra flutuante, mas fica no lugar em vez de deslizar para baixo. */
+.site-header:is([data-floating], [data-menu-open]) .site-header-bar {
   background-color: color-mix(in oklab, var(--color-ink) 85%, transparent);
   backdrop-filter: blur(12px);
   border-color: var(--color-border);
@@ -389,6 +392,9 @@
   width: calc(100% - 2 * var(--header-float));
   margin-inline: auto;
   background-color: var(--color-ink);
+}
+.site-header[data-menu-toggling] .site-header-bar {
+  transition: none;
 }
 /* Destaca o mascote do hero da imagem de fundo. */
 /* Um halo escuro rente a cada letra, para que o texto continue legível sobre os bits revelados. */

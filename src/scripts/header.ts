@@ -45,7 +45,12 @@ export function initHeader(): () => void {
   };
   const onToggle = () => {
     open = !open;
+    // Abre e fecha o menu de uma vez, sem a transição da barra. O estilo é calculado ainda sem transição, então
+    // devolvê-la logo depois não anima a mudança.
+    flag("data-menu-toggling", true);
     render();
+    void header.offsetHeight;
+    flag("data-menu-toggling", false);
   };
   const onLinkClick = (event: MouseEvent) => {
     const link = (event.target as Element).closest("a");
