@@ -40,6 +40,12 @@ export async function projetos() {
 }
 export type ProjetoItem = Awaited<ReturnType<typeof projetos>>[number];
 
+export async function projetoDoMesEOutros() {
+  const todos = await projetos();
+  const doMes = todos.find((p) => p.month_project);
+  return { doMes, outros: todos.filter((p) => p !== doMes) };
+}
+
 export const acervo = async () =>
   (await getCollection("acervo", isPublished)).map(withSlug);
 export type RecursoItem = Awaited<ReturnType<typeof acervo>>[number];
