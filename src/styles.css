@@ -393,6 +393,9 @@
   margin-inline: auto;
   background-color: var(--color-ink);
 }
+.site-header[data-menu-toggling] .site-header-bar {
+  transition: none;
+}
 /* Destaca o mascote do hero da imagem de fundo. */
 /* Um halo escuro rente a cada letra, para que o texto continue legível sobre os bits revelados. */
 .hero-text-halo {
