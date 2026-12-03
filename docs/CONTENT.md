@@ -70,7 +70,7 @@ Modelo: `content/projetos/modelo.md.example`.
 - `month_project: true` faz o projeto aparecer como **Projeto do Mês**. Use em **um único arquivo**. O site pega o primeiro que encontrar depois da ordenação, se houver mais de um.
 - O corpo Markdown não é exibido.
 - A home mostra quatro projetos: o projeto do mês primeiro, no card comum com o tom de destaque e o rótulo **Projeto do Mês**, seguido dos primeiros da lista ordenada.
-- `content/site.md` tem `vote_url`, usado no botão de votação do projeto do mês.
+- `content/site.md` tem `submit_project_url` e `vote_url`, usados nos botões de enviar projeto e de votar no projeto do mês, no topo de `/projetos`.
 
 ## 5. Gestão — `content/gestao/integrantes.md`
 
@@ -178,7 +178,9 @@ Modelo: `content/oportunidades/modelo.md.example`.
 Um arquivo único: **modifique o existente**, não crie outro.
 
 - `whatsapp`: número para a lojinha com DDI/DDD, sem caracteres extras; pode ser sobrescrito por produto.
-- `vote_url`: endereço do formulário de votação do projeto do mês; link aparece quando preenchido.
+- `submit_project_url`: endereço do formulário para estudantes enviarem um projeto à vitrine.
+- `vote_url`: endereço do formulário de votação do projeto do mês.
+- Os dois botões aparecem sempre em `/projetos`; com o campo vazio, o botão fica desativado.
 - `gestao_periodo`: período da gestão exibido no rodapé (ex.: `"2026 — 2027"`).
 - A home (hero e composição gráfica) é controlada em `src/pages/index.astro`. **Não existe um Markdown genérico que altera o layout da página inicial**.
 

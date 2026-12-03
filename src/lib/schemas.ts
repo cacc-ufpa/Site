@@ -206,6 +206,7 @@ export const contribuidorSchema = z.object({
 
 export const siteSchema = z.object({
   whatsapp: text,
+  submit_project_url: externalUrl,
   vote_url: externalUrl,
   gestao_periodo: text,
 });
