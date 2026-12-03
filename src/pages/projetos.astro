@@ -6,12 +6,10 @@ import ProjectCard from "@/components/cards/ProjectCard.astro";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { cn } from "@/lib/utils";
 import Base from "@/layouts/Base.astro";
-import { projetos, site } from "@/lib/collections";
+import { projetoDoMesEOutros, site } from "@/lib/collections";
 
-const todos = await projetos();
+const { doMes, outros } = await projetoDoMesEOutros();
 const { vote_url } = await site();
-const doMes = todos.find((p) => p.month_project);
-const outros = todos.filter((p) => p !== doMes);
 ---
 
 <Base
