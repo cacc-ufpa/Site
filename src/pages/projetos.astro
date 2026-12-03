@@ -9,7 +9,17 @@ import Base from "@/layouts/Base.astro";
 import { projetoDoMesEOutros, site } from "@/lib/collections";
 
 const { doMes, outros } = await projetoDoMesEOutros();
-const { vote_url } = await site();
+const { submit_project_url, vote_url } = await site();
+// Sem endereço, o botão aparece desativado em vez de sumir, anunciando o formulário antes de ele existir.
+const formLinks = [
+  { label: "Enviar projeto", url: submit_project_url },
+  { label: "Votar no próximo", url: vote_url },
+];
+const formLinkClasses = cn(
+  buttonVariants({ variant: "outline", size: "cta" }),
+  // Na altura do título no desktop: com 44px, ele ficava mais alto que o título.
+  "h-9 px-4",
+);
 ---
 
 <Base
@@ -21,21 +31,24 @@ const { vote_url } = await site();
   }}
 >
   <PageHead title="Projetos">
-    {vote_url && (
-      <a
-        href={vote_url}
-        target="_blank"
-        rel="noreferrer"
-        class={cn(
-          buttonVariants({ variant: "outline", size: "cta" }),
-          // Na altura do título no desktop: com 44px, ele ficava mais alto que o título.
-          "h-9 px-4",
-        )}
-        slot="action"
-      >
-        Votar no próximo <ArrowUpRight />
-      </a>
-    )}
+    <div slot="action" class="flex flex-col gap-2 md:flex-row">
+      {formLinks.map(({ label, url }) =>
+        url ? (
+          <a
+            href={url}
+            target="_blank"
+            rel="noreferrer"
+            class={formLinkClasses}
+          >
+            {label} <ArrowUpRight />
+          </a>
+        ) : (
+          <button type="button" disabled class={formLinkClasses}>
+            {label} <ArrowUpRight />
+          </button>
+        ),
+      )}
+    </div>
   </PageHead>
   {doMes && (
     <section class="mx-auto max-w-7xl px-4 pt-(--section-y) md:px-8">
