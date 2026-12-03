@@ -9,6 +9,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { Recaptcha } from "@/components/mural/Recaptcha";
 import { cn } from "@/lib/utils";
 import type { Rect } from "@/lib/mural-geometry";
 import {
@@ -62,18 +63,25 @@ export function MuralSubmitDialog({
   const [invalid, setInvalid] = useState<SubmissionField[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
+  const [recaptchaToken, setRecaptchaToken] = useState<string | null>(null);
+  // Trocar a `key` monta um widget novo: o token já foi gasto na tentativa que falhou.
+  const [attempt, setAttempt] = useState(0);
 
   async function submit(event: SubmitEvent) {
     event.preventDefault();
     const fields = invalidFields({ name, turma });
     setInvalid(fields);
     setError(null);
-    if (fields.length > 0) return;
+    if (fields.length > 0 || !recaptchaToken) return;
     setSending(true);
     try {
-      onSent(await submitContribution({ name, turma, rect, png }));
+      onSent(
+        await submitContribution({ name, turma, rect, png, recaptchaToken }),
+      );
     } catch {
       setError("Não deu para enviar agora. Tente de novo em alguns minutos.");
+      setRecaptchaToken(null);
+      setAttempt((n) => n + 1);
     } finally {
       setSending(false);
     }
@@ -130,6 +138,7 @@ export function MuralSubmitDialog({
             Autorizo que meu nome, minha turma e minha contribuição fiquem
             públicos no site do CACC.
           </label>
+          <Recaptcha key={attempt} onTokenChange={setRecaptchaToken} />
           {error && (
             <p role="alert" className="text-sm text-muted">
               {error}
@@ -139,7 +148,7 @@ export function MuralSubmitDialog({
             type="submit"
             size="cta"
             className="w-fit self-end"
-            disabled={!consent || sending}
+            disabled={!consent || !recaptchaToken || sending}
           >
             {sending ? "Enviando…" : "Enviar"} <Send />
           </Button>

@@ -29,6 +29,8 @@ export interface Submission {
   turma: string;
   rect: Rect;
   png: Blob;
+  /** Token do reCAPTCHA; o Netlify Forms o confere e descarta o envio sem ele. */
+  recaptchaToken: string;
 }
 
 /** Sem 0/O nem 1/I/L: os moderadores copiam o código à mão do e-mail de aviso para o workflow de aprovação. */
@@ -106,6 +108,7 @@ export async function submitContribution({
   turma,
   rect,
   png,
+  recaptchaToken,
 }: Submission): Promise<"sent" | "simulated"> {
   const body = new FormData();
   body.set("form-name", MURAL_FORM);
@@ -119,6 +122,7 @@ export async function submitContribution({
   body.set("height", String(rect.height));
   body.set("consent", "sim");
   body.set("image", png, "contribuicao.png");
+  body.set("g-recaptcha-response", recaptchaToken);
   if (import.meta.env.DEV) return "simulated";
   // O Netlify Forms aceita o post em qualquer caminho estático; a página que contém o formulário é o caminho natural.
   const response = await fetch("/mural/enviar", { method: "POST", body });
