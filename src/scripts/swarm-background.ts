@@ -19,6 +19,18 @@ const LINK_BANDS = 4;
 const LINE_PX = 1;
 /** Um quadro lento (aba voltando do segundo plano) não pode fazer os boids saltarem. */
 const MAX_STEP_S = 1 / 20;
+/**
+ * Os boids andam a no máximo 35 px/s, então 30 quadros por segundo já parecem contínuos e poupam o celular de desenhar
+ * a tela inteira a 60 ou 120 Hz. É 30 ms, e não 1000/30, porque os quadros de 60 Hz chegam a cada ~16,7 ms: com
+ * 33,3 ms, a soma de dois deles às vezes ficaria abaixo do limite e pularia para um a cada três.
+ */
+const MIN_FRAME_MS = 30;
+/**
+ * Escala máxima do canvas em relação aos pixels CSS. Celulares têm `devicePixelRatio` 3, o que daria uns 3 milhões de
+ * pixels apagados e redesenhados a cada quadro; linhas finas e translúcidas no fundo não ficam visivelmente piores em
+ * 1,5, com um quarto dos pixels.
+ */
+const MAX_SCALE = 1.5;
 /** Passos simulados antes da primeira pintura, para o enxame já aparecer organizado em bandos. */
 const WARMUP_STEPS = 240;
 
@@ -85,17 +97,18 @@ export function initSwarmBackground(): () => void {
   };
 
   const tick = (now: number) => {
+    frame = requestAnimationFrame(tick);
+    if (last && now - last < MIN_FRAME_MS) return;
     const dt = last ? Math.min((now - last) / 1000, MAX_STEP_S) : 0;
     last = now;
     swarm?.step(dt, pointer);
     draw();
-    frame = requestAnimationFrame(tick);
   };
 
   const resize = () => {
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
-    const scale = window.devicePixelRatio || 1;
+    const scale = Math.min(window.devicePixelRatio || 1, MAX_SCALE);
     canvas.width = Math.round(width * scale);
     canvas.height = Math.round(height * scale);
     context.setTransform(scale, 0, 0, scale, 0, 0);
