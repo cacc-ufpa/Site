@@ -26,7 +26,7 @@ import {
   noticias,
   oportunidades,
   oportunidadesAbertas,
-  projetos,
+  projetoDoMesEOutros,
   proximosEventos,
 } from "@/lib/collections";
 
@@ -37,7 +37,11 @@ const abertas = await oportunidadesAbertas();
 const destaquesOportunidades = (
   abertas.length ? abertas : await oportunidades()
 ).slice(0, 3);
-const destaquesProjetos = (await projetos()).slice(0, 4);
+const { doMes: projetoDoMes, outros: outrosProjetos } =
+  await projetoDoMesEOutros();
+const destaquesProjetos = (
+  projetoDoMes ? [projetoDoMes, ...outrosProjetos] : outrosProjetos
+).slice(0, 4);
 const materiais = [
   ...(await manuais()).map((m) => ({
     key: `m${m.slug}`,
@@ -208,7 +212,11 @@ const home = new URL("/", Astro.site).href;
       <SectionHeader title="Feito por aqui" href="/projetos" />
       <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {destaquesProjetos.map((p, i) => (
-          <ProjectCard project={p} alt={i % 2 === 1} />
+          <ProjectCard
+            project={p}
+            alt={i % 2 === 1}
+            monthProject={p === projetoDoMes}
+          />
         ))}
       </div>
     </div>
