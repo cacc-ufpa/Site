@@ -23,10 +23,10 @@ const { project } = Astro.props;
     <ContainedImage
       src={project.image}
       alt={project.title}
-      class="aspect-square w-40"
+      class="aspect-square w-40 mx-auto"
     />
   ) : (
-    <Cover src="" alt={project.title} class="aspect-square w-40" />
+    <Cover src="" alt={project.title} class="aspect-square w-40 mx-auto" />
   )}
   <div class="flex h-full flex-col">
     <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
