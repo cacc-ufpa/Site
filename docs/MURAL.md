@@ -47,6 +47,8 @@ Toda a geometria fica em `src/lib/mural-geometry.ts`, compartilhada pelo site, p
 - O quadro tem 1200 unidades de altura e pelo menos 2400 de largura. Quando uma contribuição de 320×320 não cabe mais em lugar nenhum, ele cresce para os lados em passos de 600 (`boardFor`).
 - Uma contribuição ocupa no máximo uma área de 320×320 unidades, tem lados de pelo menos 40 e mantém 12 unidades de distância das vizinhas.
 - A visualização abre com o menor zoom permitido (o quadro cobre o quadro de exibição, sem área vazia em volta) e aproxima até 6×. Não há zoom pela roda do mouse; a roda rola a página.
+- O botão de tela cheia, ao lado do zoom, faz o quadro e a linha de controles cobrirem a tela. A janela visível deixa de ser 2:1 e toma a forma da tela. No celular, a tela cheia é em paisagem, como o quadro: no Android a orientação é travada em paisagem; onde não dá para travar (o Safari do iPhone, ou um navegador que recusa), o conteúdo é girado 90° enquanto o aparelho está em pé, e os toques são convertidos para os eixos girados. No PC e no Android, o navegador entra em tela cheia de verdade; o Safari do iPhone não tem a API de tela cheia em elementos, então lá o mural é uma camada fixa por cima da página. Sai-se pelo mesmo botão ou pelo Esc, e ao confirmar uma contribuição, para que o diálogo de envio apareça.
+- Quando o tamanho da janela visível muda (ao entrar e sair da tela cheia ou ao redimensionar a janela), a visualização mantém o zoom relativo ao mínimo e o ponto do quadro que estava no centro (`resizeView`).
 
 ## Moderação
 
