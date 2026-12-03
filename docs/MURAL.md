@@ -6,7 +6,7 @@ Um quadro branco compartilhado na página inicial (`/#mural`) onde os estudantes
 
 1. **Criar** em `/mural/enviar`: desenhar na página (`DrawingPad`) ou enviar uma imagem (`WhiteboardConverter`), que é convertida para o estilo de quadro branco (fundo removido, cores ajustadas à paleta de marcadores). Os dois produzem um PNG recortado nos pixels visíveis.
 2. **Posicionar** no quadro da página inicial: "Colocar no mural" guarda o PNG na memória e troca de página sem recarregar (`navigate` de `astro:transitions/client`), para que ele sobreviva à viagem; recarregar a página o descarta. Ele chega selecionado em um lugar livre aleatório; o autor o arrasta e o redimensiona pelos cantos.
-3. **Enviar**: "Confirmar" pede nome, ano de ingresso e consentimento, os valida (`invalidFields` em `src/lib/mural-submission.ts`) e envia o PNG com a sua posição para o Netlify Forms (formulário `mural`). Nada chega ao repositório ainda.
+3. **Enviar**: "Confirmar" pede nome, ano de ingresso, consentimento e a caixa "Não sou um robô" do reCAPTCHA v2, valida os campos (`invalidFields` em `src/lib/mural-submission.ts`) e envia o PNG com a sua posição e o token do reCAPTCHA para o Netlify Forms (formulário `mural`). Nada chega ao repositório ainda.
 4. **Moderar** (veja abaixo). Depois de aprovada, a contribuição vira um commit e aparece no próximo deploy.
 
 ## Conversão para quadro branco
@@ -50,6 +50,14 @@ Toda a geometria fica em `src/lib/mural-geometry.ts`, compartilhada pelo site, p
 - O botão de tela cheia, ao lado do zoom, faz o quadro e a linha de controles cobrirem a tela. A janela visível deixa de ser 2:1 e toma a forma da tela. No celular, a tela cheia é em paisagem, como o quadro: no Android a orientação é travada em paisagem; onde não dá para travar (o Safari do iPhone, ou um navegador que recusa), o conteúdo é girado 90° enquanto o aparelho está em pé, e os toques são convertidos para os eixos girados. No PC e no Android, o navegador entra em tela cheia de verdade; o Safari do iPhone não tem a API de tela cheia em elementos, então lá o mural é uma camada fixa por cima da página. Sai-se pelo mesmo botão ou pelo Esc, e ao confirmar uma contribuição, para que o diálogo de envio apareça.
 - Quando o tamanho da janela visível muda (ao entrar e sair da tela cheia ou ao redimensionar a janela), a visualização mantém o zoom relativo ao mínimo e o ponto do quadro que estava no centro (`resizeView`).
 
+## Proteção contra bots
+
+O formulário estático tem `data-netlify-recaptcha="true"`, então o Netlify Forms confere o campo `g-recaptcha-response` de cada envio com a chave secreta e descarta, sem aviso por e-mail e sem contar como spam, os que não trazem um token válido. Isso vale também para um `POST` feito direto no formulário, sem passar pela página. O honeypot (`bot-field`) continua como uma primeira barreira.
+
+O widget (`src/components/mural/Recaptcha.tsx`) só carrega o script do Google quando o diálogo de envio abre. Cada token vale para um envio e expira em dois minutos; enquanto não houver um token válido, "Enviar" fica desabilitado, e depois de um envio que falhou o diálogo monta um widget novo.
+
+O alvo são bots enviando em massa, que esgotariam a cota do Netlify Forms e lotariam o e-mail dos moderadores. Uma pessoa que envia várias contribuições à mão não é um problema: a moderação cuida disso.
+
 ## Moderação
 
 Os moderadores são as pessoas com acesso de escrita ao repositório no GitHub. Nenhuma delas precisa de conta no Netlify: elas veem os envios no e-mail de aviso e aprovam pelo GitHub, que lê o Netlify com um único token compartilhado.
@@ -78,8 +86,9 @@ A aprovação e a remoção compartilham um mesmo grupo de `concurrency`, então
 - Secret `NETLIFY_AUTH_TOKEN` do repositório no GitHub: um token de acesso pessoal do Netlify que consegue ler e apagar os envios de formulário do site.
 - Variável `NETLIFY_SITE_ID` do repositório no GitHub: o ID do site no Netlify (Site configuration → Site details).
 - Cada moderador é colaborador no GitHub com acesso de escrita.
+- Chaves do reCAPTCHA v2 do tipo caixa de seleção ("Não sou um robô"), criadas em https://www.google.com/recaptcha/admin com o domínio `ufpacacc.com` (para os deploy previews, inclua também `netlify.app`). No Netlify, em Site configuration → Environment variables: `SITE_RECAPTCHA_KEY` com a chave do site e `SITE_RECAPTCHA_SECRET` com a chave secreta. O plano gratuito só permite o escopo "All scopes", o que é seguro: o build não lê a chave secreta, e `env.schema` só coloca no JavaScript da página as variáveis declaradas nele. O build no Netlify falha sem `SITE_RECAPTCHA_KEY` (`env.schema` em `astro.config.ts`), para não publicar um formulário cujos envios seriam todos recusados.
 
-No desenvolvimento local não há Netlify Forms, então o envio é simulado e a página avisa isso.
+No desenvolvimento local não há Netlify Forms, então o envio é simulado e a página avisa isso. Fora do Netlify, `SITE_RECAPTCHA_KEY` cai na chave de teste do Google, cujo widget sempre passa e avisa que é de teste.
 
 ## Verificações
 
@@ -95,4 +104,5 @@ O CI (`.github/workflows/ci.yml`) roda os testes a cada push, incluindo um que l
 - **Os moderadores trabalham pelo e-mail e pelo GitHub, não pelo painel do Netlify.** O Netlify cobra por membro da equipe e colaboradores no GitHub são gratuitos, então qualquer número de moderadores pode aprovar. O código do envio existe porque o e-mail de aviso pode não mostrar o ID do envio no Netlify.
 - **A remoção apaga os arquivos em vez de escondê-los.** Uma contribuição escondida manteria a imagem pública no repositório, o que não atende a um pedido pela LGPD. A imagem continua no histórico do git; apagá-la de lá exigiria reescrever a `main`, o que fica para quando um pedido concreto precisar.
 - **A remoção também apaga o envio no Netlify, depois do push.** Caso contrário, os dados do autor sobreviveriam à remoção. Ela roda por último para que uma falha no Netlify nunca deixe a contribuição no site.
+- **reCAPTCHA v2 em vez de Turnstile ou hCaptcha.** O Netlify Forms só confere tokens do reCAPTCHA v2. Qualquer outro provedor exigiria uma Netlify Function para validar o token antes de repassar o envio, o primeiro backend do site. O custo é a caixa de seleção para todo mundo e os cookies do Google para quem envia.
 - **Netlify Forms em vez de um backend.** O site não tem banco de dados nem login; o Netlify Forms oferece armazenamento privado, filtro de spam e avisos por e-mail de graça. A identidade é autodeclarada (nome e ano de ingresso) e conferida pela moderação.
