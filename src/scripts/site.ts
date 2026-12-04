@@ -1,8 +1,8 @@
-import { initBinaryRain } from "@/scripts/binary-rain-background";
 import { initCategoryFilters } from "@/scripts/category-filter";
 import { initDecodeText } from "@/scripts/decode-text";
 import { initDialogs } from "@/scripts/dialogs";
 import { initActiveNavOnNavigation, initHeader } from "@/scripts/header";
+import { initHeroGraph } from "@/scripts/hero-graph";
 import { initLifeBackground } from "@/scripts/life-background";
 import { initSpotlight } from "@/scripts/spotlight";
 import { initSwarmBackground } from "@/scripts/swarm-background";
@@ -19,7 +19,7 @@ document.addEventListener("astro:page-load", () => {
     initDecodeText(),
     initCategoryFilters(),
     initDialogs(),
-    initBinaryRain(),
+    initHeroGraph(),
     initLifeBackground(),
     initSwarmBackground(),
   ];

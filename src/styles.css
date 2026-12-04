@@ -396,8 +396,7 @@
 .site-header[data-menu-toggling] .site-header-bar {
   transition: none;
 }
-/* Destaca o mascote do hero da imagem de fundo. */
-/* Um halo escuro rente a cada letra, para que o texto continue legível sobre os bits revelados. */
+/* Um halo escuro rente a cada letra, para que o texto continue legível sobre o grafo do fundo. */
 .hero-text-halo {
   text-shadow:
     0 0 6px var(--color-ink),
@@ -542,24 +541,14 @@
   opacity: 0.06;
   mask-image: linear-gradient(transparent, black 20%, black 80%, transparent);
 }
-/* As duas camadas de bits do hero se apagam sob o cabeçalho para que os links da navegação continuem legíveis. */
-.home-cover {
-  --below-header-fade: linear-gradient(
-    transparent var(--header-h),
-    black calc(var(--header-h) * 2.5)
-  );
-}
-/* Escurecido em direção ao centro, onde ficam o mascote e o texto, para emoldurar o conteúdo em vez de atravessá-lo. */
-.binary-rain-background {
-  opacity: 0.45;
-  mask-image:
-    radial-gradient(ellipse at center, rgb(0 0 0 / 0.25) 15%, black 70%),
-    var(--below-header-fade);
-  mask-composite: intersect;
-}
-/* Sem escurecer no centro: o ponteiro decide onde os bits aparecem. */
-.bit-reveal {
-  mask-image: var(--below-header-fade);
+/*
+ * O grafo do hero (src/scripts/hero-graph.ts) desce além do hero, por trás da seção seguinte, e se apaga até o fim do
+ * canvas. O esmaecimento no centro é feito no script, porque o centro do hero não é o centro do canvas.
+ */
+.hero-graph {
+  --overflow: 24rem;
+  height: calc(100% + var(--overflow));
+  mask-image: linear-gradient(black calc(100% - var(--overflow)), transparent);
 }
 .placeholder-art {
   background-image: var(--project-gradient);

@@ -1,9 +1,6 @@
 ---
-import { Image } from "astro:assets";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import heroPhoto from "@/assets/hero-reitoria-ufpa.jpg";
 import DecodeText from "@/components/DecodeText.astro";
-import BinaryRainBackground from "@/components/BinaryRainBackground.astro";
 import ExternalLink from "@/components/ExternalLink.astro";
 import ListRow from "@/components/ListRow.astro";
 import Notice from "@/components/Notice.astro";
@@ -77,26 +74,14 @@ const home = new URL("/", Astro.site).href;
 >
   <section
     data-hero
-    class="home-cover relative isolate -mt-(--header-h) flex min-h-[75svh] flex-col overflow-hidden pt-(--header-h)"
+    class="home-cover relative isolate -mt-(--header-h) flex min-h-[75svh] cursor-grab touch-pan-y flex-col overflow-x-clip pt-(--header-h) data-dragging:cursor-grabbing"
   >
-    <Image
-      src={heroPhoto}
-      alt=""
+    {/* Grafo 3D no fundo do hero, que gira ao arrastar (src/scripts/hero-graph.ts). */}
+    <canvas
+      data-hero-graph
       aria-hidden="true"
-      fetchpriority="high"
-      loading="eager"
-      widths={[828, 1280, 1920, 2560]}
-      sizes="100vw"
-      class="pointer-events-none absolute inset-0 -z-10 size-full object-cover object-[70%_center] saturate-50 blur-sm scale-110"
-    />
-    {/* Véu pesado e uniforme: a foto é só uma sugestão do lugar, para que a chuva binária e o conteúdo se destaquem.
-        Ele fica mais escuro embaixo para encontrar a faixa de avisos. */}
-    <div
-      aria-hidden="true"
-      class="pointer-events-none absolute inset-0 -z-10 bg-linear-to-b from-ink/92 via-ink/94 to-ink/98"
-    ></div>
-    <BinaryRainBackground />
-
+      class="hero-graph pointer-events-none absolute inset-x-0 top-0 -z-10 w-full"
+    ></canvas>
     <div class="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-4 py-10 text-center md:px-8 md:py-12">
       {/* O nome é só para leitores de tela e buscadores: visualmente, o mascote o representa. */}
       <h1 class="sr-only">Centro Acadêmico de Ciência da Computação da UFPA</h1>
@@ -107,6 +92,7 @@ const home = new URL("/", Astro.site).href;
         alt="Mascote do CACC"
         width="512"
         height="512"
+        draggable="false"
         class="-mb-8 w-52 animate-float drop-shadow-(--hero-shadow) transition-[scale] duration-300 hover:scale-105 sm:-mb-10 sm:w-64 md:-mb-12 md:w-80"
       />
       <p class="hero-text-halo mt-4 max-w-xl text-lg leading-relaxed text-paper">
@@ -153,7 +139,8 @@ const home = new URL("/", Astro.site).href;
     </section>
   )}
 
-  <section class="bg-ink">
+  {/* Sem fundo e posicionada, para o grafo do hero passar por trás do conteúdo, e não por cima. */}
+  <section class="relative">
     <div class="mx-auto max-w-7xl px-4 py-(--section-y) md:px-8">
       <SectionHeader title="Últimas notícias" href="/noticias" />
       {ultimasNoticias.length ? (
