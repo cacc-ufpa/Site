@@ -221,6 +221,17 @@
  */
 ::view-transition-group(site-header) {
   z-index: 1;
+  /*
+   * A barra muda de tamanho entre as páginas (no celular, o menu aberto ocupa a tela e a página nova começa só com o
+   * botão), e a transição padrão animaria essa diferença, encolhendo a tela até o canto. Ela só troca de uma vez.
+   */
+  animation: none;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
 }
 /*
  * O sublinhado do link ativo da navegação mantém um único nome entre as páginas, para que a transição o deslize até o
@@ -341,19 +352,20 @@
   }
 }
 
-/*
- * Um nome de view transition próprio tira o cabeçalho do snapshot da página, então ele fica parado enquanto as páginas
- * mudam.
- */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 40;
   height: var(--header-h);
   pointer-events: none;
-  view-transition-name: site-header;
 }
+/*
+ * Um nome de view transition próprio tira a barra do snapshot da página, então ela fica parada enquanto as páginas
+ * mudam. Fica na barra, e não em .site-header: um ancestral com nome de view transition vira a raiz do backdrop-filter,
+ * que então só desfocaria o próprio cabeçalho (vazio), e não a página atrás dele.
+ */
 .site-header-bar {
+  view-transition-name: site-header;
   pointer-events: auto;
   width: fit-content;
   max-width: calc(100% - 2 * var(--header-float));
@@ -362,23 +374,26 @@
   transition:
     translate 0.3s,
     background-color 0.3s,
-    border-color 0.3s,
-    box-shadow 0.3s;
+    border-color 0.3s;
 }
 @media (min-width: 80rem) {
   .site-header-bar {
     margin-inline: auto;
+    padding-inline: 0.5rem;
   }
 }
 .site-header[data-floating] .site-header-bar {
   translate: 0 var(--header-float);
 }
-/* O menu aberto no topo da página tem o visual da barra flutuante, mas fica no lugar em vez de deslizar para baixo. */
+/*
+ * Barra flutuante ao rolar, para a navegação se destacar sobre o conteúdo. O menu aberto no topo da página tem o mesmo
+ * visual, mas fica no lugar em vez de deslizar para baixo.
+ */
 .site-header:is([data-floating], [data-menu-open]) .site-header-bar {
-  background-color: color-mix(in oklab, var(--color-ink) 85%, transparent);
-  backdrop-filter: blur(12px);
+  /* Translúcido o bastante para o desfoque do que passa atrás aparecer. */
+  background-color: color-mix(in oklab, var(--color-ink) 75%, transparent);
+  backdrop-filter: blur(24px);
   border-color: var(--color-border);
-  box-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.6);
 }
 /*
  * Desliza para fora ao rolar para baixo; o foco do teclado dentro da barra a traz de volta (um link clicado mantém o
@@ -386,7 +401,6 @@
  */
 .site-header[data-hidden] .site-header-bar:not(:has(:focus-visible)) {
   translate: 0 calc(-100% - var(--header-float));
-  box-shadow: none;
 }
 .site-header[data-menu-open] .site-header-bar {
   width: calc(100% - 2 * var(--header-float));
@@ -396,8 +410,7 @@
 .site-header[data-menu-toggling] .site-header-bar {
   transition: none;
 }
-/* Destaca o mascote do hero da imagem de fundo. */
-/* Um halo escuro rente a cada letra, para que o texto continue legível sobre os bits revelados. */
+/* Um halo escuro rente a cada letra, para que o texto continue legível sobre o grafo do fundo. */
 .hero-text-halo {
   text-shadow:
     0 0 6px var(--color-ink),
@@ -542,24 +555,14 @@
   opacity: 0.06;
   mask-image: linear-gradient(transparent, black 20%, black 80%, transparent);
 }
-/* As duas camadas de bits do hero se apagam sob o cabeçalho para que os links da navegação continuem legíveis. */
-.home-cover {
-  --below-header-fade: linear-gradient(
-    transparent var(--header-h),
-    black calc(var(--header-h) * 2.5)
-  );
-}
-/* Escurecido em direção ao centro, onde ficam o mascote e o texto, para emoldurar o conteúdo em vez de atravessá-lo. */
-.binary-rain-background {
-  opacity: 0.45;
-  mask-image:
-    radial-gradient(ellipse at center, rgb(0 0 0 / 0.25) 15%, black 70%),
-    var(--below-header-fade);
-  mask-composite: intersect;
-}
-/* Sem escurecer no centro: o ponteiro decide onde os bits aparecem. */
-.bit-reveal {
-  mask-image: var(--below-header-fade);
+/*
+ * O grafo do hero (src/scripts/hero-graph.ts) desce além do hero, por trás da seção seguinte, e se apaga até o fim do
+ * canvas. O esmaecimento no centro é feito no script, porque o centro do hero não é o centro do canvas.
+ */
+.hero-graph {
+  --overflow: 24rem;
+  height: calc(100% + var(--overflow));
+  mask-image: linear-gradient(black calc(100% - var(--overflow)), transparent);
 }
 .placeholder-art {
   background-image: var(--project-gradient);

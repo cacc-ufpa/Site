@@ -1,4 +1,4 @@
-// Gera o banner animado do README: o mascote flutuando sobre a chuva binária, como no hero da página inicial, com o
+// Gera o banner animado do README: o mascote flutuando sobre a chuva binária, que já foi o fundo do hero, com o
 // fundo transparente. A chuva usa a mesma simulação do site (src/scripts/binary-rain.ts), com a queda de cada coluna
 // presa a um ciclo que fecha no último quadro, para que a animação repita sem emenda.
 //
@@ -18,7 +18,7 @@ const OUTPUT_DIR = path.join(ROOT, ".github/assets");
 
 const WIDTH = 1000;
 const HEIGHT = 320;
-// Mesmas medidas, cores e ritmo de src/scripts/binary-rain-background.ts e src/styles.css.
+// Medidas, cores e ritmo da chuva binária de quando ela era o fundo do hero.
 const COL_PX = 18;
 const ROW_PX = 20;
 const FONT_PX = 14;
