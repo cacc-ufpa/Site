@@ -374,23 +374,26 @@
   transition:
     translate 0.3s,
     background-color 0.3s,
-    border-color 0.3s,
-    box-shadow 0.3s;
+    border-color 0.3s;
 }
 @media (min-width: 80rem) {
   .site-header-bar {
     margin-inline: auto;
+    padding-inline: 0.5rem;
   }
 }
 .site-header[data-floating] .site-header-bar {
   translate: 0 var(--header-float);
 }
-/* O menu aberto no topo da página tem o visual da barra flutuante, mas fica no lugar em vez de deslizar para baixo. */
+/*
+ * Barra flutuante ao rolar, para a navegação se destacar sobre o conteúdo. O menu aberto no topo da página tem o mesmo
+ * visual, mas fica no lugar em vez de deslizar para baixo.
+ */
 .site-header:is([data-floating], [data-menu-open]) .site-header-bar {
-  background-color: color-mix(in oklab, var(--color-ink) 85%, transparent);
-  backdrop-filter: blur(12px);
+  /* Translúcido o bastante para o desfoque do que passa atrás aparecer. */
+  background-color: color-mix(in oklab, var(--color-ink) 75%, transparent);
+  backdrop-filter: blur(24px);
   border-color: var(--color-border);
-  box-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.6);
 }
 /*
  * Desliza para fora ao rolar para baixo; o foco do teclado dentro da barra a traz de volta (um link clicado mantém o
@@ -398,7 +401,6 @@
  */
 .site-header[data-hidden] .site-header-bar:not(:has(:focus-visible)) {
   translate: 0 calc(-100% - var(--header-float));
-  box-shadow: none;
 }
 .site-header[data-menu-open] .site-header-bar {
   width: calc(100% - 2 * var(--header-float));
