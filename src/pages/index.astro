@@ -121,20 +121,22 @@ const home = new URL("/", Astro.site).href;
   </section>
 
   {aviso && (
-    <section
-      class:list={[
-        "reveal notice-band text-ink",
-        aviso.important ? "bg-muted" : "bg-accent",
-      ]}
-    >
-      <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-5 md:flex-row md:items-center md:gap-8 md:px-8">
-        <p class="display text-display-sm">
-          <DecodeText text={aviso.title} />
-        </p>
-        <div
-          class="min-w-0 text-xs md:ml-auto md:max-w-sm [&_a]:font-semibold [&_a]:break-words [&_a]:underline [&_a:hover]:opacity-70"
-          set:html={aviso.html}
-        />
+    <section class="mx-auto max-w-7xl px-4 md:px-8">
+      <div
+        class:list={[
+          "reveal notice-band text-ink",
+          aviso.important ? "bg-muted" : "bg-accent",
+        ]}
+      >
+        <div class="flex flex-col gap-3 px-5 py-5 md:flex-row md:items-center md:gap-8 md:px-6">
+          <p class="display text-display-sm">
+            <DecodeText text={aviso.title} />
+          </p>
+          <div
+            class="min-w-0 text-xs md:ml-auto md:max-w-sm [&_a]:font-semibold [&_a]:break-words [&_a]:underline [&_a:hover]:opacity-70"
+            set:html={aviso.html}
+          />
+        </div>
       </div>
     </section>
   )}
